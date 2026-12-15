@@ -38,7 +38,12 @@ class StateMachine:
     def update(self):
         if self.current_state in self.state_handlers:
             handler = self.state_handlers[self.current_state]
-            next_state = handler(self.current_state)
+            try:
+                next_state = handler(self.current_state)
+            except Exception as e:
+                logger.error(f"Error in state {self.current_state.name}: {e}", exc_info=True)
+                self.transition(State.FIND_RED_ICONS)
+                return False
             
             if next_state is not None and isinstance(next_state, State):
                 self.transition(next_state)

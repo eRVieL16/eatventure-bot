@@ -1,11 +1,23 @@
+import ctypes
+import time
+import logging
 import win32api
 import win32con
 import win32gui
-import time
-import logging
 import config
 
 logger = logging.getLogger(__name__)
+
+
+def set_cursor_pos(x, y):
+    """Safely move cursor using ctypes to prevent pywintypes.error (0, 'SetCursorPos')"""
+    try:
+        ctypes.windll.user32.SetCursorPos(int(x), int(y))
+    except Exception:
+        try:
+            win32api.SetCursorPos((int(x), int(y)))
+        except Exception:
+            pass
 
 
 class MouseController:
@@ -47,8 +59,34 @@ class MouseController:
         return False
     
     def get_window_position(self):
+        if not self.hwnd or not win32gui.IsWindow(self.hwnd):
+            def enum_cb(h, _):
+                if win32gui.IsWindow(h) and win32gui.IsWindowVisible(h):
+                    try:
+                        if win32gui.GetClassName(h) == "SDL_app":
+                            self.hwnd = h
+                    except Exception:
+                        pass
+                return True
+            try:
+                win32gui.EnumWindows(enum_cb, None)
+            except Exception:
+                pass
         x, y = win32gui.ClientToScreen(self.hwnd, (0, 0))
         return x, y
+    
+    def bring_window_to_front(self):
+        """Brings the game window to the foreground and keeps it Always on Top."""
+        try:
+            if self.hwnd and win32gui.IsWindow(self.hwnd):
+                win32gui.ShowWindow(self.hwnd, win32con.SW_RESTORE)
+                win32gui.SetWindowPos(
+                    self.hwnd, win32con.HWND_TOPMOST, 0, 0, 0, 0,
+                    win32con.SWP_NOMOVE | win32con.SWP_NOSIZE | win32con.SWP_SHOWWINDOW
+                )
+                logger.info("Brought game window to foreground (Always on Top)")
+        except Exception:
+            pass
     
     def move_to(self, x, y, relative=True):
         if relative:
@@ -59,7 +97,7 @@ class MouseController:
             screen_x = x
             screen_y = y
         
-        win32api.SetCursorPos((int(screen_x), int(screen_y)))
+        set_cursor_pos(screen_x, screen_y)
         logger.info(f"Cursor moved to window position ({x}, {y})")
     
     def click(self, x, y, relative=True):
@@ -74,22 +112,23 @@ class MouseController:
             screen_x = x
             screen_y = y
         
-        current_pos = win32api.GetCursorPos()
-        
-        win32api.SetCursorPos((screen_x, screen_y))
+        screen_x, screen_y = int(screen_x), int(screen_y)
+        set_cursor_pos(screen_x, screen_y)
         time.sleep(0.02)
         
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_x, screen_y, 0, 0)
-        time.sleep(0.02)
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_x, screen_y, 0, 0)
+        try:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_x, screen_y, 0, 0)
+            time.sleep(0.02)
+        finally:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_x, screen_y, 0, 0)
         
         logger.info(f"Clicked at ({screen_x}, {screen_y})")
-        
         time.sleep(self.click_delay)
     
     def double_click(self, x, y, relative=True):
         self.click(x, y, relative)
         time.sleep(0.1)
+        self.click(x, y, relative)
     
     def hold_at(self, x, y, duration=2.0, relative=True):
         if relative:
@@ -103,13 +142,16 @@ class MouseController:
             screen_x = x
             screen_y = y
         
-        win32api.SetCursorPos((int(screen_x), int(screen_y)))
+        screen_x, screen_y = int(screen_x), int(screen_y)
+        set_cursor_pos(screen_x, screen_y)
         time.sleep(0.02)
         
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_x, screen_y, 0, 0)
-        logger.info(f"Holding at ({screen_x}, {screen_y}) for {duration}s")
-        time.sleep(duration)
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_x, screen_y, 0, 0)
+        try:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_x, screen_y, 0, 0)
+            logger.info(f"Holding at ({screen_x}, {screen_y}) for {duration}s")
+            time.sleep(duration)
+        finally:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_x, screen_y, 0, 0)
         
         time.sleep(self.click_delay)
     
@@ -126,20 +168,25 @@ class MouseController:
             screen_to_x = to_x
             screen_to_y = to_y
         
-        win32api.SetCursorPos((int(screen_from_x), int(screen_from_y)))
+        screen_from_x, screen_from_y = int(screen_from_x), int(screen_from_y)
+        screen_to_x, screen_to_y = int(screen_to_x), int(screen_to_y)
+        
+        set_cursor_pos(screen_from_x, screen_from_y)
         time.sleep(0.02)
         
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_from_x, screen_from_y, 0, 0)
-        time.sleep(0.02)
+        try:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_from_x, screen_from_y, 0, 0)
+            time.sleep(0.02)
+            
+            steps = 20
+            for i in range(steps + 1):
+                t = i / steps
+                current_x = int(screen_from_x + (screen_to_x - screen_from_x) * t)
+                current_y = int(screen_from_y + (screen_to_y - screen_from_y) * t)
+                set_cursor_pos(current_x, current_y)
+                time.sleep(duration / steps)
+        finally:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_to_x, screen_to_y, 0, 0)
         
-        steps = 20
-        for i in range(steps + 1):
-            t = i / steps
-            current_x = int(screen_from_x + (screen_to_x - screen_from_x) * t)
-            current_y = int(screen_from_y + (screen_to_y - screen_from_y) * t)
-            win32api.SetCursorPos((current_x, current_y))
-            time.sleep(duration / steps)
-        
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_to_x, screen_to_y, 0, 0)
         logger.info(f"Dragged from ({from_x}, {from_y}) to ({to_x}, {to_y})")
         time.sleep(self.click_delay)

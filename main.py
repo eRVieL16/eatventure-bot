@@ -34,13 +34,17 @@ def on_press(key):
                 logger = logging.getLogger(__name__)
                 if bot_instance:
                     bot_instance.running = not bot_instance.running
+                    import ctypes
                     if bot_instance.running:
-                        logger.info("[Z pressed] Bot STARTED")
+                        ctypes.windll.kernel32.SetConsoleTitleW("Eatventure Bot - [BERJALAN 🟢]")
+                        logger.info("[Z pressed] Bot STARTED (SEDANG BERJALAN)")
+                        bot_instance.mouse_controller.bring_window_to_front()
                         from datetime import datetime
                         bot_instance.current_level_start_time = datetime.now()
                         bot_instance.telegram.notify_bot_started()
                     else:
-                        logger.info("[Z pressed] Bot STOPPED")
+                        ctypes.windll.kernel32.SetConsoleTitleW("Eatventure Bot - [BERHENTI / JEDA ⏸️]")
+                        logger.info("[Z pressed] Bot STOPPED (DIJEDA)")
                         bot_instance.telegram.notify_bot_stopped()
             elif key.char == 'p':
                 logger = logging.getLogger(__name__)
@@ -92,6 +96,9 @@ def main():
         bot = EatventureBot()
         bot_instance = bot
         
+        import ctypes
+        ctypes.windll.kernel32.SetConsoleTitleW("Eatventure Bot - [STANDBY ⏸️ - Tekan Z untuk Mulai]")
+        
         logger = logging.getLogger(__name__)
         logger.info("Bot initialized and ready")
         logger.info("Press Z to START/STOP the bot")
@@ -100,7 +107,10 @@ def main():
         
         while not should_exit:
             if bot.running:
-                bot.state_machine.update()
+                try:
+                    bot.state_machine.update()
+                except Exception as e:
+                    logger.error(f"Error during bot update loop: {e}", exc_info=True)
                 time.sleep(config.CYCLE_DELAY)
             else:
                 time.sleep(0.5)

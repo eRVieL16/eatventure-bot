@@ -138,6 +138,7 @@ class EatventureBot:
         self.work_done = False
         
         screenshot = self.window_capture.capture()
+        self.mouse_controller.hwnd = self.window_capture.hwnd
         limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
         
         if "newLevel" in self.templates:
@@ -192,8 +193,10 @@ class EatventureBot:
         
         logger.info(f"Red Icon Detection: {total_detections} total, {len(self.red_icons)} valid, {rejected_count} rejected")
         
-        if screenshot.shape[0] > 640:
-            new_level_roi = screenshot[640:min(710, screenshot.shape[0]), :]
+        roi_y_start = max(0, config.NEW_LEVEL_RED_ICON_Y_MIN - 20)
+        roi_y_end = min(screenshot.shape[0], config.NEW_LEVEL_RED_ICON_Y_MAX + 20)
+        if screenshot.shape[0] >= roi_y_end:
+            new_level_roi = screenshot[roi_y_start:roi_y_end, :]
             for tname in red_icon_templates[:4]:
                 if tname not in self.templates:
                     continue
@@ -204,7 +207,7 @@ class EatventureBot:
                     new_level_roi, t, mask=m, threshold=config.RED_ICON_THRESHOLD
                 )
                 if nf:
-                    abs_x, abs_y = nx, 640 + ny
+                    abs_x, abs_y = nx, roi_y_start + ny
                     if (config.NEW_LEVEL_RED_ICON_X_MIN <= abs_x <= config.NEW_LEVEL_RED_ICON_X_MAX and
                         config.NEW_LEVEL_RED_ICON_Y_MIN <= abs_y <= config.NEW_LEVEL_RED_ICON_Y_MAX):
                         logger.info(f"New level detected! Red icon at ({abs_x}, {abs_y})")
@@ -282,6 +285,7 @@ class EatventureBot:
     
     def handle_check_unlock(self, current_state):
         screenshot = self.window_capture.capture()
+        self.mouse_controller.hwnd = self.window_capture.hwnd
         limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
         
         if "unlock" in self.templates:
@@ -315,7 +319,8 @@ class EatventureBot:
                 
                 found, confidence, x, y = self.image_matcher.find_template(
                     limited_screenshot, template, mask=mask,
-                    threshold=current_threshold, template_name="upgradeStation"
+                    threshold=current_threshold, template_name="upgradeStation",
+                    check_color=config.UPGRADE_STATION_COLOR_CHECK
                 )
                 
                 if found:
@@ -354,51 +359,53 @@ class EatventureBot:
     def handle_hold_upgrade_station(self, current_state):
         import win32api
         import win32con
+        from mouse_controller import set_cursor_pos
         
         x, y = self.upgrade_station_pos
         win_x, win_y = self.mouse_controller.get_window_position()
-        screen_x = win_x + x
-        screen_y = win_y + y
+        screen_x = int(win_x + x)
+        screen_y = int(win_y + y)
         
-        win32api.SetCursorPos((int(screen_x), int(screen_y)))
+        set_cursor_pos(screen_x, screen_y)
         time.sleep(0.05)
         
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_x, screen_y, 0, 0)
-        logger.info(f"Holding upgrade station...")
-        
-        max_hold_time = 10.0
-        check_interval = 0.2
-        elapsed_time = 0.0
-        consecutive_not_found = 0
-        required_not_found = 2
-        
-        while elapsed_time < max_hold_time:
-            time.sleep(check_interval)
-            elapsed_time += check_interval
+        try:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_x, screen_y, 0, 0)
+            logger.info(f"Holding upgrade station...")
             
-            screenshot = self.window_capture.capture()
-            limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
+            max_hold_time = 10.0
+            check_interval = 0.2
+            elapsed_time = 0.0
+            consecutive_not_found = 0
+            required_not_found = 2
             
-            if "upgradeStation" in self.templates:
-                template, mask = self.templates["upgradeStation"]
-                found, confidence, found_x, found_y = self.image_matcher.find_template(
-                    limited_screenshot, template, mask=mask,
-                    threshold=config.UPGRADE_STATION_THRESHOLD, template_name="upgradeStation",
-                    check_color=config.UPGRADE_STATION_COLOR_CHECK
-                )
+            while elapsed_time < max_hold_time:
+                time.sleep(check_interval)
+                elapsed_time += check_interval
                 
-                if not found:
-                    consecutive_not_found += 1
-                    if consecutive_not_found >= required_not_found:
-                        logger.info(f"Hold released: upgradeStation disappeared ({elapsed_time:.1f}s)")
-                        break
-                else:
-                    consecutive_not_found = 0
-        
-        if elapsed_time >= max_hold_time:
-            logger.info(f"Hold released: max time reached ({elapsed_time:.1f}s)")
-        
-        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_x, screen_y, 0, 0)
+                screenshot = self.window_capture.capture()
+                limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
+                
+                if "upgradeStation" in self.templates:
+                    template, mask = self.templates["upgradeStation"]
+                    found, confidence, found_x, found_y = self.image_matcher.find_template(
+                        limited_screenshot, template, mask=mask,
+                        threshold=config.UPGRADE_STATION_THRESHOLD, template_name="upgradeStation",
+                        check_color=config.UPGRADE_STATION_COLOR_CHECK
+                    )
+                    
+                    if not found:
+                        consecutive_not_found += 1
+                        if consecutive_not_found >= required_not_found:
+                            logger.info(f"Hold released: upgradeStation disappeared ({elapsed_time:.1f}s)")
+                            break
+                    else:
+                        consecutive_not_found = 0
+            
+            if elapsed_time >= max_hold_time:
+                logger.info(f"Hold released: max time reached ({elapsed_time:.1f}s)")
+        finally:
+            win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_x, screen_y, 0, 0)
         
         self.mouse_controller.click(config.IDLE_CLICK_POS[0], config.IDLE_CLICK_POS[1], relative=True)
         time.sleep(0.05)
@@ -424,6 +431,7 @@ class EatventureBot:
         self.mouse_controller.click(config.IDLE_CLICK_POS[0], config.IDLE_CLICK_POS[1], relative=True)
         
         screenshot = self.window_capture.capture()
+        self.mouse_controller.hwnd = self.window_capture.hwnd
         limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
         
         if "newLevel" in self.templates:
@@ -486,6 +494,7 @@ class EatventureBot:
         self.mouse_controller.click(config.IDLE_CLICK_POS[0], config.IDLE_CLICK_POS[1], relative=True)
         
         screenshot = self.window_capture.capture()
+        self.mouse_controller.hwnd = self.window_capture.hwnd
         limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
         
         if "newLevel" in self.templates:
@@ -547,6 +556,7 @@ class EatventureBot:
         self.mouse_controller.click(config.IDLE_CLICK_POS[0], config.IDLE_CLICK_POS[1], relative=True)
         
         screenshot = self.window_capture.capture()
+        self.mouse_controller.hwnd = self.window_capture.hwnd
         limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
         
         if "newLevel" in self.templates:
@@ -597,6 +607,7 @@ class EatventureBot:
         time.sleep(0.3)
         
         screenshot = self.window_capture.capture()
+        self.mouse_controller.hwnd = self.window_capture.hwnd
         limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
         
         if "upgradeStation" in self.templates:

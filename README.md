@@ -62,6 +62,27 @@ berkala sebagai cadangan (`RENOVATE_CHECK_INTERVAL` / `FLY_CHECK_INTERVAL`).
 - Jika dialog Open tidak muncul: bot dijeda dan screenshot disimpan di `logs/fly/`. Cek HP,
   jalankan `progress.py set <city> <stage>`, lalu tekan Z.
 
+### Locator (OCR)
+
+`locator.py` membaca posisi dari layar dengan OCR bawaan Windows (`ocr.py` + `ocr_win.ps1`, tanpa
+instalasi tambahan, butuh bahasa Inggris di Windows):
+- Menu Renovate: "Before: <restoran sekarang>", "After: <restoran berikutnya>".
+- Menu Fly: "Fly to <city berikutnya>".
+
+Pasangan nama itu dicocokkan ke mapping. Banyak city punya pasangan yang sama, jadi `progress.json`
+dipakai sebagai petunjuk. Hasilnya **YAKIN** jika city di progress cocok atau hanya satu city yang
+cocok; selain itu hanya **TEBAKAN** dan progress tidak diubah otomatis.
+
+Locator dipakai otomatis:
+- Saat bot mulai (`LOCATE_ON_START`): progress.json diperbaiki jika hasilnya YAKIN.
+- Setelah pindah stage (`VERIFY_ARRIVAL`): nama restoran di dialog Open dicek terhadap mapping.
+- Saat transisi tidak pasti: bot tidak langsung dijeda, posisi dibaca ulang dulu.
+
+```powershell
+.\.venv\Scripts\python.exe locator.py        # bandingkan progress.json dengan layar game
+.\.venv\Scripts\python.exe locator.py --fix  # perbaiki progress.json jika hasilnya YAKIN
+```
+
 ### Recorder profil restoran
 
 Dengan `RECORD_PROFILES = True` di `config.py`, bot belajar sambil bekerja (`profile_recorder.py`):

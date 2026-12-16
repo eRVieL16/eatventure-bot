@@ -59,8 +59,13 @@
       "city_no": 9,
       "city": "Berlin",
       "started": "2026-12-16T08:26:17"
+    },
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:33:40"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-16T08:27:45"
+  "updated_at": "2026-12-16T08:33:40"
 }

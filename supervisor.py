@@ -10,6 +10,8 @@ import logging
 import time
 
 import config
+import locator
+import mapping
 import metrics
 import transition
 from profile_recorder import ProfileRecorder
@@ -71,6 +73,8 @@ class Supervisor:
         self._next_menu_check = None
         self._next_badge_check = 0.0
         self.bot.supervised_transitions = True   # bot lama tidak lagi memindah stage sendiri
+        self._locate_pending = bool(config.LOCATE_ON_START)   # cek posisi lewat OCR di tick pertama
+        self._arrival_img = None
 
     # ---- dipanggil dari main.py ----
     def resume(self):
@@ -87,6 +91,11 @@ class Supervisor:
         if self._last_end is not None and start - self._last_end <= MAX_IDLE_GAP:
             self.progress.stage_active_seconds += start - self._last_end
 
+        if self._locate_pending:
+            # dijalankan di loop utama (bukan di thread hotkey) karena membuka menu game
+            self._locate_pending = False
+            self.verify_position("mulai")
+
         if self.runner is None:
             self.runner = self._pick_runner()
 
@@ -101,6 +110,7 @@ class Supervisor:
 
         if outcome == STAGE_DONE:
             self._finish_stage()
+            self._check_arrival()
         elif end - self._last_save >= SAVE_EVERY:
             self.progress.save()
             self._last_save = end
@@ -139,10 +149,25 @@ class Supervisor:
 
         if result == transition.DONE:
             self.bot.state_machine.transition(State.WAIT_FOR_UNLOCK)
+            self._arrival_img = getattr(self._fly, "last_arrival_img", None)
             return STAGE_DONE
         if result == transition.UNSURE:
             logger.warning(f"[Supervisor] {kind} diklik tapi restoran baru belum terkonfirmasi. "
-                           "Progress TIDAK dimajukan.")
+                           "Posisi dicek lewat OCR...")
+            res = self._locate()
+            if res is not None and res.city_no is not None:
+                here = (res.city_no, res.stage_idx)
+                nxt = self.progress.peek_next()
+                if here == (nxt.city_no, nxt.stage_idx):
+                    logger.info("[Supervisor] OCR: sudah di stage berikutnya -> stage selesai")
+                    self.bot.state_machine.transition(State.WAIT_FOR_UNLOCK)
+                    return STAGE_DONE
+                if here == (self.progress.city_no, self.progress.stage_idx):
+                    logger.info("[Supervisor] OCR: masih di stage yang sama, dicoba lagi nanti")
+                    return None
+                if res.confident:
+                    self._apply_position(res, "setelah transisi tidak pasti")
+                    return None
             if config.FLY_PAUSE_IF_UNSURE:
                 nxt = self.progress.peek_next()
                 self.bot.running = False
@@ -150,6 +175,59 @@ class Supervisor:
                                f"jalankan 'progress.py set {nxt.city_name} {nxt.stage_idx + 1}', lalu "
                                f"tekan Z. Screenshot ada di logs/fly/.")
         return None
+
+    # ---- locator (OCR) ----
+    def _locate(self):
+        try:
+            res = locator.locate(self.bot, self.progress)
+            logger.info(f"[Locator] {res.describe()}")
+            return res
+        except Exception as e:
+            logger.warning(f"[Locator] Gagal membaca posisi dari layar: {e}")
+            return None
+
+    def _apply_position(self, res, why):
+        old = self.progress.describe()
+        self.progress.set_position(res.city_no, res.stage_idx)
+        self.progress.save()
+        self.runner = None
+        self.bot.recorder = None
+        logger.warning(f"[Locator] progress.json DIPERBAIKI ({why}): {old} -> {self.progress.describe()}")
+
+    def verify_position(self, why):
+        """Bandingkan progress.json dengan layar game; perbaiki jika hasil OCR YAKIN."""
+        res = self._locate()
+        if res is None or res.city_no is None:
+            return res
+        if (res.city_no, res.stage_idx) == (self.progress.city_no, self.progress.stage_idx):
+            logger.info("[Locator] Posisi di progress.json cocok dengan layar game")
+        elif res.confident:
+            self._apply_position(res, why)
+        else:
+            logger.warning(f"[Locator] Layar game tampaknya {mapping.describe(res.city_no, res.stage_idx)}, beda dengan "
+                           f"progress.json ({self.progress.describe()}), tapi belum pasti. progress.json "
+                           f"tidak diubah; cek lalu pakai 'progress.py set <city> <stage>' jika perlu.")
+        return res
+
+    def _check_arrival(self):
+        """Setelah pindah stage: nama di dialog Open harus sama dengan restoran yang diharapkan."""
+        img, self._arrival_img = self._arrival_img, None
+        if img is None or not config.VERIFY_ARRIVAL:
+            return
+        try:
+            seen = locator.read_arrival(img).next_restaurant
+        except Exception as e:
+            logger.warning(f"[Locator] OCR dialog Open gagal: {e}")
+            return
+        expected = self.progress.restaurant
+        if seen is None:
+            logger.info("[Locator] Nama restoran di dialog Open tidak terbaca")
+        elif seen == expected:
+            logger.info(f"[Locator] Dialog Open: {seen} (sesuai mapping)")
+        else:
+            logger.warning(f"[Locator] Dialog Open menunjukkan {seen}, mapping mengharapkan {expected}. "
+                           f"Cek posisi lewat menu...")
+            self.verify_position("dialog Open tidak sesuai mapping")
 
     def _pick_runner(self):
         p = self.progress

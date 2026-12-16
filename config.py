@@ -21,6 +21,10 @@ START_CITY_NO = 8      # Beirut (nomor city naik terus lintas putaran: 68, 128, 
 START_STAGE = 7        # 1-based: stage 7 = Mezze Bar
 PROGRESS_FILE = "progress.json"
 
+# Locator (OCR Windows): baca nama restoran/city dari menu Renovate/Fly
+LOCATE_ON_START = True         # saat bot mulai: cocokkan progress.json dengan layar, perbaiki jika YAKIN
+VERIFY_ARRIVAL = True          # setelah pindah stage: cek nama restoran di dialog Open
+
 # Recorder profil restoran (langkah 3): peta + posisi station -> profiles/<restoran>.json
 RECORD_PROFILES = True
 RECORD_SCAN_DELAY = 25         # detik setelah stage mulai sebelum peta dipindai (biar dialog/popup selesai)

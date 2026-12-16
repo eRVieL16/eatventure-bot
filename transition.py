@@ -72,6 +72,7 @@ class TransitionController:
         self.bot = bot
         self.mc = bot.mouse_controller
         self.debug_dir = Path(config.LOGS_DIR) / "fly"
+        self.last_arrival_img = None
 
     def _capture(self):
         img = self.bot.window_capture.capture()
@@ -177,6 +178,8 @@ class TransitionController:
             if hit is None:
                 return True
             x, y, name = hit
+            if attempt == 1:
+                self.last_arrival_img = self._capture()   # untuk cek nama restoran (locator)
             logger.info(f"[Transition] Tombol {name} ({x}, {y}) -> klik (percobaan {attempt})")
             self.mc.click(x, y)
             time.sleep(1.0)

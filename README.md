@@ -35,6 +35,31 @@ The bot operates through several intelligent states:
 6. **Smart Scrolling**: Navigates through the game map intelligently
 7. **Level Transitions**: Detects and progresses to new levels with Telegram notifications
 
+### Loop besar: city & stage
+
+`main.py` menjalankan `Supervisor` (`supervisor.py`). Supervisor tahu posisi bot di game dan
+menjalankan runner per stage. Saat ini semua stage memakai runner generik, yaitu state machine di atas.
+
+- `mapping.py`: urutan 60 city dan restoran tiap stage, dari wiki komunitas.
+- `progress.json`: posisi sekarang (city & stage) dan waktu aktif di stage itu. File ini dibuat
+  otomatis dari `START_CITY_NO`/`START_STAGE` di `config.py`.
+- `logs/stage_times.csv`: satu baris per stage selesai, berisi waktu aktif (jeda tidak dihitung).
+
+```powershell
+.\.venv\Scripts\python.exe progress.py               # lihat posisi
+.\.venv\Scripts\python.exe progress.py set Berlin 1  # koreksi posisi (nama atau nomor city, stage 1-based)
+```
+
+Stage dianggap selesai saat bot menekan tombol "Open". Di stage terakhir sebuah city, Supervisor
+membuka menu pesawat setiap `FLY_CHECK_INTERVAL` detik (`transition.py`):
+- Tombol Fly abu-abu (terkunci): menu ditutup dan bot lanjut bekerja.
+- Tombol Fly berwarna: bot klik Fly, menunggu tombol "Open"/unlock di city baru, lalu progress pindah ke
+  stage 1 city berikutnya.
+- Jika setelah Fly tombol itu tidak muncul: bot dijeda dan screenshot disimpan di `logs/fly/`. Cek HP,
+  jalankan `progress.py set <city> 1`, lalu tekan Z.
+
+Analisa dan roadmap ada di `docs/analisa-loop.html`.
+
 ## 📋 Requirements
 
 - **Operating System**: Windows 10/11

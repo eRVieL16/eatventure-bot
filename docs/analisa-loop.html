@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisa loop Eatventure Bot</title>
+<meta name="claude:search" content="Analisa teknis loop bot otomatisasi Eatventure dan usulan arsitektur satu loop besar: membaca city dan stage, lalu menjalankan profil bot per restoran. Berisi diagram state machine saat ini, diagram loop usulan, mapping interaktif 60 city ke 7 stage, frekuensi restoran, dan roadmap. Mirip dokumen desain arsitektur software dengan tabel data game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7e8,#14181f);--ink:light-dark(#1f2633,#eef1f6);--mute:light-dark(#5d6575,#a7afbd);
+--blue:light-dark(#1f8fe0,#49acf2);--blued:light-dark(#156bb0,#2b86cc);--wood:light-dark(#c4824a,#b9773f);
+--tile:light-dark(#ffffff,#1d232d);--line:light-dark(#ead9bb,#2c3441);--red:#e8392d;--sky:light-dark(#dff1ff,#172534);
+--floor:light-dark(#f3e3c4,#221d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3.4vw,34px)}h3{font-size:20px;margin-bottom:.35em}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace}
+.hero{background:var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px}.hero b{color:#fff}
+.verdict{background:rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;margin-top:8px}
+.verdict li{margin:.3em 0}.verdict ul{margin:0;padding-left:1.2em}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--blued);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav.toc a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:6px}
+.fig{background:var(--tile);border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 var(--line)}
+.fig b{display:block;font:600 clamp(30px,4vw,42px)/1 Fredoka,sans-serif;color:var(--blue)}
+.fig span{color:var(--mute);font-size:14.5px}
+.fig.hot b{color:var(--red)}
+.floor{background:var(--floor)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}figcaption{color:var(--mute);font-size:14.5px;margin-top:8px}
+.diag{background:var(--tile);border-radius:18px;padding:12px;overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+ol.issues{padding-left:1.2em;margin:0}ol.issues li{margin-bottom:.7em}
+ol.issues b{color:var(--red)}
+.code{position:relative;background:#1b212b;color:#e8edf5;border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.code pre{margin:0}.code code{color:inherit}
+.copy{position:absolute;top:8px;right:8px;background:var(--blue);color:#fff;border:0;border-radius:10px;font:700 13px Nunito,sans-serif;padding:8px 12px;min-height:36px;cursor:pointer}
+.copy:focus-visible{outline:3px solid #fff}
+.c{color:#8fa1b8}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.part{background:var(--tile);border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 var(--line)}
+.part h3{color:var(--blue)}
+.part p{font-size:15.5px;margin:0}
+.sky{background:var(--sky)}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.find input{font:16px Nunito,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--ink);min-height:44px;width:min(320px,100%)}
+.find input:focus-visible{outline:3px solid var(--blue);border-color:var(--blue)}
+.find label{font-weight:700}
+.cities{display:grid;gap:6px}
+.crow{display:grid;grid-template-columns:44px minmax(110px,150px) minmax(0,1fr);gap:10px;align-items:center;background:var(--tile);border-radius:14px;padding:8px 10px;box-shadow:0 2px 0 var(--line)}
+.crow .n{font:600 18px Fredoka,sans-serif;color:var(--mute);text-align:right}
+.crow .nm{font-weight:800}.crow .tw{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.crow.now{outline:3px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);white-space:nowrap}
+.chip.k1{background:#fde9a8;color:#3a2c00;border-color:#f2cf55}
+.chip.k2{background:#ffd9b0;color:#3d2100;border-color:#f3a85c}
+.chip.k3{background:#c9ecd2;color:#0d3318;border-color:#77c78d}
+.chip.k4{background:#cfe6fb;color:#082d4d;border-color:#7ab8ec}
+.chip.k5{background:#e8d5f5;color:#2d1145;border-color:#b98be0}
+.chip.cur{outline:3px solid var(--red);outline-offset:1px}
+.chip.hl{background:var(--red);color:#fff;border-color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;font-size:14px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0 8px}
+.cmp .part ol{margin:6px 0 0;padding-left:1.4em;font-size:15px}
+.cmp .part li.sw{color:var(--red);font-weight:800}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:16px;border-radius:8px;background:var(--blue)}
+.bar.k1 i{background:#e9b820}.bar.k2 i{background:#ee8c2c}.bar.k3 i{background:#3fae5c}.bar.k4 i{background:var(--blue)}.bar.k5 i{background:#9a5fd0}
+.bar b{text-align:right}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:var(--tile);border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;font:600 22px Fredoka,sans-serif}
+.step p{margin:.2em 0 0;font-size:15.5px}
+.warn{background:var(--tile);border-left:0;border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 var(--line)}
+.warn li{margin:.35em 0}
+details.cat{background:var(--tile);border-radius:14px;padding:10px 14px;margin-bottom:8px;box-shadow:0 2px 0 var(--line)}
+details.cat summary{cursor:pointer;font-weight:800;min-height:28px}
+details.cat ul{margin:8px 0 2px;padding-left:1.2em;font-size:15px}
+footer{font-size:14.5px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.dash{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}}
+@media(max-width:600px){.crow{grid-template-columns:34px minmax(0,1fr)}.crow .chips{grid-column:1/-1}.bar{grid-template-columns:minmax(100px,130px) minmax(0,1fr) 30px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <h1>Satu loop besar: baca posisi, pilih profil restoran, kerjakan sampai stage selesai</h1>
+   <p>Ke-416 stage Eatventure (60 city × 6–7 stage) hanya tersusun dari <b>43 restoran</b> yang berulang dengan urutan berbeda. Jadi “bot per stage” cukup <b>43 profil restoran</b>, dan urutannya diatur oleh satu tabel mapping.</p>
+   <div class="verdict">
+    <ul>
+     <li><b>Posisi sekarang:</b> Beirut (city 8), stage 7 Mezze Bar, berikutnya Fly to Berlin.</li>
+     <li><b>Langkah pertama:</b> bungkus bot sekarang sebagai profil “generik” di dalam loop besar, lalu catat waktu per stage.</li>
+     <li><b>Sumber percepatan:</b> profil yang tahu posisi station, jadi bot tidak perlu scan dan scroll membabi buta.</li>
+    </ul>
+   </div>
+  </div>
+  <figure>
+   <svg viewBox="0 0 520 430" role="img" aria-label="Loop besar: progress.json ke Locator, Locator ke mapping city dan stage, mapping memilih profil restoran, StageRunner menjalankan profil sampai stage selesai, Transition pindah stage atau terbang ke city berikutnya, lalu kembali ke progress.json">
+    <defs>
+     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+    </defs>
+    <ellipse cx="260" cy="218" rx="190" ry="160" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="22"/>
+    <g fill="none" stroke="#fff" stroke-width="3" marker-end="url(#ah)">
+     <path class="dash" stroke-dasharray="8 4" d="M318 74 C390 90 430 120 446 160"/>
+     <path class="dash" stroke-dasharray="8 4" d="M452 262 C440 310 400 340 352 356"/>
+     <path class="dash" stroke-dasharray="8 4" d="M180 360 C120 340 84 306 70 262"/>
+     <path class="dash" stroke-dasharray="8 4" d="M74 160 C94 116 140 86 196 74"/>
+    </g>
+    <g font-family="Fredoka, Nunito, sans-serif" text-anchor="middle">
+     <rect x="186" y="34" width="148" height="64" rx="16" fill="#fff"/><rect x="186" y="90" width="148" height="8" rx="4" fill="#cfe3f5"/>
+     <text x="260" y="62" font-size="17" fill="#1f2633" font-weight="600">Locator</text>
+     <text x="260" y="82" font-size="12.5" fill="#55607a">baca city + stage</text>
+     <rect x="376" y="166" width="136" height="90" rx="16" fill="#fff"/>
+     <text x="444" y="196" font-size="17" fill="#1f2633" font-weight="600">Mapping</text>
+     <text x="444" y="216" font-size="12.5" fill="#55607a">Beirut · stage 7</text>
+     <text x="444" y="236" font-size="12.5" fill="#e8392d" font-weight="600">→ Mezze Bar</text>
+     <rect x="180" y="330" width="160" height="72" rx="16" fill="#fff"/>
+     <text x="260" y="358" font-size="17" fill="#1f2633" font-weight="600">StageRunner</text>
+     <text x="260" y="378" font-size="12.5" fill="#55607a">profil Mezze Bar</text>
+     <text x="260" y="394" font-size="12.5" fill="#55607a">loop kecil s/d selesai</text>
+     <rect x="8" y="166" width="136" height="90" rx="16" fill="#fff"/>
+     <text x="76" y="196" font-size="17" fill="#1f2633" font-weight="600">Transition</text>
+     <text x="76" y="216" font-size="12.5" fill="#55607a">stage berikut / Fly</text>
+     <text x="76" y="236" font-size="12.5" fill="#55607a">simpan progress</text>
+    </g>
+    <g font-family="Nunito, sans-serif" font-size="12.5" fill="#fff" font-weight="700">
+     <text x="512" y="40" text-anchor="end">nomor city, stage →</text>
+     <text x="512" y="414" text-anchor="end">← nama restoran</text>
+     <text x="8" y="414">← STAGE_DONE</text>
+     <text x="8" y="40">city/stage baru →</text>
+    </g>
+    <circle cx="260" cy="218" r="62" fill="#156bb0"/>
+    <text x="260" y="212" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" fill="#fff" font-weight="600">43 profil</text>
+    <text x="260" y="232" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#dbeeff">JSON per restoran</text>
+   </svg>
+   <figcaption style="color:#dbeeff">Loop besar yang diusulkan. Satu putaran sama dengan satu stage. Di dalam StageRunner ada loop kecil yang spesifik per restoran.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Bagian">
+ <a href="#angka">Angka kunci</a><a href="#sekarang">Loop sekarang</a><a href="#usulan">Arsitektur usulan</a><a href="#mapping">Mapping city</a><a href="#profil">Profil restoran</a><a href="#roadmap">Roadmap</a><a href="#catatan">Catatan data</a>
+</nav>
+
+<section class="band" id="angka">
+ <div class="in">
+  <h2>Banyak stage, sedikit restoran unik</h2>
+  <div class="figs">
+   <div class="fig"><b>60</b><span>city per putaran (setelah Santiago kembali ke San Francisco = city 61)</span></div>
+   <div class="fig"><b>416</b><span>stage per putaran (58 city × 7, 2 city × 6)</span></div>
+   <div class="fig"><b>43</b><span>restoran unik, yaitu jumlah profil yang perlu dibuat</span></div>
+   <div class="fig"><b>29</b><span>urutan unik, karena hampir semua city punya “kembaran”</span></div>
+   <div class="fig hot"><b>8 / 17</b><span>klik red icon di live test 2 menit yang tidak menemukan station</span></div>
+   <div class="fig hot"><b>12</b><span>scroll dalam 2 menit, sebagian karena dipaksa counter, bukan kebutuhan</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band floor" id="sekarang">
+ <div class="in">
+  <h2>Loop sekarang generik dan buta posisi</h2>
+  <p>Bot sekarang adalah satu state machine (11 state) yang sama untuk semua restoran. Bot tidak tahu sedang di city atau stage mana. Setiap siklus ia men-scan seluruh layar dengan 12 template red icon, mengklik yang ditemukan, lalu berharap muncul panel upgrade.</p>
+  <figure class="diag">
+   <svg viewBox="0 0 960 360" role="img" aria-label="State machine saat ini: FIND_RED_ICONS ke CLICK_RED_ICON ke CHECK_UNLOCK ke SEARCH_UPGRADE_STATION ke HOLD_UPGRADE_STATION, setiap 2 upgrade ke UPGRADE_STATS, lalu OPEN_BOXES, SCROLL, kembali ke FIND. Gagal cari station langsung ke OPEN_BOXES. Template newLevel di banyak state ke TRANSITION_LEVEL lalu WAIT_FOR_UNLOCK.">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8392d"/></marker></defs>
+    <g font-family="Nunito, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">
+     <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <rect x="10" y="40" width="150" height="46" rx="12"/><rect x="200" y="40" width="150" height="46" rx="12"/><rect x="390" y="40" width="150" height="46" rx="12"/>
+      <rect x="580" y="40" width="170" height="46" rx="12"/><rect x="790" y="40" width="160" height="46" rx="12"/>
+      <rect x="790" y="160" width="160" height="46" rx="12"/><rect x="480" y="160" width="150" height="46" rx="12"/><rect x="200" y="160" width="150" height="46" rx="12"/>
+      <rect x="200" y="290" width="170" height="46" rx="12" stroke-dasharray="5 4"/><rect x="480" y="290" width="170" height="46" rx="12" stroke-dasharray="5 4"/>
+     </g>
+     <g fill="currentColor">
+      <text x="85" y="68">FIND_RED_ICONS</text><text x="275" y="68">CLICK_RED_ICON</text><text x="465" y="68">CHECK_UNLOCK</text>
+      <text x="665" y="62">SEARCH_UPGRADE</text><text x="665" y="77">_STATION</text>
+      <text x="870" y="62">HOLD_UPGRADE</text><text x="870" y="77">_STATION</text>
+      <text x="870" y="188">UPGRADE_STATS</text><text x="555" y="188">OPEN_BOXES</text><text x="275" y="188">SCROLL</text>
+      <text x="285" y="318">TRANSITION_LEVEL</text><text x="565" y="318">WAIT_FOR_UNLOCK</text>
+     </g>
+     <g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#a2)">
+      <path d="M160 63H196"/><path d="M350 63H386"/><path d="M540 63H576"/><path d="M750 63H786"/>
+      <path d="M870 86V156"/><path d="M790 183H634"/><path d="M480 183H354"/>
+      <path d="M200 183H85V90"/><path d="M555 160V120H85"/><path d="M650 313H760V100"/>
+      <path d="M370 313H476"/>
+     </g>
+     <path d="M665 86V140H600V156" stroke="#e8392d" stroke-width="2" fill="none" marker-end="url(#a3)"/>
+     <path d="M85 86V250H285V286" stroke="#e8392d" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#a3)"/>
+     <g font-weight="600" font-size="11.5">
+      <text x="875" y="126" text-anchor="start" fill="currentColor">tiap 2 upgrade</text>
+      <text x="700" y="133" fill="#e8392d" text-anchor="start">tidak ketemu (47%)</text>
+      <text x="140" y="203" fill="currentColor">tiap 2 siklus</text>
+      <text x="430" y="113" fill="currentColor">siklus &lt; 2</text>
+      <text x="180" y="244" fill="#e8392d">template newLevel</text>
+      <text x="420" y="306" fill="currentColor">klik newLevel</text>
+      <text x="782" y="300" text-anchor="start" fill="currentColor">unlock</text>
+     </g>
+    </g>
+   </svg>
+   <figcaption>State machine di <code>bot.py</code>. Garis merah adalah jalur pemborosan atau jalur yang memotong siklus. Template newLevel dicek di FIND, OPEN_BOXES, SCROLL dan UPGRADE_STATS. Ada juga CHECK_NEW_LEVEL (dari badge pesawat) yang tidak digambar.</figcaption>
+  </figure>
+
+  <div class="two" style="margin-top:28px">
+   <div>
+    <h3>Di mana waktu terbuang</h3>
+    <ol class="issues">
+     <li><b>Pencarian buta.</b> Setiap siklus menjalankan 12 template red icon × seluruh layar, ditambah 5 template box dan template newLevel. Bot tidak menyimpan posisi station yang sudah diketahui, kecuali <code>successful_red_icon_positions</code> (hanya koordinat y, hilang saat scroll).</li>
+     <li><b>Klik yang gagal.</b> Di live test, 8 dari 17 klik red icon berakhir “Upgrade station not found”, misalnya karena slot kosong, station yang sudah MAX, atau panel yang belum muncul.</li>
+     <li><b>Scroll dipaksa counter.</b> <code>cycle_counter</code> dinaikkan di FIND_RED_ICONS <em>dan</em> di OPEN_BOXES. Akibatnya bot scroll setelah 2 siklus walaupun masih ada pekerjaan di layar, lalu arah scroll bolak-balik 5× naik dan 5× turun tanpa tahu posisi.</li>
+     <li><b>Hold berbatas waktu.</b> Hold berhenti saat tombol upgrade hilang atau setelah 10 detik. Tidak ada target level per station (misalnya sampai milestone 25/50/100), jadi prioritas station tidak terkendali.</li>
+     <li><b>Stats tanpa konteks.</b> Stats upgrade dijalankan tiap 2 upgrade station dengan 20 klik di item pertama (84 klik per 2 menit di live test), tanpa memperhitungkan stage mana yang sedang dikerjakan.</li>
+     <li><b>Tidak ada ingatan.</b> Bot tidak tahu kapan stage selesai, berapa lama satu stage, atau sedang di city mana. Setelah restart, semua dimulai dari nol.</li>
+    </ol>
+   </div>
+   <div>
+    <h3>Yang sudah bagus dan tetap dipakai</h3>
+    <ol class="issues" style="list-style:disc">
+     <li>Capture lewat ImageGrab + koordinat client yang sudah dikalibrasi, termasuk fix resize kemarin.</li>
+     <li>Forbidden zone dan filter klik yang melindungi tombol menu.</li>
+     <li>Hold upgrade dengan deteksi tombol hilang, yang cocok untuk station yang belum dikenal.</li>
+     <li>Pemulihan error di <code>StateMachine.update()</code>.</li>
+     <li>Alur transisi newLevel → unlock, yang tinggal dipindah ke modul Transition.</li>
+    </ol>
+    <p style="margin-top:14px">Seluruh state machine ini tidak dibuang. Ia menjadi <b>GenericStageRunner</b>, yaitu fallback untuk restoran yang belum punya profil.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="usulan">
+ <div class="in">
+  <h2>Arsitektur usulan: lima bagian kecil, satu loop</h2>
+  <div class="parts">
+   <div class="part"><h3>progress.json</h3><p>Sumber kebenaran: <code>city_no</code> (terus naik: 8, 68, 128…) dan <code>stage_idx</code>. Diperbarui setiap Transition, jadi restart bot langsung melanjutkan.</p></div>
+   <div class="part"><h3>Locator</h3><p>Memverifikasi posisi di layar. Murah: jumlah station dan max level (25/50/75/150/250) sudah membedakan jenis stage. Pasti: nama makanan di panel station (“Level 1 Shish Taouk”) dibaca OCR lalu dicocokkan ke set makanan restoran.</p></div>
+   <div class="part"><h3>Mapping</h3><p>Tabel 60 city → urutan restoran (di bawah). <code>(city_no−1) % 60</code> memberi city dalam putaran, <code>stage_idx</code> memberi restoran.</p></div>
+   <div class="part"><h3>StageRunner + profil</h3><p>Satu kelas, 43 file JSON. Profil berisi station, posisi (offset scroll + x,y), prioritas, target level, dan kebiasaan stats/box. Profil dipilih lewat nama restoran, bukan lewat city.</p></div>
+   <div class="part"><h3>Transition</h3><p>Mendeteksi stage selesai, menekan tombol pindah stage atau Fly ke city berikut, menunggu unlock, lalu memperbarui progress.json.</p></div>
+  </div>
+
+  <div class="two">
+   <div>
+    <h3>Loop besar (supervisor)</h3>
+    <div class="code"><button class="copy" data-c="c1" id="cp1">Copy</button><pre><code id="c1"><span class="c"># supervisor.py — satu loop besar</span>
+from mapping import CITY_ORDER      <span class="c"># 60 city → urutan restoran</span>
+from profiles import load_profile   <span class="c"># 43 profil JSON, None jika belum ada</span>
+from progress import Progress       <span class="c"># progress.json</span>
+
+def main_loop(io):
+    prog = Progress.load()              <span class="c"># mis. city_no=8, stage_idx=6</span>
+    while io.running:
+        city = CITY_ORDER[(prog.city_no - 1) % 60]
+        restaurant = city.stages[prog.stage_idx]
+
+        if not locator.verify(io, restaurant):
+            prog = locator.relocate(io, prog)   <span class="c"># OCR + mapping</span>
+            continue
+
+        profile = load_profile(restaurant)
+        runner = (ProfiledRunner(profile, io) if profile
+                  else GenericStageRunner(io))  <span class="c"># bot lama</span>
+        t0 = time.time()
+        outcome = runner.run()              <span class="c"># loop kecil per stage</span>
+        metrics.log(city.name, restaurant, time.time() - t0)
+
+        if outcome == "STAGE_DONE":
+            last = prog.stage_idx == len(city.stages) - 1
+            transition.fly_next_city(io) if last else transition.next_stage(io)
+            prog.advance(len(city.stages)); prog.save()</code></pre></div>
+   </div>
+   <div>
+    <h3>Loop kecil + contoh profil</h3>
+    <div class="code"><button class="copy" data-c="c2" id="cp2">Copy</button><pre><code id="c2">class ProfiledRunner:
+    def run(self):
+        self.io.scroll_to_top()          <span class="c"># posisi scroll baku</span>
+        while not self.stage_complete():
+            for st in self.profile.next_targets():
+                self.io.scroll_to(st.scroll)
+                if self.io.badge_at(st.badge):   <span class="c"># cek 1 area kecil</span>
+                    self.io.tap(st.pos)
+                    self.io.hold_upgrade(until=st.target)
+            self.maybe_stats(); self.maybe_boxes()
+        return "STAGE_DONE"</code></pre></div>
+    <div class="code"><button class="copy" data-c="c3" id="cp3">Copy</button><pre><code id="c3"><span class="c">// profiles/coffee_truck.json (posisi = contoh)</span>
+{ "name": "Coffee Truck", "kind": "truck",
+  "max_level": 75,
+  "stations": [
+    {"food": "Coffee",    "scroll": 0, "pos": [120, 430]},
+    {"food": "Croissant", "scroll": 0, "pos": [205, 470]},
+    {"food": "Sandwich",  "scroll": 1, "pos": [150, 380]}
+  ],
+  "targets": [25, 50, 75],
+  "priority": ["Sandwich", "Croissant", "Coffee"] }</code></pre></div>
+    <p style="font-size:14.5px;color:var(--mute)">Angka posisi di atas hanya contoh. Posisi asli direkam otomatis oleh recorder (lihat roadmap langkah 3).</p>
+   </div>
+  </div>
+  <h3 style="margin-top:10px">Kenapa ini lebih cepat</h3>
+  <p>Profil mengganti “scan seluruh layar, klik, berharap” dengan “ke station X, cek badge di satu titik, hold sampai target”. Klik yang gagal dan scroll yang tidak perlu hilang. Bot juga tahu kapan stage selesai, jadi langsung pindah stage. Besar percepatannya belum bisa diangka sebelum waktu per stage dicatat (langkah 1 roadmap). Karena itu metrik dipasang lebih dulu, sebelum optimasi.</p>
+ </div>
+</section>
+
+<section class="band sky" id="mapping">
+ <div class="in">
+  <h2>Mapping city → stage: urutan sama, restoran berbeda posisi</h2>
+  <p>Data diambil dari wiki komunitas Eatventure. Yang perlu diperhatikan: <b>Beirut dan Istanbul</b> sama-sama punya Baklava Shop, Kebab Shop, dan Coffee House, tapi di stage 4–6 urutannya berbeda. Profil dipilih per restoran, jadi perbedaan urutan cukup ditangani oleh mapping.</p>
+  <div class="cmp" id="cmp"></div>
+  <div class="key" id="key"></div>
+  <div class="find">
+   <label for="q">Cari city atau restoran</label>
+   <input id="q" type="search" placeholder="mis. Beirut, Kebab Shop" autocomplete="off">
+   <span id="cnt" style="color:var(--mute);font-size:14.5px"></span>
+  </div>
+  <div class="cities" id="cities"></div>
+ </div>
+</section>
+
+<section class="band" id="profil">
+ <div class="in">
+  <div class="two">
+   <div>
+    <h2>Profil mana dulu: urutkan dari yang paling sering muncul</h2>
+    <p>Satu profil Coffee Truck langsung dipakai di 20 city. Tujuh profil teratas sudah menutup 114 dari 416 stage (27%).</p>
+    <div class="bars" id="bars"></div>
+   </div>
+   <div>
+    <h2>Lima jenis stage</h2>
+    <p>Posisi stage dalam city menentukan jenisnya, dan jenis menentukan logika dasar StageRunner.</p>
+    <div id="cats"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band floor" id="roadmap">
+ <div class="in">
+  <h2>Roadmap: bot tetap jalan di setiap langkah</h2>
+  <div class="steps">
+   <div class="step"><div><h3>Loop besar + progress.json + metrik</h3><p>Bungkus state machine sekarang menjadi <code>GenericStageRunner</code> di bawah supervisor. Tambahkan <code>mapping.py</code> (data di halaman ini) dan <code>progress.json</code> (mulai: city 8, stage 7). Catat waktu per stage ke CSV. Perilaku bot belum berubah, tapi sekarang terukur.</p></div></div>
+   <div class="step"><div><h3>Transition dan deteksi “stage selesai”</h3><p>Pindahkan TRANSITION_LEVEL/WAIT_FOR_UNLOCK ke modul Transition, tambahkan cabang Fly untuk stage terakhir, dan update progress setelah berhasil. Alur pindah stage di tengah city belum terlihat di game, jadi perlu direkam dulu dengan <code>calibrate.py</code>.</p></div></div>
+   <div class="step"><div><h3>Recorder profil (belajar sekali, pakai berkali-kali)</h3><p>Saat GenericStageRunner berhasil meng-upgrade sebuah station, simpan <code>(restoran, offset scroll, posisi, nama makanan)</code>. Kunjungan berikutnya ke restoran yang sama di city lain langsung memakai profilnya. Mulai dari Coffee Truck, Ice Cream Stand, Food Truck, Street Nuts.</p></div></div>
+   <div class="step"><div><h3>Locator dengan OCR</h3><p>Verifikasi restoran lewat nama makanan di panel station, memakai OCR bawaan Windows atau Tesseract, plus jumlah station dan max level. Dipakai saat start dan saat progress meragukan.</p></div></div>
+   <div class="step"><div><h3>Tuning per jenis lalu per restoran</h3><p>Target level dan prioritas per station, frekuensi stats dan box per jenis stage. Bandingkan waktu per stage dari CSV sebelum dan sesudah tuning.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="catatan">
+ <div class="in">
+  <h2>Catatan data: verifikasi di game sebelum dipakai</h2>
+  <div class="warn">
+   <ul>
+    <li>Mapping berasal dari wiki komunitas (eatventure-games.fandom.com, diambil 16 Desember 2026). Wiki tidak mencantumkan versi game, jadi update game bisa mengubah urutan.</li>
+    <li><b>Helsinki dan Gothenburg</b>: wiki mencatat stage 3 sebagai “Ice Cream Stand”, padahal stage 3 selalu truck, dan halaman Restaurants mencantumkan keduanya di Ice Cream Truck. Kemungkinan seharusnya Ice Cream Truck. Halaman ini sudah memakai koreksi tersebut.</li>
+    <li><b>New York, San Diego, Toronto, Pittsburgh</b> hanya punya 6 stage (satu small restaurant lebih sedikit).</li>
+    <li>Wiki hanya mencantumkan daftar makanan per restoran. Posisi station di layar, urutan unlock, dan waktu tidak ada di sana, jadi profil harus dibuat dari rekaman layar.</li>
+    <li>Urutan city berasal dari daftar WriterParty (2023): city 61 kembali ke San Francisco. Halaman city di wiki menulis “Brussels is the 4th city”, padahal di daftar itu nomor 34. Untuk nomor, daftar WriterParty yang dipakai.</li>
+    <li>Posisi sekarang (Beirut, Mezze Bar) disimpulkan dari station yang terlihat kemarin (Shish Taouk, Falafel, Hummus, Turkish Coffee, Steak) dan dari tombol “Fly to Berlin”. Nomor putarannya (8, 68, 128…) belum diketahui.</li>
+   </ul>
+  </div>
+  <footer style="margin-top:18px">Sumber: <a href="https://eatventure.fandom.com/wiki/Restaurants">Eatventure Wiki: Restaurants</a> · <a href="https://eatventure-games.fandom.com/wiki/Beirut">Eatventure Game Wiki: halaman per city</a> · <a href="https://writerparty.com/party/eatventure-full-list-of-all-cities-and-city-numbers/">WriterParty: daftar 60 city</a> · Angka live test dari sesi kalibrasi 15 Desember 2026 (POCO X3 GT).</footer>
+ </div>
+</section>
+
+<script>
+{
+const R={
+"Lemonade Stand":[1,["Lemonade"]],"Hot Dog Stand":[1,["Hot Dog"]],"Ice Cream Stand":[1,["Ice Cream"]],"Street Nuts":[1,["Nuts"]],"Dango Stand":[1,["Dango"]],
+"Food Stand":[2,["Soda","Hot Dog"]],"News Stand":[2,["Newspaper","Moon Bar"]],"Taco Stand":[2,["Tacos","Wrap"]],"Floral Stand":[2,["Rose","Cactus"]],"Big Ice Cream Stand":[2,["Ice Cream","Popsicle"]],"Waffle Stand":[2,["Waffles","Donut"]],"Curry Wurst Stand":[2,["Soda","Curry Wurst"]],
+"Food Truck":[3,["Fries","Wrap","Milk Shake"]],"Coffee Truck":[3,["Coffee","Croissant","Sandwich"]],"Ice Cream Truck":[3,["Ice Cream","Popsicle","Moon Bar"]],"Ramen Truck":[3,["Ramen","Kare-Raisu","Green Tea"]],
+"Cafe":[4,["Coffee","Muffins","Cheese Cake","Sandwich"]],"Fast Food":[4,["Soda","Fries","Burger","Nuggets","Pizza"]],"Drive Thru":[4,["Donut","Coffee","Cookies","Croissant","Muffins","Ice Cream","Milk Shake"]],"Pizzeria":[4,["Pizza","Soda","Garlic Bread","Calzone"]],"Coffee House":[4,["Turkish Coffee","Mocktail","Nuts","Sandwich","Baklava","Knaef"]],"Mocktail Bar":[4,["Mocktail","Grape Juice","Nuts","Sandwich"]],"Joghurt House":[4,["Frozen Joghurt","Popsicle","Ice Cream","Milkshake"]],"Tapas Bar":[4,["Apple Juice","Sandwich","Olives","Shrimps"]],"Sushi Bar":[4,["Sushi","Sashimi","Green Tea","Mochi","Kare-Raisu"]],"Cheese Shop":[4,["Cheese","Mozzarella","Baguette","Feta","Cottage Cheese","Blue Cheese"]],"Fish and Chips Shop":[4,["Fish n'Chips","Fries","Soda","Burger","Sausages"]],"Cafe Napolita":[4,["Coffee","Moon Bar","Muffins","Baguette"]],"Dessert Co":[4,["Milk Shake","Waffles","Pancakes","Sweet Balls","Tiramisu"]],"Baklava Shop":[4,["Baklava","Turkish Delight","Sweet Balls","Knaef"]],"Kebab Shop":[4,["Doner Kebab","Burger","Soda","Wrap","Turkish Coffee"]],"Lobster House":[4,["Grape Juice","Salad","Tomato Soup","Fish n'Chips","Oyster","Lobster"]],"Dumpling Hut":[4,["Dumplings","Tomato Soup","Dango","Sweet Balls"]],"Burrito King":[4,["Soda","Tacos","Wrap","Milk Shake"]],
+"Restaurant":[5,["Grape Juice","Salad","Tomato Soup","Spaghetti","Special Burger","Fish","Cheese Cake","Turkey","Steak","Lobster"]],"Diner":[5,["Coffee","Soda","Egg","Fries","Onion Rings","Burger","Pizza","Ice Cream","Pancakes","Waffles"]],"Big Drive Thru":[5,["Soda","Fries","Onion Rings","Burger","Nuggets","Chicken Bucket","Milk Shake","Pizza","Hot Dog","Special Burger"]],"Seafood Restaurant":[5,["Grape Juice","Salad","Tomato Soup","Garlic Bread","Fish n'Chips","Shrimps","Fish","Sweet Balls","Lobster","Oyster"]],"Italiano":[5,["Salad","Tomato Soup","Grape Juice","Mozzarella","Spaghetti","Calzone","Pizza","Lasagne","Ravioli","Tiramisu"]],"Mezze Bar":[5,["Doner Kebab","Turkish Coffee","Mocktail","Salad","Hummus","Falafel","Shish Taouk","Steak","Baklava","Knaef"]],"Apple Juice Bar":[5,["Apple Juice","Mocktail","Grape Juice","Nuts","Fries","Garlic Bread","Curry Wurst","Pizza","Burger","Steak"]],"The Fresh Kitchen":[5,["Grape Juice","Apple Juice","Tomato Soup","Lasagne","Spaghetti","Ravioli","Ramen","Shish Taouk","Fish","Oyster"]],"Drive Thru Take Out":[5,["Soda","Fries","Onion Rings","Nuggets","Hot Dog","Chicken Bucket","Burger","Doner Kebab","Fish n'Chips","Pizza"]]
+};
+const KIND={1:["Small stand","1 station · max 25"],2:["Big stand","2 station · max 50"],3:["Truck","3 station · max 75"],4:["Small restaurant","4–7 station · max 150"],5:["Big restaurant","10 station · max 250"]};
+const RAW=`San Francisco|Lemonade Stand>Food Stand>Food Truck>Cafe>Fast Food>Drive Thru>Restaurant
+New York|Hot Dog Stand>News Stand>Coffee Truck>Pizzeria>Coffee House>Diner
+Miami|Ice Cream Stand>Taco Stand>Ice Cream Truck>Mocktail Bar>Joghurt House>Tapas Bar>Big Drive Thru
+Paris|Ice Cream Stand>Food Stand>Coffee Truck>Cafe>Sushi Bar>Drive Thru>Seafood Restaurant
+London|Street Nuts>Floral Stand>Ice Cream Truck>Cheese Shop>Pizzeria>Fish and Chips Shop>Big Drive Thru
+Tokyo|Dango Stand>Big Ice Cream Stand>Ramen Truck>Fast Food>Sushi Bar>Mocktail Bar>Restaurant
+Venice|Ice Cream Stand>Waffle Stand>Coffee Truck>Cafe Napolita>Pizzeria>Dessert Co>Italiano
+Beirut|Street Nuts>Floral Stand>Ice Cream Truck>Baklava Shop>Kebab Shop>Coffee House>Mezze Bar
+Berlin|Ice Cream Stand>Curry Wurst Stand>Food Truck>Cafe>Kebab Shop>Sushi Bar>Apple Juice Bar
+Oslo|Street Nuts>Curry Wurst Stand>Coffee Truck>Cheese Shop>Lobster House>Fish and Chips Shop>Restaurant
+Rome|Ice Cream Stand>Waffle Stand>Coffee Truck>Dessert Co>Pizzeria>Cafe Napolita>Italiano
+Warsaw|Street Nuts>Curry Wurst Stand>Coffee Truck>Cheese Shop>Dumpling Hut>Cafe>The Fresh Kitchen
+Johannesburg|Dango Stand>Floral Stand>Ice Cream Truck>Fast Food>Mocktail Bar>Burrito King>Drive Thru Take Out
+Stockholm|Street Nuts>Curry Wurst Stand>Coffee Truck>Coffee House>Lobster House>Joghurt House>The Fresh Kitchen
+Mexico City|Ice Cream Stand>Taco Stand>Food Truck>Tapas Bar>Burrito King>Mocktail Bar>Drive Thru Take Out
+Portland|Hot Dog Stand>Food Stand>Ramen Truck>Cafe>Joghurt House>Lobster House>Diner
+Toronto|Ice Cream Stand>News Stand>Food Truck>Fast Food>Mocktail Bar>Drive Thru Take Out
+Sydney|Lemonade Stand>Big Ice Cream Stand>Ice Cream Truck>Fish and Chips Shop>Kebab Shop>Cafe Napolita>Seafood Restaurant
+Lyon|Street Nuts>Waffle Stand>Coffee Truck>Dessert Co>Cheese Shop>Drive Thru>The Fresh Kitchen
+Glasgow|Lemonade Stand>Floral Stand>Food Truck>Dumpling Hut>Fish and Chips Shop>Burrito King>Big Drive Thru
+Beijing|Dango Stand>News Stand>Ramen Truck>Pizzeria>Sushi Bar>Dumpling Hut>Restaurant
+Bruges|Lemonade Stand>Big Ice Cream Stand>Coffee Truck>Cafe Napolita>Baklava Shop>Tapas Bar>Italiano
+Istanbul|Ice Cream Stand>Floral Stand>Ice Cream Truck>Kebab Shop>Coffee House>Baklava Shop>Mezze Bar
+Hamburg|Street Nuts>Curry Wurst Stand>Food Truck>Cafe>Kebab Shop>Sushi Bar>Apple Juice Bar
+Zurich|Hot Dog Stand>Curry Wurst Stand>Ramen Truck>Cheese Shop>Lobster House>Fish and Chips Shop>Restaurant
+Milan|Street Nuts>Floral Stand>Ice Cream Truck>Dessert Co>Pizzeria>Cafe Napolita>Italiano
+Budapest|Dango Stand>Waffle Stand>Coffee Truck>Fast Food>Coffee House>Drive Thru>Mezze Bar
+Nairobi|Dango Stand>Food Stand>Food Truck>Joghurt House>Tapas Bar>Mocktail Bar>Big Drive Thru
+Helsinki|Hot Dog Stand>News Stand>Ice Cream Truck>Cafe>Cheese Shop>Dessert Co>The Fresh Kitchen
+Sao Paulo|Ice Cream Stand>Taco Stand>Food Truck>Tapas Bar>Burrito King>Mocktail Bar>Drive Thru Take Out
+Seattle|Lemonade Stand>Food Stand>Food Truck>Cafe>Fast Food>Drive Thru>Restaurant
+San Diego|Hot Dog Stand>News Stand>Coffee Truck>Pizzeria>Coffee House>Diner
+Santa Monica|Ice Cream Stand>Taco Stand>Ice Cream Truck>Mocktail Bar>Joghurt House>Tapas Bar>Big Drive Thru
+Brussels|Ice Cream Stand>Food Stand>Coffee Truck>Cafe>Sushi Bar>Drive Thru>Seafood Restaurant
+Luxembourg|Street Nuts>Floral Stand>Ice Cream Truck>Cheese Shop>Pizzeria>Fish and Chips Shop>Big Drive Thru
+Hong Kong|Dango Stand>Big Ice Cream Stand>Ramen Truck>Fast Food>Sushi Bar>Mocktail Bar>Restaurant
+Treviso|Ice Cream Stand>Waffle Stand>Coffee Truck>Cafe Napolita>Pizzeria>Dessert Co>Italiano
+Marrakech|Street Nuts>Floral Stand>Ice Cream Truck>Baklava Shop>Kebab Shop>Coffee House>Mezze Bar
+Cologne|Ice Cream Stand>Curry Wurst Stand>Food Truck>Cafe>Kebab Shop>Sushi Bar>Apple Juice Bar
+Tallinn|Street Nuts>Curry Wurst Stand>Coffee Truck>Cheese Shop>Lobster House>Fish and Chips Shop>Restaurant
+Florence|Ice Cream Stand>Waffle Stand>Coffee Truck>Dessert Co>Pizzeria>Cafe Napolita>Italiano
+Prague|Street Nuts>Curry Wurst Stand>Coffee Truck>Cheese Shop>Dumpling Hut>Cafe>The Fresh Kitchen
+Cape Town|Dango Stand>Floral Stand>Ice Cream Truck>Fast Food>Mocktail Bar>Burrito King>Drive Thru Take Out
+Copenhagen|Street Nuts>Curry Wurst Stand>Coffee Truck>Coffee House>Lobster House>Joghurt House>The Fresh Kitchen
+Lima|Ice Cream Stand>Taco Stand>Food Truck>Tapas Bar>Burrito King>Mocktail Bar>Drive Thru Take Out
+Los Angeles|Hot Dog Stand>Food Stand>Ramen Truck>Cafe>Joghurt House>Lobster House>Diner
+Pittsburgh|Ice Cream Stand>News Stand>Food Truck>Fast Food>Mocktail Bar>Drive Thru Take Out
+Nassau|Lemonade Stand>Big Ice Cream Stand>Ice Cream Truck>Fish and Chips Shop>Kebab Shop>Cafe Napolita>Seafood Restaurant
+Madrid|Street Nuts>Waffle Stand>Coffee Truck>Dessert Co>Cheese Shop>Drive Thru>The Fresh Kitchen
+Amsterdam|Lemonade Stand>Floral Stand>Food Truck>Dumpling Hut>Fish and Chips Shop>Burrito King>Big Drive Thru
+Seoul|Dango Stand>News Stand>Ramen Truck>Pizzeria>Sushi Bar>Dumpling Hut>Restaurant
+Birmingham|Lemonade Stand>Big Ice Cream Stand>Coffee Truck>Cafe Napolita>Baklava Shop>Tapas Bar>Italiano
+Cairo|Ice Cream Stand>Floral Stand>Ice Cream Truck>Kebab Shop>Coffee House>Baklava Shop>Mezze Bar
+Frankfurt|Street Nuts>Curry Wurst Stand>Food Truck>Cafe>Kebab Shop>Sushi Bar>Apple Juice Bar
+Quebec|Hot Dog Stand>Curry Wurst Stand>Ramen Truck>Cheese Shop>Lobster House>Fish and Chips Shop>Restaurant
+Naples|Street Nuts>Floral Stand>Ice Cream Truck>Dessert Co>Pizzeria>Cafe Napolita>Italiano
+Zagreb|Dango Stand>Waffle Stand>Coffee Truck>Fast Food>Coffee House>Drive Thru>Mezze Bar
+Pretoria|Dango Stand>Food Stand>Food Truck>Joghurt House>Tapas Bar>Mocktail Bar>Big Drive Thru
+Gothenburg|Hot Dog Stand>News Stand>Ice Cream Truck>Cafe>Cheese Shop>Dessert Co>The Fresh Kitchen
+Santiago|Ice Cream Stand>Taco Stand>Food Truck>Tapas Bar>Burrito King>Mocktail Bar>Drive Thru Take Out`;
+const CITIES=RAW.split('\n').map((l,i)=>{const[n,s]=l.split('|');return{no:i+1,name:n,st:s.split('>')}});
+const NOW={city:'Beirut',stage:6};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kind=r=>(R[r]||[4])[0];
+const sig=c=>c.st.join('>');
+const twins=c=>CITIES.filter(o=>o!==c&&sig(o)===sig(c)).map(o=>o.name);
+
+document.getElementById('key').innerHTML=Object.entries(KIND).map(([k,[n,d]])=>`<span class="chip k${k}">${n} · ${d}</span>`).join('')+'<span class="chip cur">posisi sekarang</span>';
+
+const pair=(a,b,idx)=>[a,b].map(n=>{const c=CITIES.find(x=>x.name===n);return `<div class="part"><h3>${esc(c.name)} (city ${c.no})</h3><ol>${c.st.map((s,i)=>`<li class="${idx.includes(i)?'sw':''}">${esc(s)}</li>`).join('')}</ol></div>`}).join('');
+document.getElementById('cmp').innerHTML=pair('Beirut','Istanbul',[0,3,4,5]);
+
+const box=document.getElementById('cities'),q=document.getElementById('q'),cnt=document.getElementById('cnt');
+function render(){
+ const t=q.value.trim().toLowerCase();
+ const list=CITIES.filter(c=>!t||c.name.toLowerCase().includes(t)||c.st.some(s=>s.toLowerCase().includes(t)));
+ cnt.textContent=t?`${list.length} city cocok`:`${CITIES.length} city`;
+ box.innerHTML=list.map(c=>{
+  const tw=twins(c);const now=c.name===NOW.city;
+  return `<div class="crow${now?' now':''}"><span class="n">${c.no}</span><span class="nm">${esc(c.name)}${tw.length?`<span class="tw">kembar: ${esc(tw.join(', '))}</span>`:''}</span><div class="chips">${c.st.map((s,i)=>`<span class="chip k${kind(s)}${now&&i===NOW.stage?' cur':''}${t&&s.toLowerCase().includes(t)?' hl':''}" title="Stage ${i+1}: ${esc(s)}">${i+1}. ${esc(s)}</span>`).join('')}</div></div>`}).join('');
+}
+q.addEventListener('input',render);render();
+
+const freq={};CITIES.forEach(c=>c.st.forEach(s=>freq[s]=(freq[s]||0)+1));
+const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]);const mx=top[0][1];
+document.getElementById('bars').innerHTML=top.map(([n,v])=>`<div class="bar k${kind(n)}"><span>${esc(n)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('');
+
+document.getElementById('cats').innerHTML=Object.entries(KIND).map(([k,[n,d]])=>{
+ const rs=Object.entries(R).filter(([,v])=>v[0]==+k);
+ return `<details class="cat"${k==='5'?' open':''}><summary><span class="chip k${k}">${n}</span> ${d} · ${rs.length} restoran</summary><ul>${rs.map(([r,v])=>`<li><b>${esc(r)}</b> (${freq[r]||0}×): ${esc(v[1].join(', '))}</li>`).join('')}</ul></details>`}).join('');
+
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Tersalin';}catch(e){b.textContent='Gagal';}setTimeout(()=>b.textContent='Copy',1500)});
+}
+</script>
+</body>
+</html>

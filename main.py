@@ -8,10 +8,12 @@ from pynput import keyboard
 
 import config
 from bot import EatventureBot
+from supervisor import Supervisor
 
 current_match_index = 0
 current_matches = []
 bot_instance = None
+supervisor_instance = None
 z_pressed = False
 should_exit = False
 
@@ -39,12 +41,16 @@ def on_press(key):
                         ctypes.windll.kernel32.SetConsoleTitleW("Eatventure Bot - [BERJALAN 🟢]")
                         logger.info("[Z pressed] Bot STARTED (SEDANG BERJALAN)")
                         bot_instance.mouse_controller.bring_window_to_front()
+                        if supervisor_instance:
+                            supervisor_instance.resume()
                         from datetime import datetime
                         bot_instance.current_level_start_time = datetime.now()
                         bot_instance.telegram.notify_bot_started()
                     else:
                         ctypes.windll.kernel32.SetConsoleTitleW("Eatventure Bot - [BERHENTI / JEDA ⏸️]")
                         logger.info("[Z pressed] Bot STOPPED (DIJEDA)")
+                        if supervisor_instance:
+                            supervisor_instance.pause()
                         bot_instance.telegram.notify_bot_stopped()
             elif key.char == 'p':
                 logger = logging.getLogger(__name__)
@@ -92,29 +98,34 @@ def main():
     listener.start()
     
     try:
-        global bot_instance
+        global bot_instance, supervisor_instance
         bot = EatventureBot()
         bot_instance = bot
-        
+        supervisor = Supervisor(bot)
+        supervisor_instance = supervisor
+
         import ctypes
         ctypes.windll.kernel32.SetConsoleTitleW("Eatventure Bot - [STANDBY ⏸️ - Tekan Z untuk Mulai]")
-        
+
         logger = logging.getLogger(__name__)
         logger.info("Bot initialized and ready")
+        logger.info(f"Posisi (progress.json): {supervisor.progress.describe()}")
+        logger.info("  Salah posisi? Keluar (P) lalu: .venv\\Scripts\\python.exe progress.py set <city> <stage>")
         logger.info("Press Z to START/STOP the bot")
         logger.info("Press X to see window-relative cursor position")
         logger.info("Press P to EXIT the program")
-        
+
         while not should_exit:
             if bot.running:
                 try:
-                    bot.state_machine.update()
+                    supervisor.tick()
                 except Exception as e:
                     logger.error(f"Error during bot update loop: {e}", exc_info=True)
                 time.sleep(config.CYCLE_DELAY)
             else:
                 time.sleep(0.5)
-        
+
+        supervisor.pause()
         logger.info("Program exiting...")
         
     except KeyboardInterrupt:

@@ -35,3 +35,7 @@ wheels/
 logs/
 screenshots/
 *.log
+
+# Bot state (posisi city/stage per mesin)
+progress.json
+progress.tmp

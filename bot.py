@@ -51,6 +51,7 @@ class EatventureBot:
         
         self.total_levels_completed = 0
         self.current_level_start_time = None
+        self._stage_completed = False  # diset saat tombol "Open" (newLevel) diklik; dibaca Supervisor
         
         self.telegram = TelegramNotifier(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_CHAT_ID, config.TELEGRAM_ENABLED)
         
@@ -93,6 +94,11 @@ class EatventureBot:
         
         return templates
     
+    def consume_stage_completed(self):
+        """True sekali setelah bot menekan tombol pindah stage ("Open")."""
+        done, self._stage_completed = self._stage_completed, False
+        return done
+
     def register_states(self):
         self.state_machine.register_handler(State.FIND_RED_ICONS, self.handle_find_red_icons)
         self.state_machine.register_handler(State.CLICK_RED_ICON, self.handle_click_red_icon)
@@ -651,7 +657,8 @@ class EatventureBot:
                     time.sleep(1.0)
                     
                     self.total_levels_completed += 1
-                    
+                    self._stage_completed = True
+
                     time_spent = 0
                     if self.current_level_start_time:
                         time_spent = (datetime.now() - self.current_level_start_time).total_seconds()

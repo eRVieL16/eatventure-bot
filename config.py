@@ -14,6 +14,24 @@ SEARCH_INTERVAL = 0.5
 CLICK_DELAY = 0.1
 CYCLE_DELAY = 0.15
 
+# Progress (loop besar)
+# Posisi awal dipakai HANYA jika progress.json belum ada. Setelah itu ubah lewat:
+#   .venv\Scripts\python.exe progress.py set <city> <stage>
+START_CITY_NO = 8      # Beirut (nomor city naik terus lintas putaran: 68, 128, ...)
+START_STAGE = 7        # 1-based: stage 7 = Mezze Bar
+PROGRESS_FILE = "progress.json"
+
+# Fly ke city berikutnya (hanya dicek di stage terakhir city)
+FLY_CHECK_INTERVAL = 120       # detik antar pengecekan menu pesawat
+FLY_FIRST_CHECK_AFTER = 15     # detik setelah bot mulai di stage terakhir
+FLY_MENU_OPEN_DELAY = 1.2      # tunggu animasi menu terbuka
+FLY_WAIT_TIMEOUT = 60          # detik menunggu tombol Open/unlock setelah klik Fly
+FLY_PAUSE_IF_UNSURE = True     # jeda bot jika setelah Fly tidak yakin sudah pindah city
+FLY_BUTTON_POS = (171, 494)    # tombol "Fly" di menu pesawat
+FLY_MENU_CLOSE_POS = (277, 216)  # tombol X merah menu pesawat
+FLY_MENU_PANEL_PROBE = (75, 450)  # titik putih di panel menu (untuk cek menu terbuka)
+FLY_READY_MIN_SATURATION = 60  # tombol abu-abu (terkunci) ~0, tombol berwarna jauh di atas
+
 # Directory Paths
 TEMPLATES_DIR = "templates"
 ASSETS_DIR = "Assets"

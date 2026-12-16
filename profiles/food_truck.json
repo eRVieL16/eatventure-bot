@@ -1,0 +1,66 @@
+{
+  "restaurant": "Food Truck",
+  "kind": 3,
+  "max_level": 75,
+  "foods": [
+    "Fries",
+    "Wrap",
+    "Milk Shake"
+  ],
+  "map": {
+    "file": "food_truck.png",
+    "height": 1019,
+    "frames": 3,
+    "scanned_at": "2026-12-16T08:26:50"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 204,
+      "y": 698,
+      "upgrades": 2,
+      "hold_seconds": 4.2,
+      "first_seen": "2026-12-16T08:26:54",
+      "last_seen": "2026-12-16T08:27:20",
+      "button": [
+        208,
+        584
+      ]
+    },
+    {
+      "id": 2,
+      "x": 277,
+      "y": 699,
+      "upgrades": 2,
+      "hold_seconds": 4.4,
+      "first_seen": "2026-12-16T08:27:05",
+      "last_seen": "2026-12-16T08:27:15",
+      "button": [
+        252,
+        584
+      ]
+    },
+    {
+      "id": 3,
+      "x": 59,
+      "y": 698,
+      "upgrades": 1,
+      "hold_seconds": 2.8,
+      "first_seen": "2026-12-16T08:27:45",
+      "last_seen": "2026-12-16T08:27:45",
+      "button": [
+        91,
+        423
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:26:17"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-16T08:27:45"
+}

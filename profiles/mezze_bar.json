@@ -1,0 +1,47 @@
+{
+  "restaurant": "Mezze Bar",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Doner Kebab",
+    "Turkish Coffee",
+    "Mocktail",
+    "Salad",
+    "Hummus",
+    "Falafel",
+    "Shish Taouk",
+    "Steak",
+    "Baklava",
+    "Knaef"
+  ],
+  "map": {
+    "file": "mezze_bar.png",
+    "height": 1845,
+    "frames": 8,
+    "scanned_at": "2026-12-16T08:09:59"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 300,
+      "y": 1350,
+      "upgrades": 1,
+      "hold_seconds": 4.8,
+      "first_seen": "2026-12-16T08:10:47",
+      "last_seen": "2026-12-16T08:10:47",
+      "button": [
+        251,
+        585
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 8,
+      "city": "Beirut",
+      "started": "2026-12-16T08:09:41"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-16T08:10:47"
+}

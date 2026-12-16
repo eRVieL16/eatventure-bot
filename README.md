@@ -50,13 +50,33 @@ menjalankan runner per stage. Saat ini semua stage memakai runner generik, yaitu
 .\.venv\Scripts\python.exe progress.py set Berlin 1  # koreksi posisi (nama atau nomor city, stage 1-based)
 ```
 
-Stage dianggap selesai saat bot menekan tombol "Open". Di stage terakhir sebuah city, Supervisor
-membuka menu pesawat setiap `FLY_CHECK_INTERVAL` detik (`transition.py`):
-- Tombol Fly abu-abu (terkunci): menu ditutup dan bot lanjut bekerja.
-- Tombol Fly berwarna: bot klik Fly, menunggu tombol "Open"/unlock di city baru, lalu progress pindah ke
-  stage 1 city berikutnya.
-- Jika setelah Fly tombol itu tidak muncul: bot dijeda dan screenshot disimpan di `logs/fly/`. Cek HP,
-  jalankan `progress.py set <city> 1`, lalu tekan Z.
+Pindah stage dijalankan oleh Supervisor (`transition.py`) lewat tombol kiri bawah:
+- Stage biasa: tombol palu membuka menu **Renovate** (restoran sekarang -> berikutnya, bayar koin).
+- Stage terakhir: tombol pesawat membuka menu **Fly to <city>** (semua station harus level max).
+
+Menu dibuka saat badge merah muncul di tombol itu (dicek tiap `ADVANCE_BADGE_INTERVAL` detik), atau
+berkala sebagai cadangan (`RENOVATE_CHECK_INTERVAL` / `FLY_CHECK_INTERVAL`).
+- Tombol abu-abu: menu ditutup dan bot lanjut bekerja.
+- Tombol berwarna: bot mengklik tombol itu, menutup dialog "Open" restoran baru, lalu progress pindah
+  ke stage berikutnya.
+- Jika dialog Open tidak muncul: bot dijeda dan screenshot disimpan di `logs/fly/`. Cek HP,
+  jalankan `progress.py set <city> <stage>`, lalu tekan Z.
+
+### Recorder profil restoran
+
+Dengan `RECORD_PROFILES = True` di `config.py`, bot belajar sambil bekerja (`profile_recorder.py`):
+- Sekali per restoran, sekitar `RECORD_SCAN_DELAY` detik setelah stage mulai, peta dipindai dari atas
+  ke bawah dengan scroll terkendali. Hasilnya panorama di `profiles/maps/<restoran>.png`, dibuat
+  dalam 5–20 detik.
+- Setiap station yang berhasil di-upgrade dicari posisinya di panorama (`scroll_tracker.py`),
+  lalu disimpan sebagai koordinat peta di `profiles/<restoran>.json`. Data ini tetap sama walau
+  layar di-scroll.
+
+```powershell
+.\.venv\Scripts\python.exe profile_view.py                          # daftar profil
+.\.venv\Scripts\python.exe profile_view.py "Mezze Bar"              # detail + gambar bertanda
+.\.venv\Scripts\python.exe profile_view.py "Mezze Bar" --reset-map  # pindai ulang peta
+```
 
 Analisa dan roadmap ada di `docs/analisa-loop.html`.
 

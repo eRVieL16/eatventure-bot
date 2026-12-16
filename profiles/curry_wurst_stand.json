@@ -1,0 +1,39 @@
+{
+  "restaurant": "Curry Wurst Stand",
+  "kind": 2,
+  "max_level": 50,
+  "foods": [
+    "Soda",
+    "Curry Wurst"
+  ],
+  "map": {
+    "file": "curry_wurst_stand.png",
+    "height": 1019,
+    "frames": 3,
+    "scanned_at": "2026-12-16T08:25:57"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 241,
+      "y": 794,
+      "upgrades": 1,
+      "hold_seconds": 2.4,
+      "first_seen": "2026-12-16T08:26:01",
+      "last_seen": "2026-12-16T08:26:01",
+      "button": [
+        244,
+        462
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:25:23"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-16T08:26:01"
+}

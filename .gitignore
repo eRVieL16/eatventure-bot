@@ -39,3 +39,6 @@ screenshots/
 # Bot state (posisi city/stage per mesin)
 progress.json
 progress.tmp
+
+# Gambar hasil profile_view.py (dibuat ulang kapan saja)
+profiles/maps/*_view.png

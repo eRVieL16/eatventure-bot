@@ -155,7 +155,8 @@ class MouseController:
         
         time.sleep(self.click_delay)
     
-    def drag(self, from_x, from_y, to_x, to_y, duration=0.3, relative=True):
+    def drag(self, from_x, from_y, to_x, to_y, duration=0.3, relative=True, hold_end=0.0):
+        """hold_end > 0: jari diam sejenak sebelum dilepas -> tanpa momentum (scroll terukur)."""
         if relative:
             win_x, win_y = self.get_window_position()
             screen_from_x = win_x + from_x
@@ -185,6 +186,8 @@ class MouseController:
                 current_y = int(screen_from_y + (screen_to_y - screen_from_y) * t)
                 set_cursor_pos(current_x, current_y)
                 time.sleep(duration / steps)
+            if hold_end > 0:
+                time.sleep(hold_end)
         finally:
             win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_to_x, screen_to_y, 0, 0)
         

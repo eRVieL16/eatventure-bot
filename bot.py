@@ -51,7 +51,13 @@ class EatventureBot:
         
         self.total_levels_completed = 0
         self.current_level_start_time = None
-        self._stage_completed = False  # diset saat tombol "Open" (newLevel) diklik; dibaca Supervisor
+        self._stage_completed = False
+        self.recorder = None            # ProfileRecorder (diset Supervisor) atau None
+        # True saat Supervisor yang memindah stage (Renovate/Fly). Bot lama tidak lagi membuka menu
+        # kiri bawah sendiri dan klik "Open" sisa dialog tidak dihitung sebagai stage selesai.
+        self.supervised_transitions = False
+        self.last_scan_frame = None     # screenshot saat red icon terakhir dicari
+        self._red_click_pos = None      # posisi klik red icon terakhir (= posisi station)  # diset saat tombol "Open" (newLevel) diklik; dibaca Supervisor
         
         self.telegram = TelegramNotifier(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_CHAT_ID, config.TELEGRAM_ENABLED)
         
@@ -145,6 +151,7 @@ class EatventureBot:
         
         screenshot = self.window_capture.capture()
         self.mouse_controller.hwnd = self.window_capture.hwnd
+        self.last_scan_frame = screenshot
         limited_screenshot = screenshot[:config.MAX_SEARCH_Y, :]
         
         if "newLevel" in self.templates:
@@ -201,7 +208,7 @@ class EatventureBot:
         
         roi_y_start = max(0, config.NEW_LEVEL_RED_ICON_Y_MIN - 20)
         roi_y_end = min(screenshot.shape[0], config.NEW_LEVEL_RED_ICON_Y_MAX + 20)
-        if screenshot.shape[0] >= roi_y_end:
+        if not self.supervised_transitions and screenshot.shape[0] >= roi_y_end:
             new_level_roi = screenshot[roi_y_start:roi_y_end, :]
             for tname in red_icon_templates[:4]:
                 if tname not in self.templates:
@@ -284,6 +291,7 @@ class EatventureBot:
             return State.CLICK_RED_ICON if self.current_red_icon_index < len(self.red_icons) else State.OPEN_BOXES
         
         logger.info(f"Clicking red icon {self.current_red_icon_index + 1}/{len(self.red_icons)} at ({click_x}, {click_y})")
+        self._red_click_pos = (click_x, click_y)
         self.mouse_controller.click(click_x, click_y, relative=True)
         
         self.red_icon_cycle_count = 0
@@ -412,6 +420,13 @@ class EatventureBot:
                 logger.info(f"Hold released: max time reached ({elapsed_time:.1f}s)")
         finally:
             win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, screen_x, screen_y, 0, 0)
+        
+        if self.recorder is not None and self._red_click_pos is not None:
+            try:
+                self.recorder.on_station_upgraded(self._red_click_pos, self.last_scan_frame,
+                                                  hold_seconds=elapsed_time, button_xy=(x, y))
+            except Exception as e:
+                logger.warning(f"[Recorder] Gagal merekam station: {e}")
         
         self.mouse_controller.click(config.IDLE_CLICK_POS[0], config.IDLE_CLICK_POS[1], relative=True)
         time.sleep(0.05)
@@ -657,7 +672,8 @@ class EatventureBot:
                     time.sleep(1.0)
                     
                     self.total_levels_completed += 1
-                    self._stage_completed = True
+                    if not self.supervised_transitions:
+                        self._stage_completed = True
 
                     time_spent = 0
                     if self.current_level_start_time:

@@ -21,9 +21,18 @@ START_CITY_NO = 8      # Beirut (nomor city naik terus lintas putaran: 68, 128, 
 START_STAGE = 7        # 1-based: stage 7 = Mezze Bar
 PROGRESS_FILE = "progress.json"
 
-# Fly ke city berikutnya (hanya dicek di stage terakhir city)
-FLY_CHECK_INTERVAL = 120       # detik antar pengecekan menu pesawat
-FLY_FIRST_CHECK_AFTER = 15     # detik setelah bot mulai di stage terakhir
+# Recorder profil restoran (langkah 3): peta + posisi station -> profiles/<restoran>.json
+RECORD_PROFILES = True
+RECORD_SCAN_DELAY = 25         # detik setelah stage mulai sebelum peta dipindai (biar dialog/popup selesai)
+
+# Pindah stage: Renovate (stage biasa, tombol palu) dan Fly (stage terakhir, tombol pesawat)
+FLY_CHECK_INTERVAL = 120       # detik antar pengecekan menu pesawat (tanpa badge)
+RENOVATE_CHECK_INTERVAL = 90   # detik antar pengecekan menu Renovate (tanpa badge)
+FLY_FIRST_CHECK_AFTER = 15     # detik setelah stage mulai sebelum menu pertama kali dicek
+ADVANCE_BADGE_INTERVAL = 10    # detik antar cek badge merah di tombol kiri bawah (murah)
+ADVANCE_BADGE_ROI = (30, 648, 80, 690)  # x0, y0, x1, y1: pojok kanan atas tombol kiri bawah
+ADVANCE_MENU_STUCK_AFTER = 3   # detik; menu masih terbuka setelah klik = tidak bereaksi
+RENOVATE_BUTTON_POS = (171, 520)  # tombol harga di menu Renovate
 FLY_MENU_OPEN_DELAY = 1.2      # tunggu animasi menu terbuka
 FLY_WAIT_TIMEOUT = 60          # detik menunggu tombol Open/unlock setelah klik Fly
 FLY_PAUSE_IF_UNSURE = True     # jeda bot jika setelah Fly tidak yakin sudah pindah city
@@ -31,6 +40,7 @@ FLY_BUTTON_POS = (171, 494)    # tombol "Fly" di menu pesawat
 FLY_MENU_CLOSE_POS = (277, 216)  # tombol X merah menu pesawat
 FLY_MENU_PANEL_PROBE = (75, 450)  # titik putih di panel menu (untuk cek menu terbuka)
 FLY_READY_MIN_SATURATION = 60  # tombol abu-abu (terkunci) ~0, tombol berwarna jauh di atas
+FLY_OPEN_THRESHOLD = 0.93      # tombol Open di dialog kedatangan (terukur 0.973; NEW_LEVEL_THRESHOLD 0.98 terlalu ketat)
 
 # Directory Paths
 TEMPLATES_DIR = "templates"

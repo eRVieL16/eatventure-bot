@@ -1,0 +1,39 @@
+{
+  "restaurant": "Ice Cream Stand",
+  "kind": 1,
+  "max_level": 25,
+  "foods": [
+    "Ice Cream"
+  ],
+  "map": {
+    "file": "ice_cream_stand.png",
+    "height": 955,
+    "frames": 3,
+    "scanned_at": "2026-12-16T08:14:44"
+  },
+  "stations": [],
+  "visits": [
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:12:09"
+    },
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:14:13"
+    },
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:17:06"
+    },
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:25:14"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-16T08:25:14"
+}

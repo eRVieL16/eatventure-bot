@@ -63,6 +63,12 @@ class Progress:
         self.stage_active_seconds = 0.0
         self.stage_started_at = _now()
 
+    def peek_next(self):
+        """Posisi berikutnya (Progress baru) tanpa mengubah posisi sekarang."""
+        if self.is_last_stage:
+            return Progress(city_no=self.city_no + 1, stage_idx=0)
+        return Progress(city_no=self.city_no, stage_idx=self.stage_idx + 1)
+
     def set_position(self, city_no, stage_idx):
         mapping.restaurant_for(city_no, stage_idx)  # validasi
         self.city_no, self.stage_idx = city_no, stage_idx

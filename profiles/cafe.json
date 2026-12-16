@@ -19,12 +19,12 @@
       "id": 1,
       "x": 77,
       "y": 951,
-      "upgrades": 3,
-      "hold_seconds": 7.2,
+      "upgrades": 4,
+      "hold_seconds": 8.0,
       "first_seen": "2026-12-16T08:34:33",
-      "last_seen": "2026-12-16T08:35:21",
+      "last_seen": "2026-12-16T08:54:17",
       "button": [
-        94,
+        88,
         367
       ]
     },
@@ -45,13 +45,26 @@
       "id": 3,
       "x": 258,
       "y": 951,
-      "upgrades": 3,
-      "hold_seconds": 7.2,
+      "upgrades": 4,
+      "hold_seconds": 8.0,
       "first_seen": "2026-12-16T08:34:53",
-      "last_seen": "2026-12-16T08:35:27",
+      "last_seen": "2026-12-16T08:54:21",
       "button": [
-        253,
+        248,
         367
+      ]
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 859,
+      "upgrades": 1,
+      "hold_seconds": 3.6,
+      "first_seen": "2026-12-16T08:54:57",
+      "last_seen": "2026-12-16T08:54:57",
+      "button": [
+        251,
+        366
       ]
     }
   ],
@@ -60,8 +73,13 @@
       "city_no": 9,
       "city": "Berlin",
       "started": "2026-12-16T08:33:51"
+    },
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:54:14"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-16T08:35:38"
+  "updated_at": "2026-12-16T08:54:57"
 }

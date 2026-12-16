@@ -25,6 +25,9 @@ PROGRESS_FILE = "progress.json"
 LOCATE_ON_START = True         # saat bot mulai: cocokkan progress.json dengan layar, perbaiki jika YAKIN
 VERIFY_ARRIVAL = True          # setelah pindah stage: cek nama restoran di dialog Open
 
+# Tuning per jenis stage (tuning.py): "tuned", "base" (perilaku lama), atau "ab" (bergantian per stage)
+TUNING_MODE = "tuned"
+
 # Recorder profil restoran (langkah 3): peta + posisi station -> profiles/<restoran>.json
 RECORD_PROFILES = True
 RECORD_SCAN_DELAY = 25         # detik setelah stage mulai sebelum peta dipindai (biar dialog/popup selesai)

@@ -1,0 +1,94 @@
+{
+  "restaurant": "Kebab Shop",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Doner Kebab",
+    "Burger",
+    "Soda",
+    "Wrap",
+    "Turkish Coffee"
+  ],
+  "map": {
+    "file": "kebab_shop.png",
+    "height": 1273,
+    "frames": 4,
+    "scanned_at": "2026-12-16T08:55:51"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 40,
+      "y": 922,
+      "upgrades": 4,
+      "hold_seconds": 7.2,
+      "first_seen": "2026-12-16T08:55:56",
+      "last_seen": "2026-12-16T08:57:31",
+      "button": [
+        90,
+        335
+      ]
+    },
+    {
+      "id": 2,
+      "x": 41,
+      "y": 572,
+      "upgrades": 3,
+      "hold_seconds": 5.6,
+      "first_seen": "2026-12-16T08:56:29",
+      "last_seen": "2026-12-16T08:56:44",
+      "button": [
+        93,
+        525
+      ]
+    },
+    {
+      "id": 3,
+      "x": 39,
+      "y": 952,
+      "upgrades": 1,
+      "hold_seconds": 3.6,
+      "first_seen": "2026-12-16T08:57:11",
+      "last_seen": "2026-12-16T08:57:11",
+      "button": [
+        92,
+        458
+      ]
+    },
+    {
+      "id": 4,
+      "x": 186,
+      "y": 953,
+      "upgrades": 1,
+      "hold_seconds": 3.6,
+      "first_seen": "2026-12-16T08:57:22",
+      "last_seen": "2026-12-16T08:57:22",
+      "button": [
+        197,
+        367
+      ]
+    },
+    {
+      "id": 5,
+      "x": 39,
+      "y": 697,
+      "upgrades": 1,
+      "hold_seconds": 3.6,
+      "first_seen": "2026-12-16T08:58:07",
+      "last_seen": "2026-12-16T08:58:07",
+      "button": [
+        94,
+        270
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T08:55:13"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-16T08:58:07"
+}

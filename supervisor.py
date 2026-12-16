@@ -14,7 +14,8 @@ import locator
 import mapping
 import metrics
 import transition
-from profile_recorder import ProfileRecorder
+import tuning
+from profile_recorder import ProfileRecorder, load_profile
 from progress import Progress
 from state_machine import State
 
@@ -243,6 +244,20 @@ class Supervisor:
         else:
             logger.info("[Supervisor] Generic runner (RECORD_PROFILES = False)")
         self.bot.recorder = recorder
+
+        map_h = None
+        try:
+            prof = recorder.profile if recorder is not None else load_profile(p.restaurant)
+            map_h = (prof.get("map") or {}).get("height")
+        except Exception:
+            pass
+        params, label = tuning.params_for(p.restaurant, map_h, p.stages_completed)
+        tuning.apply(self.bot, params)
+        sm = self.bot.state_machine
+        if hasattr(sm, "take_stats"):
+            sm.take_stats()          # rincian waktu dihitung mulai stage ini
+        logger.info(f"[Supervisor] Tuning {label}: {tuning.describe(params)}")
+
         nxt = p.peek_next()
         if p.is_last_stage:
             logger.info(f"[Supervisor] Stage terakhir {p.city_name}: Fly ke {nxt.city_name} saat tombol "
@@ -253,12 +268,18 @@ class Supervisor:
                         f"{config.ADVANCE_BADGE_INTERVAL}s, menu tiap {config.RENOVATE_CHECK_INTERVAL}s)")
         self._next_menu_check = None
         logger.info("=" * 60)
-        return GenericStageRunner(self.bot, recorder)
+        runner = GenericStageRunner(self.bot, recorder)
+        runner.name = f"generic:{label}"
+        return runner
 
     def _finish_stage(self):
         p = self.progress
         secs = p.stage_active_seconds
         path = metrics.log_stage(p, self.runner.name, secs)
+        sm = self.bot.state_machine
+        if hasattr(sm, "take_stats"):
+            t_state, visits = sm.take_stats()
+            metrics.log_states(p, self.runner.name, secs, t_state, visits)
         logger.info(f"[Supervisor] STAGE SELESAI: {p.describe()} dalam {secs / 60:.1f} menit "
                     f"(dicatat di {path})")
         p.advance()

@@ -83,6 +83,26 @@ Locator dipakai otomatis:
 .\.venv\Scripts\python.exe locator.py --fix  # perbaiki progress.json jika hasilnya YAKIN
 ```
 
+### Tuning per jenis stage
+
+`tuning.py` mengatur parameter bot di awal setiap stage: jumlah drag scroll per arah, siklus
+sebelum scroll paksa, frekuensi cari box, upgrade sebelum stats, klik stats, dan lama hold maksimal.
+- `BASE` = perilaku bot lama.
+- `TUNED_BY_KIND` / `TUNED_BY_RESTAURANT` = nilai yang sedang diuji. Jumlah scroll dihitung dari
+  tinggi peta di profil restoran.
+
+Pilih mode lewat `TUNING_MODE` di `config.py`:
+- `"tuned"`: semua stage memakai nilai yang diuji.
+- `"base"`: semua stage memakai perilaku lama.
+- `"ab"`: bergantian per stage, cara paling adil untuk membandingkan.
+
+Setiap stage selesai menulis `logs/stage_states.csv` (detik per state, jumlah hold/scroll). Kolom
+`runner` di kedua CSV berisi varian (`generic:base` / `generic:t1`).
+
+```powershell
+.\.venv\Scripts\python.exe tuning_report.py   # bandingkan varian per jenis stage dan per restoran
+```
+
 ### Recorder profil restoran
 
 Dengan `RECORD_PROFILES = True` di `config.py`, bot belajar sambil bekerja (`profile_recorder.py`):

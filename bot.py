@@ -36,7 +36,14 @@ class EatventureBot:
         
         self.scroll_direction = 'down'
         self.scroll_count = 0
-        self.max_scroll_count = 5
+        # Parameter yang bisa di-tuning per stage (tuning.py). Nilai di sini = perilaku awal bot.
+        self.max_scroll_count = 5           # drag per arah sebelum berbalik arah
+        self.cycles_before_scroll = 2       # siklus scan sebelum scroll paksa
+        self.upgrades_before_stats = 2      # upgrade station sebelum buka panel stats
+        self.stats_clicks = config.STATS_UPGRADE_CLICK_COUNT
+        self.max_hold_time = 10.0           # detik maksimal menahan tombol upgrade station
+        self.boxes_every = 1                # cari box tiap N siklus
+        self._box_cycle = 0
         self.work_done = False
         self.cycle_counter = 0
         self.upgrade_station_counter = 0
@@ -57,7 +64,7 @@ class EatventureBot:
         # kiri bawah sendiri dan klik "Open" sisa dialog tidak dihitung sebagai stage selesai.
         self.supervised_transitions = False
         self.last_scan_frame = None     # screenshot saat red icon terakhir dicari
-        self._red_click_pos = None      # posisi klik red icon terakhir (= posisi station)  # diset saat tombol "Open" (newLevel) diklik; dibaca Supervisor
+        self._red_click_pos = None      # posisi klik red icon terakhir (= posisi station)
         
         self.telegram = TelegramNotifier(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_CHAT_ID, config.TELEGRAM_ENABLED)
         
@@ -142,8 +149,8 @@ class EatventureBot:
         self.cycle_counter += 1
         logger.info(f"🔄 Cycle {self.cycle_counter}/2")
         
-        if self.cycle_counter >= 2:
-            logger.info("➡ 2 cycles done → Force scroll")
+        if self.cycle_counter >= self.cycles_before_scroll:
+            logger.info(f"➡ {self.cycle_counter} cycles done → Force scroll")
             self.cycle_counter = 0
             return State.SCROLL
         
@@ -387,7 +394,7 @@ class EatventureBot:
             win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, screen_x, screen_y, 0, 0)
             logger.info(f"Holding upgrade station...")
             
-            max_hold_time = 10.0
+            max_hold_time = self.max_hold_time
             check_interval = 0.2
             elapsed_time = 0.0
             consecutive_not_found = 0
@@ -438,10 +445,10 @@ class EatventureBot:
         self.red_icon_processed_count += 1
         
         self.upgrade_station_counter += 1
-        logger.info(f"Upgrades: {self.upgrade_station_counter}/2")
+        logger.info(f"Upgrades: {self.upgrade_station_counter}/{self.upgrades_before_stats}")
         
-        if self.upgrade_station_counter >= 2:
-            logger.info("✓ 2 upgrades done → Stats upgrade")
+        if self.upgrade_station_counter >= self.upgrades_before_stats:
+            logger.info(f"✓ {self.upgrade_station_counter} upgrades done → Stats upgrade")
             self.upgrade_station_counter = 0
             return State.UPGRADE_STATS
         
@@ -503,7 +510,7 @@ class EatventureBot:
         self.mouse_controller.click(config.STATS_UPGRADE_BUTTON_POS[0], config.STATS_UPGRADE_BUTTON_POS[1], relative=True)
         time.sleep(config.STATE_DELAY)
         
-        for i in range(config.STATS_UPGRADE_CLICK_COUNT):
+        for i in range(self.stats_clicks):
             self.mouse_controller.click(config.STATS_UPGRADE_POS[0], config.STATS_UPGRADE_POS[1], relative=True)
             time.sleep(config.STATS_UPGRADE_CLICK_DELAY)
         
@@ -531,6 +538,9 @@ class EatventureBot:
         
         box_names = ["box1", "box2", "box3", "box4", "box5"]
         boxes_found = 0
+        self._box_cycle += 1
+        if self.boxes_every > 1 and self._box_cycle % self.boxes_every != 0:
+            box_names = []
         
         for box_name in box_names:
             if box_name in self.templates:
@@ -565,8 +575,8 @@ class EatventureBot:
             self.cycle_counter = 0
             return State.SCROLL
         
-        if self.cycle_counter >= 2:
-            logger.info(f"➡ Cycle {self.cycle_counter}/2 done → Scrolling")
+        if self.cycle_counter >= self.cycles_before_scroll:
+            logger.info(f"➡ Cycle {self.cycle_counter}/{self.cycles_before_scroll} done → Scrolling")
             self.cycle_counter = 0
             return State.SCROLL
         else:

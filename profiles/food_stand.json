@@ -1,0 +1,71 @@
+{
+  "restaurant": "Food Stand",
+  "kind": 2,
+  "max_level": 50,
+  "foods": [
+    "Soda",
+    "Hot Dog"
+  ],
+  "map": {
+    "file": "food_stand.png",
+    "height": 1051,
+    "frames": 3,
+    "scanned_at": "2026-12-30T09:50:30"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 95,
+      "y": 669,
+      "upgrades": 4,
+      "hold_seconds": 12.1,
+      "first_seen": "2026-12-30T09:50:30",
+      "last_seen": "2026-12-31T12:04:17",
+      "button": [
+        97,
+        407
+      ],
+      "food": "Soda",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 241,
+      "y": 733,
+      "upgrades": 4,
+      "hold_seconds": 12.1,
+      "first_seen": "2026-12-30T09:50:33",
+      "last_seen": "2026-12-31T12:04:22",
+      "button": [
+        242,
+        471
+      ],
+      "food": "Hot Dog",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 28,
+      "city": "Nairobi",
+      "started": "2026-12-30T09:50:20"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:27:18"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:00:47"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T12:04:11"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T12:04:22"
+}

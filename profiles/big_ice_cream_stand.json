@@ -1,0 +1,66 @@
+{
+  "restaurant": "Big Ice Cream Stand",
+  "kind": 2,
+  "max_level": 50,
+  "foods": [
+    "Ice Cream",
+    "Popsicle"
+  ],
+  "map": {
+    "file": "big_ice_cream_stand.png",
+    "height": 892,
+    "frames": 2,
+    "scanned_at": "2026-12-29T11:45:22"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 150,
+      "y": 573,
+      "upgrades": 9,
+      "hold_seconds": 10.1,
+      "first_seen": "2026-12-29T11:45:45",
+      "last_seen": "2026-12-30T11:38:08",
+      "button": [
+        151,
+        367
+      ],
+      "food": "Ice Cream",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 148,
+      "y": 669,
+      "upgrades": 3,
+      "hold_seconds": 8.4,
+      "first_seen": "2026-12-29T11:46:05",
+      "last_seen": "2026-12-30T11:38:14",
+      "button": [
+        151,
+        463
+      ],
+      "food": "Popsicle",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:45:17"
+    },
+    {
+      "city_no": 22,
+      "city": "Bruges",
+      "started": "2026-12-29T14:58:11"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:37:57"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T11:38:14"
+}

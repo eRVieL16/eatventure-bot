@@ -1,0 +1,71 @@
+{
+  "restaurant": "Waffle Stand",
+  "kind": 2,
+  "max_level": 50,
+  "foods": [
+    "Waffles",
+    "Donut"
+  ],
+  "map": {
+    "file": "waffle_stand.png",
+    "height": 1146,
+    "frames": 4,
+    "scanned_at": "2026-12-29T13:56:50"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 77,
+      "y": 764,
+      "upgrades": 4,
+      "hold_seconds": 12.2,
+      "first_seen": "2026-12-29T13:56:50",
+      "last_seen": "2026-12-30T14:02:58",
+      "button": [
+        90,
+        439
+      ],
+      "food": "Waffles",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 259,
+      "y": 764,
+      "upgrades": 4,
+      "hold_seconds": 12.1,
+      "first_seen": "2026-12-29T13:56:53",
+      "last_seen": "2026-12-30T14:03:04",
+      "button": [
+        249,
+        439
+      ],
+      "food": "Donut",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T13:56:41"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:28:26"
+    },
+    {
+      "city_no": 37,
+      "city": "Treviso",
+      "started": "2026-12-30T11:49:19"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:02:52"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T14:03:04"
+}

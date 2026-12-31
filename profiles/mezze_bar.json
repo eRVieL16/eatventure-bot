@@ -24,15 +24,162 @@
     {
       "id": 1,
       "x": 300,
-      "y": 1350,
-      "upgrades": 1,
-      "hold_seconds": 4.8,
+      "y": 1352,
+      "upgrades": 8,
+      "hold_seconds": 27.7,
       "first_seen": "2026-12-16T08:10:47",
-      "last_seen": "2026-12-16T08:10:47",
+      "last_seen": "2026-12-30T13:37:37",
       "button": [
-        251,
-        585
-      ]
+        253,
+        467
+      ],
+      "food": "Baklava",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 41,
+      "y": 610,
+      "upgrades": 36,
+      "hold_seconds": 64.9,
+      "first_seen": "2026-12-29T15:18:47",
+      "last_seen": "2026-12-30T13:35:11",
+      "button": [
+        87,
+        277
+      ],
+      "food": "Doner Kebab",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 38,
+      "y": 753,
+      "upgrades": 10,
+      "hold_seconds": 29.5,
+      "first_seen": "2026-12-29T15:18:53",
+      "last_seen": "2026-12-30T13:35:22",
+      "button": [
+        88,
+        420
+      ],
+      "food": "Turkish Coffee",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 38,
+      "y": 896,
+      "upgrades": 5,
+      "hold_seconds": 21.8,
+      "first_seen": "2026-12-29T15:20:33",
+      "last_seen": "2026-12-30T13:35:43",
+      "button": [
+        87,
+        421
+      ],
+      "food": "Mocktail",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 38,
+      "y": 1179,
+      "upgrades": 8,
+      "hold_seconds": 25.1,
+      "first_seen": "2026-12-29T15:20:48",
+      "last_seen": "2026-12-30T13:38:27",
+      "button": [
+        87,
+        422
+      ],
+      "food": "Hummus",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 38,
+      "y": 1323,
+      "upgrades": 7,
+      "hold_seconds": 24.0,
+      "first_seen": "2026-12-29T15:20:48",
+      "last_seen": "2026-12-30T13:36:52",
+      "button": [
+        88,
+        267
+      ],
+      "food": "Falafel",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 136,
+      "y": 1437,
+      "upgrades": 10,
+      "hold_seconds": 27.5,
+      "first_seen": "2026-12-29T15:20:48",
+      "last_seen": "2026-12-30T13:38:00",
+      "button": [
+        137,
+        421
+      ],
+      "food": "Knaef",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 38,
+      "y": 1523,
+      "upgrades": 10,
+      "hold_seconds": 26.1,
+      "first_seen": "2026-12-29T15:21:05",
+      "last_seen": "2026-12-30T13:37:05",
+      "button": [
+        87,
+        467
+      ],
+      "food": "Shish Taouk",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 300,
+      "y": 1523,
+      "upgrades": 10,
+      "hold_seconds": 26.6,
+      "first_seen": "2026-12-29T15:21:05",
+      "last_seen": "2026-12-30T13:37:24",
+      "button": [
+        253,
+        467
+      ],
+      "food": "Steak",
+      "type": "food"
+    },
+    {
+      "id": 11,
+      "x": 39,
+      "y": 1036,
+      "upgrades": 2,
+      "hold_seconds": 12.9,
+      "first_seen": "2026-12-29T15:24:18",
+      "last_seen": "2026-12-30T13:35:54",
+      "button": [
+        87,
+        425
+      ],
+      "food": "Salad",
+      "type": "food"
+    },
+    {
+      "id": 13,
+      "x": 300,
+      "y": 1636,
+      "upgrades": 0,
+      "hold_seconds": 0.0,
+      "first_seen": "2026-12-30T13:36:07",
+      "last_seen": "2026-12-30T13:36:07",
+      "button": null
     }
   ],
   "visits": [
@@ -40,8 +187,28 @@
       "city_no": 8,
       "city": "Beirut",
       "started": "2026-12-16T08:09:41"
+    },
+    {
+      "city_no": 23,
+      "city": "Istanbul",
+      "started": "2026-12-29T15:18:30"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:35:30"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:45:27"
+    },
+    {
+      "city_no": 38,
+      "city": "Marrakech",
+      "started": "2026-12-30T13:34:10"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-16T08:10:47"
+  "updated_at": "2026-12-30T13:38:27"
 }

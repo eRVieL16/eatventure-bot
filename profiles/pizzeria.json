@@ -1,0 +1,118 @@
+{
+  "restaurant": "Pizzeria",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Pizza",
+    "Soda",
+    "Garlic Bread",
+    "Calzone"
+  ],
+  "map": {
+    "file": "pizzeria.png",
+    "height": 1336,
+    "frames": 5,
+    "scanned_at": "2026-12-29T14:38:55"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 986,
+      "upgrades": 32,
+      "hold_seconds": 67.3,
+      "first_seen": "2026-12-29T14:38:55",
+      "last_seen": "2026-12-30T14:05:43",
+      "button": [
+        90,
+        425
+      ],
+      "food": "Pizza",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 186,
+      "y": 986,
+      "upgrades": 9,
+      "hold_seconds": 33.3,
+      "first_seen": "2026-12-29T14:39:00",
+      "last_seen": "2026-12-30T14:06:02",
+      "button": [
+        188,
+        425
+      ],
+      "food": "Garlic Bread",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 150,
+      "y": 986,
+      "upgrades": 8,
+      "hold_seconds": 29.7,
+      "first_seen": "2026-12-29T14:39:04",
+      "last_seen": "2026-12-30T14:05:54",
+      "button": [
+        151,
+        425
+      ],
+      "food": "Soda",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 986,
+      "upgrades": 7,
+      "hold_seconds": 29.1,
+      "first_seen": "2026-12-29T14:40:26",
+      "last_seen": "2026-12-30T14:06:11",
+      "button": [
+        249,
+        469
+      ],
+      "food": "Calzone",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:38:42"
+    },
+    {
+      "city_no": 26,
+      "city": "Milan",
+      "started": "2026-12-30T09:19:19"
+    },
+    {
+      "city_no": 32,
+      "city": "San Diego",
+      "started": "2026-12-30T10:41:06"
+    },
+    {
+      "city_no": 35,
+      "city": "Luxembourg",
+      "started": "2026-12-30T11:30:32"
+    },
+    {
+      "city_no": 35,
+      "city": "Luxembourg",
+      "started": "2026-12-30T11:30:41"
+    },
+    {
+      "city_no": 37,
+      "city": "Treviso",
+      "started": "2026-12-30T11:51:27"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:05:12"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T14:06:11"
+}

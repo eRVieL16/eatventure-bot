@@ -149,6 +149,35 @@ def restaurant_info(name):
     return kind, KIND_MAX_LEVEL[kind], foods
 
 
+# Restoran terakhir tiap city (stage 7, sebelum Fly), ditambah Lobster House (stage 5). Diukur dari profiles/maps (31 Des 2026).
+# Makanan di bar yang hanya dilayani pelayan: chef tidak ikut membuatnya, jadi dikerjakan belakangan.
+WAITER_FOODS = {
+    "Restaurant": ("Grape Juice",),
+    "The Fresh Kitchen": ("Grape Juice", "Apple Juice"),
+    "Apple Juice Bar": ("Apple Juice", "Mocktail"),
+    "Diner": ("Coffee", "Soda"),
+    "Lobster House": ("Grape Juice",),
+}
+
+# Area pelayan dan tamu di peta (x0, y0, x1, y1). Peti di sini dibuka; peti di dapur berisi chef.
+SERVING_AREAS = {
+    "Restaurant": ((0, 0, 342, 970), (0, 970, 125, 1200)),
+    "The Fresh Kitchen": ((0, 0, 342, 1250),),
+    "Apple Juice Bar": ((0, 0, 342, 1330),),
+    "Diner": ((0, 0, 342, 1165),),
+    "Lobster House": ((0, 0, 342, 1195),),
+    "Seafood Restaurant": ((0, 0, 342, 1385),),
+    "Italiano": ((0, 0, 342, 1230),),
+    "Drive Thru Take Out": ((0, 0, 185, 970),),
+    "Big Drive Thru": ((0, 0, 342, 1000),),
+    "Mezze Bar": ((165, 0, 342, 1310),),
+}
+
+
+def in_serving_area(restaurant, x, y):
+    return any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in SERVING_AREAS.get(restaurant, ()))
+
+
 def find_city(name):
     """Nomor city (1..60) dari nama, tanpa peduli huruf besar/kecil."""
     for i, (city, _) in enumerate(CITY_ORDER):

@@ -1,0 +1,129 @@
+{
+  "restaurant": "Sushi Bar",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Sushi",
+    "Sashimi",
+    "Green Tea",
+    "Mochi",
+    "Kare-Raisu"
+  ],
+  "map": {
+    "file": "sushi_bar.png",
+    "height": 1247,
+    "frames": 4,
+    "scanned_at": "2026-12-16T09:22:02"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 104,
+      "y": 696,
+      "upgrades": 26,
+      "hold_seconds": 58.7,
+      "first_seen": "2026-12-16T09:22:17",
+      "last_seen": "2026-12-30T13:42:54",
+      "button": [
+        104,
+        471
+      ],
+      "food": "Sushi",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 235,
+      "y": 696,
+      "upgrades": 8,
+      "hold_seconds": 28.6,
+      "first_seen": "2026-12-16T09:22:27",
+      "last_seen": "2026-12-30T13:43:05",
+      "button": [
+        236,
+        471
+      ],
+      "food": "Sashimi",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 71,
+      "y": 1010,
+      "upgrades": 11,
+      "hold_seconds": 32.1,
+      "first_seen": "2026-12-16T09:23:01",
+      "last_seen": "2026-12-30T13:43:14",
+      "button": [
+        83,
+        451
+      ],
+      "food": "Green Tea",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 266,
+      "y": 1010,
+      "upgrades": 6,
+      "hold_seconds": 27.6,
+      "first_seen": "2026-12-16T09:23:36",
+      "last_seen": "2026-12-30T13:43:36",
+      "button": [
+        257,
+        452
+      ],
+      "food": "Kare-Raisu",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 104,
+      "y": 1010,
+      "upgrades": 13,
+      "hold_seconds": 36.0,
+      "first_seen": "2026-12-16T09:23:52",
+      "last_seen": "2026-12-30T13:43:28",
+      "button": [
+        104,
+        451
+      ],
+      "food": "Mochi",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T09:21:25"
+    },
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:40:49"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-29T15:29:45"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:18:59"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:40:41"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:42:22"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T13:43:36"
+}

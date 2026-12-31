@@ -1,0 +1,75 @@
+{
+  "restaurant": "Street Nuts",
+  "kind": 1,
+  "max_level": 25,
+  "foods": [
+    "Nuts"
+  ],
+  "map": {
+    "file": "street_nuts.png",
+    "height": 1019,
+    "frames": 3,
+    "scanned_at": "2026-12-29T13:56:22"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 259,
+      "y": 732,
+      "upgrades": 8,
+      "hold_seconds": 24.2,
+      "first_seen": "2026-12-29T13:56:22",
+      "last_seen": "2026-12-31T11:47:02",
+      "button": [
+        249,
+        476
+      ],
+      "food": "Nuts",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T13:56:14"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-29T15:24:49"
+    },
+    {
+      "city_no": 26,
+      "city": "Milan",
+      "started": "2026-12-30T09:16:02"
+    },
+    {
+      "city_no": 35,
+      "city": "Luxembourg",
+      "started": "2026-12-30T11:27:00"
+    },
+    {
+      "city_no": 38,
+      "city": "Marrakech",
+      "started": "2026-12-30T11:58:20"
+    },
+    {
+      "city_no": 40,
+      "city": "Tallinn",
+      "started": "2026-12-30T13:48:30"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:26:11"
+    },
+    {
+      "city_no": 44,
+      "city": "Copenhagen",
+      "started": "2026-12-31T11:46:56"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T11:47:02"
+}

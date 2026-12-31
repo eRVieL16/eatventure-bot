@@ -1,0 +1,150 @@
+{
+  "restaurant": "Cheese Shop",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Cheese",
+    "Mozzarella",
+    "Baguette",
+    "Feta",
+    "Cottage Cheese",
+    "Blue Cheese"
+  ],
+  "map": {
+    "file": "cheese_shop.png",
+    "height": 1367,
+    "frames": 5,
+    "scanned_at": "2026-12-30T13:50:42"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 294,
+      "y": 639,
+      "upgrades": 39,
+      "hold_seconds": 79.0,
+      "first_seen": "2026-12-29T14:00:06",
+      "last_seen": "2026-12-31T10:27:40",
+      "button": [
+        249,
+        444
+      ],
+      "type": "food",
+      "food": "Cheese"
+    },
+    {
+      "id": 2,
+      "x": 295,
+      "y": 856,
+      "upgrades": 11,
+      "hold_seconds": 33.1,
+      "first_seen": "2026-12-29T14:02:43",
+      "last_seen": "2026-12-31T10:27:55",
+      "button": [
+        249,
+        447
+      ],
+      "food": "Mozzarella",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 295,
+      "y": 888,
+      "upgrades": 9,
+      "hold_seconds": 30.6,
+      "first_seen": "2026-12-29T14:02:43",
+      "last_seen": "2026-12-31T10:28:03",
+      "button": [
+        249,
+        478
+      ],
+      "food": "Baguette",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 41,
+      "y": 1112,
+      "upgrades": 7,
+      "hold_seconds": 26.4,
+      "first_seen": "2026-12-30T09:02:50",
+      "last_seen": "2026-12-31T10:28:33",
+      "button": [
+        90,
+        447
+      ],
+      "food": "Blue Cheese",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 259,
+      "y": 1111,
+      "upgrades": 6,
+      "hold_seconds": 24.9,
+      "first_seen": "2026-12-30T09:02:50",
+      "last_seen": "2026-12-31T10:28:26",
+      "button": [
+        249,
+        447
+      ],
+      "food": "Cottage Cheese",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 295,
+      "y": 1111,
+      "upgrades": 10,
+      "hold_seconds": 29.0,
+      "first_seen": "2026-12-30T09:02:50",
+      "last_seen": "2026-12-31T10:28:18",
+      "button": [
+        249,
+        447
+      ],
+      "food": "Feta",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T13:59:58"
+    },
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T14:03:41"
+    },
+    {
+      "city_no": 25,
+      "city": "Zurich",
+      "started": "2026-12-30T09:01:50"
+    },
+    {
+      "city_no": 29,
+      "city": "Helsinki",
+      "started": "2026-12-30T10:02:56"
+    },
+    {
+      "city_no": 35,
+      "city": "Luxembourg",
+      "started": "2026-12-30T11:28:45"
+    },
+    {
+      "city_no": 40,
+      "city": "Tallinn",
+      "started": "2026-12-30T13:50:05"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:27:18"
+    }
+  ],
+  "unlocated": 4,
+  "updated_at": "2026-12-31T10:28:33"
+}

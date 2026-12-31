@@ -1,0 +1,199 @@
+{
+  "restaurant": "Big Drive Thru",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Soda",
+    "Fries",
+    "Onion Rings",
+    "Burger",
+    "Nuggets",
+    "Chicken Bucket",
+    "Milk Shake",
+    "Pizza",
+    "Hot Dog",
+    "Special Burger"
+  ],
+  "map": {
+    "file": "big_drive_thru.png",
+    "height": 1940,
+    "frames": 8,
+    "scanned_at": "2026-12-30T10:59:27"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 44,
+      "y": 1113,
+      "upgrades": 47,
+      "hold_seconds": 89.2,
+      "first_seen": "2026-12-29T14:30:25",
+      "last_seen": "2026-12-30T11:35:13",
+      "button": [
+        90,
+        423
+      ],
+      "food": "Soda",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 295,
+      "y": 1111,
+      "upgrades": 10,
+      "hold_seconds": 32.1,
+      "first_seen": "2026-12-29T14:30:32",
+      "last_seen": "2026-12-30T11:35:53",
+      "button": [
+        249,
+        470
+      ],
+      "food": "Burger",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 150,
+      "y": 1176,
+      "upgrades": 5,
+      "hold_seconds": 26.4,
+      "first_seen": "2026-12-29T14:30:32",
+      "last_seen": "2026-12-30T11:35:22",
+      "button": [
+        151,
+        487
+      ],
+      "food": "Fries",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 186,
+      "y": 1176,
+      "upgrades": 10,
+      "hold_seconds": 31.2,
+      "first_seen": "2026-12-29T14:30:32",
+      "last_seen": "2026-12-30T11:35:34",
+      "button": [
+        188,
+        487
+      ],
+      "food": "Onion Rings",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 295,
+      "y": 1272,
+      "upgrades": 6,
+      "hold_seconds": 28.9,
+      "first_seen": "2026-12-29T14:31:45",
+      "last_seen": "2026-12-30T11:37:00",
+      "button": [
+        249,
+        468
+      ],
+      "food": "Pizza",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 41,
+      "y": 1272,
+      "upgrades": 6,
+      "hold_seconds": 27.8,
+      "first_seen": "2026-12-29T14:31:51",
+      "last_seen": "2026-12-30T11:36:09",
+      "button": [
+        90,
+        422
+      ],
+      "food": "Nuggets",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 150,
+      "y": 1335,
+      "upgrades": 12,
+      "hold_seconds": 34.1,
+      "first_seen": "2026-12-29T14:31:51",
+      "last_seen": "2026-12-30T11:36:32",
+      "button": [
+        151,
+        485
+      ],
+      "food": "Chicken Bucket",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 186,
+      "y": 1335,
+      "upgrades": 8,
+      "hold_seconds": 29.6,
+      "first_seen": "2026-12-29T14:31:51",
+      "last_seen": "2026-12-30T11:36:45",
+      "button": [
+        188,
+        485
+      ],
+      "food": "Milk Shake",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 294,
+      "y": 1558,
+      "upgrades": 6,
+      "hold_seconds": 28.5,
+      "first_seen": "2026-12-29T14:35:46",
+      "last_seen": "2026-12-30T11:37:27",
+      "button": [
+        249,
+        469
+      ],
+      "food": "Special Burger",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 41,
+      "y": 1558,
+      "upgrades": 11,
+      "hold_seconds": 31.5,
+      "first_seen": "2026-12-29T14:35:46",
+      "last_seen": "2026-12-30T11:37:15",
+      "button": [
+        90,
+        421
+      ],
+      "food": "Hot Dog",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 20,
+      "city": "Glasgow",
+      "started": "2026-12-29T14:30:09"
+    },
+    {
+      "city_no": 28,
+      "city": "Nairobi",
+      "started": "2026-12-30T09:55:58"
+    },
+    {
+      "city_no": 33,
+      "city": "Santa Monica",
+      "started": "2026-12-30T10:56:04"
+    },
+    {
+      "city_no": 35,
+      "city": "Luxembourg",
+      "started": "2026-12-30T11:33:34"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T11:37:27"
+}

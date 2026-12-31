@@ -1,0 +1,108 @@
+{
+  "restaurant": "Cafe Napolita",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Coffee",
+    "Moon Bar",
+    "Muffins",
+    "Baguette"
+  ],
+  "map": {
+    "file": "cafe_napolita.png",
+    "height": 1273,
+    "frames": 4,
+    "scanned_at": "2026-12-29T11:58:19"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 295,
+      "y": 701,
+      "upgrades": 19,
+      "hold_seconds": 47.8,
+      "first_seen": "2026-12-29T11:58:19",
+      "last_seen": "2026-12-30T14:06:43",
+      "button": [
+        249,
+        468
+      ],
+      "food": "Coffee",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 295,
+      "y": 796,
+      "upgrades": 7,
+      "hold_seconds": 26.3,
+      "first_seen": "2026-12-29T11:58:31",
+      "last_seen": "2026-12-30T14:07:00",
+      "button": [
+        249,
+        447
+      ],
+      "food": "Moon Bar",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 295,
+      "y": 891,
+      "upgrades": 5,
+      "hold_seconds": 23.6,
+      "first_seen": "2026-12-29T11:59:10",
+      "last_seen": "2026-12-30T14:07:10",
+      "button": [
+        249,
+        449
+      ],
+      "food": "Muffins",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 1018,
+      "upgrades": 6,
+      "hold_seconds": 24.4,
+      "first_seen": "2026-12-29T11:59:10",
+      "last_seen": "2026-12-30T14:07:19",
+      "button": [
+        249,
+        448
+      ],
+      "food": "Baguette",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:58:10"
+    },
+    {
+      "city_no": 22,
+      "city": "Bruges",
+      "started": "2026-12-29T15:00:10"
+    },
+    {
+      "city_no": 26,
+      "city": "Milan",
+      "started": "2026-12-30T09:20:35"
+    },
+    {
+      "city_no": 37,
+      "city": "Treviso",
+      "started": "2026-12-30T11:50:14"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:06:20"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T14:07:19"
+}

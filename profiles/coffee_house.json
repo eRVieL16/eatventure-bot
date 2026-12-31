@@ -1,0 +1,140 @@
+{
+  "restaurant": "Coffee House",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Turkish Coffee",
+    "Mocktail",
+    "Nuts",
+    "Sandwich",
+    "Baklava",
+    "Knaef"
+  ],
+  "map": {
+    "file": "coffee_house.png",
+    "height": 1399,
+    "frames": 5,
+    "scanned_at": "2026-12-29T15:15:19"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 296,
+      "y": 890,
+      "upgrades": 15,
+      "hold_seconds": 45.1,
+      "first_seen": "2026-12-29T15:15:19",
+      "last_seen": "2026-12-31T11:48:30",
+      "button": [
+        249,
+        472
+      ],
+      "food": "Turkish Coffee",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 77,
+      "y": 986,
+      "upgrades": 7,
+      "hold_seconds": 25.2,
+      "first_seen": "2026-12-29T15:15:26",
+      "last_seen": "2026-12-31T11:48:39",
+      "button": [
+        90,
+        421
+      ],
+      "food": "Mocktail",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 150,
+      "y": 1049,
+      "upgrades": 7,
+      "hold_seconds": 25.9,
+      "first_seen": "2026-12-29T15:15:26",
+      "last_seen": "2026-12-31T11:49:00",
+      "button": [
+        151,
+        336
+      ],
+      "food": "Sandwich",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 41,
+      "y": 1144,
+      "upgrades": 9,
+      "hold_seconds": 27.5,
+      "first_seen": "2026-12-29T15:15:37",
+      "last_seen": "2026-12-31T11:48:52",
+      "button": [
+        90,
+        431
+      ],
+      "food": "Nuts",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 222,
+      "y": 1144,
+      "upgrades": 5,
+      "hold_seconds": 23.5,
+      "first_seen": "2026-12-29T15:16:10",
+      "last_seen": "2026-12-31T11:49:07",
+      "button": [
+        224,
+        431
+      ],
+      "food": "Baklava",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 295,
+      "y": 1144,
+      "upgrades": 11,
+      "hold_seconds": 29.9,
+      "first_seen": "2026-12-29T15:16:10",
+      "last_seen": "2026-12-31T11:49:17",
+      "button": [
+        249,
+        468
+      ],
+      "food": "Knaef",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 23,
+      "city": "Istanbul",
+      "started": "2026-12-29T15:15:05"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:31:02"
+    },
+    {
+      "city_no": 32,
+      "city": "San Diego",
+      "started": "2026-12-30T10:42:30"
+    },
+    {
+      "city_no": 38,
+      "city": "Marrakech",
+      "started": "2026-12-30T13:32:36"
+    },
+    {
+      "city_no": 44,
+      "city": "Copenhagen",
+      "started": "2026-12-31T11:47:58"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T11:49:17"
+}

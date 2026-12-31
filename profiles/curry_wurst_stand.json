@@ -16,15 +16,32 @@
     {
       "id": 1,
       "x": 241,
-      "y": 794,
-      "upgrades": 1,
-      "hold_seconds": 2.4,
+      "y": 796,
+      "upgrades": 7,
+      "hold_seconds": 20.6,
       "first_seen": "2026-12-16T08:26:01",
-      "last_seen": "2026-12-16T08:26:01",
+      "last_seen": "2026-12-31T11:47:23",
       "button": [
-        244,
-        462
-      ]
+        242,
+        463
+      ],
+      "food": "Curry Wurst",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 95,
+      "y": 796,
+      "upgrades": 8,
+      "hold_seconds": 34.3,
+      "first_seen": "2026-12-29T15:25:15",
+      "last_seen": "2026-12-31T11:47:17",
+      "button": [
+        97,
+        463
+      ],
+      "food": "Soda",
+      "type": "food"
     }
   ],
   "visits": [
@@ -32,8 +49,38 @@
       "city_no": 9,
       "city": "Berlin",
       "started": "2026-12-16T08:25:23"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-29T15:25:10"
+    },
+    {
+      "city_no": 25,
+      "city": "Zurich",
+      "started": "2026-12-30T09:00:31"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:38:52"
+    },
+    {
+      "city_no": 40,
+      "city": "Tallinn",
+      "started": "2026-12-30T13:48:54"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:26:20"
+    },
+    {
+      "city_no": 44,
+      "city": "Copenhagen",
+      "started": "2026-12-31T11:47:10"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-16T08:26:01"
+  "updated_at": "2026-12-31T11:47:23"
 }

@@ -125,6 +125,18 @@ class MouseController:
         logger.info(f"Clicked at ({screen_x}, {screen_y})")
         time.sleep(self.click_delay)
     
+    def press(self, x, y):
+        """Tekan dan tahan di posisi jendela (x, y) sampai release() dipanggil."""
+        win_x, win_y = self.get_window_position()
+        self._pressed = (int(win_x + x), int(win_y + y))
+        set_cursor_pos(*self._pressed)
+        time.sleep(0.02)
+        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, *self._pressed, 0, 0)
+
+    def release(self):
+        win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, *self._pressed, 0, 0)
+        time.sleep(0.05)
+
     def double_click(self, x, y, relative=True):
         self.click(x, y, relative)
         time.sleep(0.1)

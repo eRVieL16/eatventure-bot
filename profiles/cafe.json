@@ -18,54 +18,62 @@
     {
       "id": 1,
       "x": 77,
-      "y": 951,
-      "upgrades": 4,
-      "hold_seconds": 8.0,
+      "y": 953,
+      "upgrades": 11,
+      "hold_seconds": 41.0,
       "first_seen": "2026-12-16T08:34:33",
-      "last_seen": "2026-12-16T08:54:17",
+      "last_seen": "2026-12-31T12:05:49",
       "button": [
-        88,
-        367
-      ]
+        90,
+        515
+      ],
+      "food": "Muffins",
+      "type": "food"
     },
     {
       "id": 2,
       "x": 41,
       "y": 858,
-      "upgrades": 2,
-      "hold_seconds": 4.0,
+      "upgrades": 30,
+      "hold_seconds": 74.3,
       "first_seen": "2026-12-16T08:34:47",
-      "last_seen": "2026-12-16T08:35:38",
+      "last_seen": "2026-12-31T12:05:41",
       "button": [
-        93,
-        272
-      ]
+        90,
+        420
+      ],
+      "food": "Coffee",
+      "type": "food"
     },
     {
       "id": 3,
       "x": 258,
-      "y": 951,
-      "upgrades": 4,
-      "hold_seconds": 8.0,
+      "y": 953,
+      "upgrades": 13,
+      "hold_seconds": 43.2,
       "first_seen": "2026-12-16T08:34:53",
-      "last_seen": "2026-12-16T08:54:21",
+      "last_seen": "2026-12-31T14:06:08",
       "button": [
-        248,
-        367
-      ]
+        249,
+        518
+      ],
+      "food": "Cheese Cake",
+      "type": "food"
     },
     {
       "id": 4,
       "x": 295,
-      "y": 859,
-      "upgrades": 1,
-      "hold_seconds": 3.6,
+      "y": 858,
+      "upgrades": 11,
+      "hold_seconds": 40.6,
       "first_seen": "2026-12-16T08:54:57",
-      "last_seen": "2026-12-16T08:54:57",
+      "last_seen": "2026-12-31T14:06:19",
       "button": [
-        251,
-        366
-      ]
+        249,
+        468
+      ],
+      "food": "Sandwich",
+      "type": "food"
     }
   ],
   "visits": [
@@ -78,8 +86,58 @@
       "city_no": 9,
       "city": "Berlin",
       "started": "2026-12-16T08:54:14"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-29T15:26:28"
+    },
+    {
+      "city_no": 29,
+      "city": "Helsinki",
+      "started": "2026-12-30T10:01:32"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:28:25"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:17:43"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:39:55"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:40:04"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:29:47"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T12:05:11"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T14:03:08"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T14:05:56"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-16T08:54:57"
+  "updated_at": "2026-12-31T14:06:19"
 }

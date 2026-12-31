@@ -1,0 +1,66 @@
+{
+  "restaurant": "Taco Stand",
+  "kind": 2,
+  "max_level": 50,
+  "foods": [
+    "Tacos",
+    "Wrap"
+  ],
+  "map": {
+    "file": "taco_stand.png",
+    "height": 1177,
+    "frames": 4,
+    "scanned_at": "2026-12-30T10:15:43"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 95,
+      "y": 827,
+      "upgrades": 3,
+      "hold_seconds": 9.0,
+      "first_seen": "2026-12-30T10:15:43",
+      "last_seen": "2026-12-31T11:56:31",
+      "button": [
+        97,
+        480
+      ],
+      "food": "Tacos",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 132,
+      "y": 827,
+      "upgrades": 3,
+      "hold_seconds": 9.0,
+      "first_seen": "2026-12-30T10:15:46",
+      "last_seen": "2026-12-31T11:56:37",
+      "button": [
+        133,
+        480
+      ],
+      "food": "Wrap",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 30,
+      "city": "Sao Paulo",
+      "started": "2026-12-30T10:15:32"
+    },
+    {
+      "city_no": 33,
+      "city": "Santa Monica",
+      "started": "2026-12-30T10:50:50"
+    },
+    {
+      "city_no": 45,
+      "city": "Lima",
+      "started": "2026-12-31T11:56:26"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T11:56:37"
+}

@@ -1,0 +1,98 @@
+{
+  "restaurant": "Dumpling Hut",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Dumplings",
+    "Tomato Soup",
+    "Dango",
+    "Sweet Balls"
+  ],
+  "map": {
+    "file": "dumpling_hut.png",
+    "height": 1305,
+    "frames": 5,
+    "scanned_at": "2026-12-29T14:44:50"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 764,
+      "upgrades": 12,
+      "hold_seconds": 29.8,
+      "first_seen": "2026-12-29T14:24:26",
+      "last_seen": "2026-12-31T10:29:13",
+      "button": [
+        90,
+        295
+      ],
+      "food": "Dumplings",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 41,
+      "y": 891,
+      "upgrades": 3,
+      "hold_seconds": 14.1,
+      "first_seen": "2026-12-29T14:25:03",
+      "last_seen": "2026-12-31T10:29:21",
+      "button": [
+        90,
+        422
+      ],
+      "food": "Tomato Soup",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 77,
+      "y": 1018,
+      "upgrades": 4,
+      "hold_seconds": 15.2,
+      "first_seen": "2026-12-29T14:25:03",
+      "last_seen": "2026-12-31T10:29:30",
+      "button": [
+        90,
+        421
+      ],
+      "food": "Dango",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 259,
+      "y": 1018,
+      "upgrades": 5,
+      "hold_seconds": 16.2,
+      "first_seen": "2026-12-29T14:25:03",
+      "last_seen": "2026-12-31T10:29:38",
+      "button": [
+        249,
+        468
+      ],
+      "food": "Sweet Balls",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 20,
+      "city": "Glasgow",
+      "started": "2026-12-29T14:24:14"
+    },
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:42:46"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:28:42"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T10:29:38"
+}

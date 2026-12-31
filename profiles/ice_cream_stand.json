@@ -11,7 +11,23 @@
     "frames": 3,
     "scanned_at": "2026-12-16T08:14:44"
   },
-  "stations": [],
+  "stations": [
+    {
+      "id": 1,
+      "x": 77,
+      "y": 573,
+      "upgrades": 9,
+      "hold_seconds": 20.8,
+      "first_seen": "2026-12-29T15:11:35",
+      "last_seen": "2026-12-31T14:13:08",
+      "button": [
+        90,
+        394
+      ],
+      "food": "Ice Cream",
+      "type": "food"
+    }
+  ],
   "visits": [
     {
       "city_no": 9,
@@ -32,8 +48,58 @@
       "city_no": 9,
       "city": "Berlin",
       "started": "2026-12-16T08:25:14"
+    },
+    {
+      "city_no": 23,
+      "city": "Istanbul",
+      "started": "2026-12-29T15:11:33"
+    },
+    {
+      "city_no": 30,
+      "city": "Sao Paulo",
+      "started": "2026-12-30T10:15:14"
+    },
+    {
+      "city_no": 33,
+      "city": "Santa Monica",
+      "started": "2026-12-30T10:50:32"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:00:29"
+    },
+    {
+      "city_no": 37,
+      "city": "Treviso",
+      "started": "2026-12-30T11:49:03"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:38:38"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:02:32"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:02:40"
+    },
+    {
+      "city_no": 45,
+      "city": "Lima",
+      "started": "2026-12-31T11:56:10"
+    },
+    {
+      "city_no": 47,
+      "city": "Pittsburgh",
+      "started": "2026-12-31T14:13:03"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-16T08:25:14"
+  "updated_at": "2026-12-31T14:13:08"
 }

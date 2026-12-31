@@ -1,0 +1,209 @@
+{
+  "restaurant": "The Fresh Kitchen",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Grape Juice",
+    "Apple Juice",
+    "Tomato Soup",
+    "Lasagne",
+    "Spaghetti",
+    "Ravioli",
+    "Ramen",
+    "Shish Taouk",
+    "Fish",
+    "Oyster"
+  ],
+  "map": {
+    "file": "the_fresh_kitchen.png",
+    "height": 1933,
+    "frames": 8,
+    "scanned_at": "2026-12-29T14:08:53"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 38,
+      "y": 1039,
+      "upgrades": 80,
+      "hold_seconds": 106.1,
+      "first_seen": "2026-12-29T14:08:53",
+      "last_seen": "2026-12-31T11:55:49",
+      "button": [
+        88,
+        424
+      ],
+      "food": "Grape Juice",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 38,
+      "y": 1153,
+      "upgrades": 41,
+      "hold_seconds": 69.8,
+      "first_seen": "2026-12-29T14:09:00",
+      "last_seen": "2026-12-31T11:55:59",
+      "button": [
+        87,
+        423
+      ],
+      "food": "Apple Juice",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 300,
+      "y": 1296,
+      "upgrades": 8,
+      "hold_seconds": 31.0,
+      "first_seen": "2026-12-29T14:09:48",
+      "last_seen": "2026-12-31T11:54:12",
+      "button": [
+        253,
+        468
+      ],
+      "food": "Spaghetti",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 39,
+      "y": 1296,
+      "upgrades": 29,
+      "hold_seconds": 65.1,
+      "first_seen": "2026-12-29T14:10:39",
+      "last_seen": "2026-12-31T11:53:51",
+      "button": [
+        87,
+        421
+      ],
+      "food": "Tomato Soup",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 137,
+      "y": 1354,
+      "upgrades": 4,
+      "hold_seconds": 25.4,
+      "first_seen": "2026-12-29T14:10:39",
+      "last_seen": "2026-12-31T11:54:00",
+      "button": [
+        137,
+        478
+      ],
+      "food": "Lasagne",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 300,
+      "y": 1439,
+      "upgrades": 5,
+      "hold_seconds": 26.9,
+      "first_seen": "2026-12-29T14:12:56",
+      "last_seen": "2026-12-31T11:54:57",
+      "button": [
+        253,
+        469
+      ],
+      "food": "Shish Taouk",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 38,
+      "y": 1439,
+      "upgrades": 6,
+      "hold_seconds": 27.9,
+      "first_seen": "2026-12-29T14:13:01",
+      "last_seen": "2026-12-31T11:54:33",
+      "button": [
+        87,
+        420
+      ],
+      "food": "Ravioli",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 137,
+      "y": 1496,
+      "upgrades": 9,
+      "hold_seconds": 30.7,
+      "first_seen": "2026-12-29T14:13:01",
+      "last_seen": "2026-12-31T11:54:42",
+      "button": [
+        137,
+        477
+      ],
+      "food": "Ramen",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 38,
+      "y": 1639,
+      "upgrades": 7,
+      "hold_seconds": 28.9,
+      "first_seen": "2026-12-29T14:21:01",
+      "last_seen": "2026-12-31T11:55:18",
+      "button": [
+        88,
+        442
+      ],
+      "food": "Fish",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 300,
+      "y": 1639,
+      "upgrades": 8,
+      "hold_seconds": 30.5,
+      "first_seen": "2026-12-29T14:21:01",
+      "last_seen": "2026-12-31T11:55:40",
+      "button": [
+        253,
+        442
+      ],
+      "food": "Oyster",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T14:08:36"
+    },
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T14:16:36"
+    },
+    {
+      "city_no": 29,
+      "city": "Helsinki",
+      "started": "2026-12-30T10:06:59"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:30:55"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:40:39"
+    },
+    {
+      "city_no": 44,
+      "city": "Copenhagen",
+      "started": "2026-12-31T11:52:17"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T11:55:59"
+}

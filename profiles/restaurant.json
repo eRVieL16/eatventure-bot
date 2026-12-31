@@ -1,0 +1,214 @@
+{
+  "restaurant": "Restaurant",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Grape Juice",
+    "Salad",
+    "Tomato Soup",
+    "Spaghetti",
+    "Special Burger",
+    "Fish",
+    "Cheese Cake",
+    "Turkey",
+    "Steak",
+    "Lobster"
+  ],
+  "map": {
+    "file": "restaurant.png",
+    "height": 1877,
+    "frames": 8,
+    "scanned_at": "2026-12-29T14:46:54"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 150,
+      "y": 1018,
+      "upgrades": 15,
+      "hold_seconds": 48.5,
+      "first_seen": "2026-12-29T14:47:02",
+      "last_seen": "2026-12-30T14:00:36",
+      "button": [
+        151,
+        418
+      ],
+      "food": "Salad",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 41,
+      "y": 1019,
+      "upgrades": 177,
+      "hold_seconds": 203.6,
+      "first_seen": "2026-12-29T14:47:03",
+      "last_seen": "2026-12-30T14:00:19",
+      "button": [
+        90,
+        418
+      ],
+      "food": "Grape Juice",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 295,
+      "y": 1113,
+      "upgrades": 5,
+      "hold_seconds": 32.0,
+      "first_seen": "2026-12-29T14:47:04",
+      "last_seen": "2026-12-30T14:00:45",
+      "button": [
+        249,
+        513
+      ],
+      "food": "Tomato Soup",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 40,
+      "y": 1272,
+      "upgrades": 12,
+      "hold_seconds": 46.6,
+      "first_seen": "2026-12-29T14:47:46",
+      "last_seen": "2026-12-30T14:00:57",
+      "button": [
+        90,
+        444
+      ],
+      "food": "Spaghetti",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 295,
+      "y": 1273,
+      "upgrades": 7,
+      "hold_seconds": 41.7,
+      "first_seen": "2026-12-29T14:55:40",
+      "last_seen": "2026-12-30T14:01:26",
+      "button": [
+        249,
+        444
+      ],
+      "food": "Fish",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 149,
+      "y": 1305,
+      "upgrades": 11,
+      "hold_seconds": 36.7,
+      "first_seen": "2026-12-29T14:55:40",
+      "last_seen": "2026-12-30T14:01:16",
+      "button": [
+        151,
+        476
+      ],
+      "food": "Special Burger",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 295,
+      "y": 1431,
+      "upgrades": 10,
+      "hold_seconds": 37.0,
+      "first_seen": "2026-12-29T14:55:40",
+      "last_seen": "2026-12-30T14:02:10",
+      "button": [
+        249,
+        469
+      ],
+      "food": "Steak",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 41,
+      "y": 1431,
+      "upgrades": 8,
+      "hold_seconds": 36.1,
+      "first_seen": "2026-12-29T14:56:00",
+      "last_seen": "2026-12-30T14:01:47",
+      "button": [
+        90,
+        422
+      ],
+      "food": "Cheese Cake",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 150,
+      "y": 1463,
+      "upgrades": 12,
+      "hold_seconds": 37.8,
+      "first_seen": "2026-12-29T14:56:00",
+      "last_seen": "2026-12-30T14:01:56",
+      "button": [
+        151,
+        454
+      ],
+      "food": "Turkey",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 77,
+      "y": 1622,
+      "upgrades": 5,
+      "hold_seconds": 31.9,
+      "first_seen": "2026-12-29T14:57:30",
+      "last_seen": "2026-12-30T14:02:21",
+      "button": [
+        90,
+        431
+      ],
+      "food": "Lobster",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:46:08"
+    },
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:53:52"
+    },
+    {
+      "city_no": 25,
+      "city": "Zurich",
+      "started": "2026-12-30T09:08:58"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:33:42"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:43:30"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:43:39"
+    },
+    {
+      "city_no": 40,
+      "city": "Tallinn",
+      "started": "2026-12-30T13:56:43"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T14:02:21"
+}

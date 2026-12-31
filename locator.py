@@ -69,6 +69,25 @@ class Reading:
         return "tidak terbaca"
 
 
+def _complete_pair(lines, mid, left, right):
+    """Nama dua baris kadang terbaca sebagian ("Fast" dari "Fast Food"). Lengkapi dari pasangan
+    (sekarang -> berikutnya) yang memang ada di mapping, hanya jika pilihannya tepat satu."""
+    words = {True: [], False: []}
+    for ln in lines:
+        t = ln["text"].strip().lower()
+        if len(t) >= 3 and t not in ("before", "after", "rewards", "renovate"):
+            words[ln["x"] + ln["w"] / 2 < mid].append(t)
+
+    def fits(name, known, side):
+        if known:
+            return name == known
+        return any(w in name.lower().split() or name.lower().startswith(w) for w in words[side])
+
+    pairs = {(a, b) for _, st in mapping.CITY_ORDER for a, b in zip(st, st[1:])
+             if fits(a, left, True) and fits(b, right, False)}
+    return pairs.pop() if (left or right) and len(pairs) == 1 else (left, right)
+
+
 def parse_menu(lines):
     """lines: hasil ocr.read_lines untuk crop/menu. Return Reading."""
     texts = [ln["text"] for ln in lines]
@@ -90,6 +109,8 @@ def parse_menu(lines):
                 left = left or name
             else:
                 right = right or name
+        if not (left and right):
+            left, right = _complete_pair(lines, mid, left, right)
         if left and right:
             return Reading("renovate", current=left, next_restaurant=right, texts=texts)
     return Reading("none", texts=texts)

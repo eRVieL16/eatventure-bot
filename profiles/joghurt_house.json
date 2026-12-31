@@ -1,0 +1,103 @@
+{
+  "restaurant": "Joghurt House",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Frozen Joghurt",
+    "Popsicle",
+    "Ice Cream",
+    "Milkshake"
+  ],
+  "map": {
+    "file": "joghurt_house.png",
+    "height": 1240,
+    "frames": 4,
+    "scanned_at": "2026-12-30T09:51:54"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 295,
+      "y": 605,
+      "upgrades": 15,
+      "hold_seconds": 38.0,
+      "first_seen": "2026-12-30T09:51:54",
+      "last_seen": "2026-12-31T14:06:58",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Frozen Joghurt",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 295,
+      "y": 763,
+      "upgrades": 6,
+      "hold_seconds": 21.5,
+      "first_seen": "2026-12-30T09:52:24",
+      "last_seen": "2026-12-31T14:07:07",
+      "button": [
+        249,
+        445
+      ],
+      "food": "Popsicle",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 295,
+      "y": 795,
+      "upgrades": 6,
+      "hold_seconds": 21.6,
+      "first_seen": "2026-12-30T09:52:24",
+      "last_seen": "2026-12-31T14:07:15",
+      "button": [
+        249,
+        477
+      ],
+      "food": "Ice Cream",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 953,
+      "upgrades": 6,
+      "hold_seconds": 22.7,
+      "first_seen": "2026-12-30T09:52:24",
+      "last_seen": "2026-12-31T14:07:30",
+      "button": [
+        249,
+        445
+      ],
+      "food": "Milkshake",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 28,
+      "city": "Nairobi",
+      "started": "2026-12-30T09:51:43"
+    },
+    {
+      "city_no": 33,
+      "city": "Santa Monica",
+      "started": "2026-12-30T10:53:24"
+    },
+    {
+      "city_no": 44,
+      "city": "Copenhagen",
+      "started": "2026-12-31T11:51:16"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T14:06:30"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T14:07:30"
+}

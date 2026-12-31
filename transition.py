@@ -23,6 +23,7 @@ from pathlib import Path
 import cv2
 
 import config
+import panel_reader
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +32,7 @@ DONE, NOT_READY, UNSURE = "DONE", "NOT_READY", "UNSURE"
 FLOWN = DONE  # nama lama
 
 FLY, RENOVATE = "fly", "renovate"
+OPEN_BUTTON_Y = (434, 462)      # tombol Open restoran baru / city baru (sama persis di 114 kedatangan)
 _LABEL = {FLY: "Fly", RENOVATE: "Renovate"}
 
 BADGE_TEMPLATES = ["RedIcon", "RedIcon2", "RedIcon3", "RedIcon4", "RedIcon5", "RedIcon6",
@@ -65,6 +67,10 @@ def read_menu(img, kind=FLY):
 
 def read_fly_menu(img):
     return read_menu(img, FLY)
+
+
+ARRIVAL_POLL = 0.2       # detik antar pengecekan dialog Open setelah klik Renovate/Fly
+STABLE_GAP = 0.15        # detik antar dua gambar untuk memastikan tombol sudah diam
 
 
 class TransitionController:
@@ -115,14 +121,14 @@ class TransitionController:
         self.mc.click(*config.IDLE_CLICK_POS)
         time.sleep(0.3)
         self.mc.click(*config.NEW_LEVEL_BUTTON_POS)
-        time.sleep(config.FLY_MENU_OPEN_DELAY)
-
-        img = self._capture()
-        state = read_menu(img, kind)
+        img, state = self._opened_menu(kind)
         logger.info(f"[{label}] Menu: {state}")
 
         if state == NO_MENU:
             # Menu tidak terbuka (popup lain?) -> jangan klik apa-apa lagi, coba lain kali
+            self._save(img, f"{kind}_no_menu")
+            if not panel_reader.in_game(img):
+                return NOT_READY                # iklan/aplikasi lain: Supervisor menunggu game kembali
             self.mc.click(*config.IDLE_CLICK_POS)
             return NOT_READY
         if state == LOCKED:
@@ -135,46 +141,78 @@ class TransitionController:
         self.mc.click(*_button_pos(kind))
         return self._wait_arrival(kind)
 
+    def _opened_menu(self, kind):
+        """Tunggu menu terbuka. Tombol aktif di 2 gambar berturut-turut = langsung lanjut; selain itu
+        tunggu sampai FLY_MENU_OPEN_DELAY, karena di tengah animasi menu bisa salah terbaca."""
+        deadline = time.monotonic() + config.FLY_MENU_OPEN_DELAY
+        time.sleep(0.4)
+        prev = None
+        while True:
+            img = self._capture()
+            state = read_menu(img, kind)
+            if (state == READY and prev == READY) or time.monotonic() >= deadline:
+                return img, state
+            prev = state
+            time.sleep(STABLE_GAP)
+
     def check_and_fly(self):
         return self.check_and_advance(FLY)
 
     # ---------- dialog Open ----------
-    def _find_open_dialog(self, img):
+    def _find_open_dialog(self, img, strict=False):
         """Tombol Open/unlock di dialog restoran/city baru. Return (x, y, nama) atau None.
         Menu Renovate/Fly (X merah + panel putih) bukan dialog kedatangan: tombol harganya
         mirip template unlock, jadi diabaikan."""
         if read_menu(img, RENOVATE) != NO_MENU:
             return None
         hit = self._find(img[:config.MAX_SEARCH_Y, :], "newLevel", config.FLY_OPEN_THRESHOLD)
-        if hit:
+        if hit and self._is_dialog_button(img, hit, strict):
             return hit[0], hit[1], "Open"
         hit = self._find(img, "unlock", config.UNLOCK_THRESHOLD)
-        if hit:
+        if hit and self._is_dialog_button(img, hit, strict):
             return hit[0], hit[1], "unlock"
         return None
 
-    def _stable_dialog(self, first):
-        """Tunggu dialog selesai beranimasi: posisi tombol sama di 2 capture berturut-turut."""
-        prev = first
-        for _ in range(6):
-            time.sleep(0.4)
-            cur = self._find_open_dialog(self._capture())
+    @staticmethod
+    def _is_dialog_button(img, hit, strict=False):
+        """Dialog kedatangan selalu di tengah layar (terukur x 171-178). Tombol upgrade di panel
+        makanan dan latar biru (laut) juga mirip template-nya; bedanya, panel makanan punya ujung lancip di bawah."""
+        if abs(hit[0] - 171) > 25:
+            return False
+        # di tengah stage, tombol biru tawaran iklan juga mirip (kejadian nyata: y 473 memutar iklan)
+        if strict and min(abs(hit[1] - y) for y in OPEN_BUTTON_Y) > 6:
+            return False
+        pn = panel_reader.read_panel(img)
+        return not (pn and panel_reader.tip_visible(img, pn) and abs(pn.x - hit[0]) <= 14 and abs(pn.y - hit[1]) <= 14)
+
+    def _stable_dialog(self, first, strict=False):
+        """Tunggu dialog selesai beranimasi: posisi tombol sama di 2 capture berturut-turut.
+        Dianggap hilang hanya jika 2 capture berturut-turut tidak menemukannya."""
+        prev, gone = first, 0
+        for _ in range(12):
+            time.sleep(STABLE_GAP)
+            cur = self._find_open_dialog(self._capture(), strict)
             if cur is None:
-                return None
+                gone += 1
+                if gone >= 2:
+                    return None
+                continue
+            gone = 0
             if abs(cur[0] - prev[0]) <= 3 and abs(cur[1] - prev[1]) <= 3:
                 return cur
             prev = cur
         return prev
 
-    def dismiss_arrival_dialog(self, first_img=None, attempts=3):
-        """Tutup dialog "Open"/unlock (restoran/city baru) jika ada.
+    def dismiss_arrival_dialog(self, first_img=None, attempts=3, strict=True):
+        """Tutup dialog "Open"/unlock (restoran/city baru) jika ada. strict: hanya di posisi yang sudah
+        terukur; dilonggarkan hanya tepat setelah Renovate/Fly, saat dialog itu memang ditunggu.
         Return True jika dialog ada lalu tertutup, False jika tidak ada atau gagal ditutup."""
         img = first_img if first_img is not None else self._capture()
-        hit = self._find_open_dialog(img)
+        hit = self._find_open_dialog(img, strict)
         if hit is None:
             return False
         for attempt in range(1, attempts + 1):
-            hit = self._stable_dialog(hit)
+            hit = self._stable_dialog(hit, strict)
             if hit is None:
                 return True
             x, y, name = hit
@@ -182,9 +220,7 @@ class TransitionController:
                 self.last_arrival_img = self._capture()   # untuk cek nama restoran (locator)
             logger.info(f"[Transition] Tombol {name} ({x}, {y}) -> klik (percobaan {attempt})")
             self.mc.click(x, y)
-            time.sleep(1.0)
-            after = self._capture()
-            hit = self._find_open_dialog(after)
+            after, hit = self._after_open(strict)
             if hit is None:
                 self._save(after, "arrived")
                 logger.info("[Transition] Dialog tertutup, stage dimulai")
@@ -192,16 +228,35 @@ class TransitionController:
         self._save(self._capture(), "dialog_still_open")
         return False
 
+    def _after_open(self, strict):
+        """Setelah klik Open: selesai begitu dialog hilang di 2 gambar berturut-turut, paling lama 1 detik."""
+        deadline = time.monotonic() + 1.0
+        time.sleep(0.3)
+        gone = 0
+        while True:
+            img = self._capture()
+            hit = self._find_open_dialog(img, strict)
+            gone = 0 if hit else gone + 1
+            if gone >= 2 or time.monotonic() >= deadline:
+                return img, hit
+            time.sleep(STABLE_GAP)
+
     def _wait_arrival(self, kind):
         label = _LABEL[kind]
         start = time.monotonic()
         deadline = start + config.FLY_WAIT_TIMEOUT
         last_save = 0.0
-        while time.monotonic() < deadline:
+        time.sleep(1.0)             # menu Renovate/Fly masih menutup, tombol harganya mirip tombol unlock
+        if read_menu(self._capture(), kind) == READY:       # normalnya sudah tertutup: klik tadi tidak bereaksi
+            logger.info(f"[{label}] Tombol belum bereaksi -> klik lagi")
+            self.mc.click(*_button_pos(kind))
+            start = time.monotonic()
             time.sleep(1.0)
+        while time.monotonic() < deadline:
+            time.sleep(ARRIVAL_POLL)
             img = self._capture()
             if self._find_open_dialog(img):
-                if not self.dismiss_arrival_dialog(first_img=img):
+                if not self.dismiss_arrival_dialog(first_img=img, strict=False):
                     logger.warning(f"[{label}] Restoran baru sudah terbuka, tapi dialog Open belum "
                                    f"tertutup; bot akan mencoba lagi lewat state WAIT_FOR_UNLOCK")
                 return DONE

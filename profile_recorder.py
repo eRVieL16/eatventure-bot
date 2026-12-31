@@ -114,6 +114,7 @@ class ProfileRecorder:
         if self.profile.get("map") and mp.exists():
             self.pano = cv2.imread(str(mp))
         self.last_offset = None
+        self._nominal = 184             # px per drag terkendali (diperbarui dari hasil ukur)
         self.misses = 0
         self.recorded = 0
         if city_no is not None:
@@ -170,6 +171,24 @@ class ProfileRecorder:
             time.sleep(0.4)
             after = self._settle()
             dy, _ = st.measure_shift(before, after, direction)
+        if dy is None:
+            # lantai kosong / pola berulang: drag terkendali selalu menggeser jarak yang sama
+            dy = st.shift_by_overlap(before, after, self._nominal * (1 if direction == "up" else -1))
+            logger.info(f"[Recorder] Area polos, geseran diukur dari drag terkendali: {dy}")
+            if dy is None:
+                Path(config.LOGS_DIR, "scan").mkdir(parents=True, exist_ok=True)
+                for tag, im in (("before", before), ("after", after)):
+                    cv2.imwrite(str(Path(config.LOGS_DIR, "scan", f"{slug(self.restaurant)}_{tag}.png")), im)
+        elif abs(dy) > 150:
+            self._nominal = abs(dy)
+        return dy, after
+
+    def _step_or_end(self, direction, before):
+        """Seperti _step, tapi "tidak bergerak" (= ujung peta) harus terbukti dua kali: satu drag yang
+        tidak tertangkap game pernah membuat peta terpotong."""
+        dy, after = self._step(direction, before)
+        if dy is not None and abs(dy) <= st.STILL_PX:
+            dy, after = self._step(direction, after)
         return dy, after
 
     def scan_map(self):
@@ -188,7 +207,7 @@ class ProfileRecorder:
         for _ in range(SCAN_MAX_STEPS):          # ke puncak
             if not bot.running:
                 return False
-            dy, cur = self._step("up", cur)
+            dy, cur = self._step_or_end("up", cur)
             if dy is not None and abs(dy) <= st.STILL_PX:
                 break
         else:
@@ -199,7 +218,7 @@ class ProfileRecorder:
         for _ in range(SCAN_MAX_STEPS):          # turun sampai dasar
             if not bot.running:
                 return False
-            dy, cur = self._step("down", frames[-1][1])
+            dy, cur = self._step_or_end("down", frames[-1][1])
             if dy is None:
                 logger.warning(f"[Recorder] Scroll tidak terukur di offset {frames[-1][0]}, "
                                f"pemindaian dibatalkan (dicoba lagi nanti)")

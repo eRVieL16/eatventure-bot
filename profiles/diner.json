@@ -1,0 +1,189 @@
+{
+  "restaurant": "Diner",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Coffee",
+    "Soda",
+    "Egg",
+    "Fries",
+    "Onion Rings",
+    "Burger",
+    "Pizza",
+    "Ice Cream",
+    "Pancakes",
+    "Waffles"
+  ],
+  "map": {
+    "file": "diner.png",
+    "height": 1844,
+    "frames": 8,
+    "scanned_at": "2026-12-30T10:44:42"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 294,
+      "y": 923,
+      "upgrades": 37,
+      "hold_seconds": 51.1,
+      "first_seen": "2026-12-30T10:44:42",
+      "last_seen": "2026-12-31T14:12:40",
+      "button": [
+        249,
+        464
+      ],
+      "food": "Coffee",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 186,
+      "y": 1081,
+      "upgrades": 2,
+      "hold_seconds": 13.8,
+      "first_seen": "2026-12-30T10:47:00",
+      "last_seen": "2026-12-31T14:12:51",
+      "button": [
+        188,
+        422
+      ],
+      "food": "Soda",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 150,
+      "y": 1239,
+      "upgrades": 2,
+      "hold_seconds": 12.8,
+      "first_seen": "2026-12-30T10:47:03",
+      "last_seen": "2026-12-31T14:11:09",
+      "button": [
+        151,
+        427
+      ],
+      "food": "Fries",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 1240,
+      "upgrades": 5,
+      "hold_seconds": 16.2,
+      "first_seen": "2026-12-30T10:47:03",
+      "last_seen": "2026-12-31T14:11:30",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Onion Rings",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 41,
+      "y": 1240,
+      "upgrades": 12,
+      "hold_seconds": 29.6,
+      "first_seen": "2026-12-30T10:47:09",
+      "last_seen": "2026-12-31T14:10:56",
+      "button": [
+        90,
+        427
+      ],
+      "food": "Egg",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 150,
+      "y": 1367,
+      "upgrades": 2,
+      "hold_seconds": 12.8,
+      "first_seen": "2026-12-30T10:47:09",
+      "last_seen": "2026-12-31T14:11:50",
+      "button": [
+        151,
+        392
+      ],
+      "food": "Pizza",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 186,
+      "y": 1367,
+      "upgrades": 4,
+      "hold_seconds": 14.8,
+      "first_seen": "2026-12-30T10:47:09",
+      "last_seen": "2026-12-31T14:12:09",
+      "button": [
+        188,
+        392
+      ],
+      "food": "Ice Cream",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 295,
+      "y": 1399,
+      "upgrades": 4,
+      "hold_seconds": 15.2,
+      "first_seen": "2026-12-30T10:47:09",
+      "last_seen": "2026-12-31T14:12:21",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Pancakes",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 41,
+      "y": 1399,
+      "upgrades": 2,
+      "hold_seconds": 12.8,
+      "first_seen": "2026-12-30T10:47:31",
+      "last_seen": "2026-12-31T14:11:40",
+      "button": [
+        90,
+        424
+      ],
+      "food": "Burger",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 77,
+      "y": 1556,
+      "upgrades": 2,
+      "hold_seconds": 13.1,
+      "first_seen": "2026-12-30T10:49:07",
+      "last_seen": "2026-12-31T14:12:31",
+      "button": [
+        90,
+        421
+      ],
+      "food": "Waffles",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 32,
+      "city": "San Diego",
+      "started": "2026-12-30T10:44:25"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T14:09:47"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T14:12:51"
+}

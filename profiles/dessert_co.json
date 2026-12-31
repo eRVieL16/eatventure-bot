@@ -1,0 +1,124 @@
+{
+  "restaurant": "Dessert Co",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Milk Shake",
+    "Waffles",
+    "Pancakes",
+    "Sweet Balls",
+    "Tiramisu"
+  ],
+  "map": {
+    "file": "dessert_co.png",
+    "height": 1432,
+    "frames": 5,
+    "scanned_at": "2026-12-29T13:58:23"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 77,
+      "y": 1050,
+      "upgrades": 19,
+      "hold_seconds": 48.1,
+      "first_seen": "2026-12-29T13:58:23",
+      "last_seen": "2026-12-30T14:04:22",
+      "button": [
+        90,
+        418
+      ],
+      "food": "Milk Shake",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 77,
+      "y": 1145,
+      "upgrades": 6,
+      "hold_seconds": 24.3,
+      "first_seen": "2026-12-29T13:58:27",
+      "last_seen": "2026-12-30T14:04:30",
+      "button": [
+        90,
+        514
+      ],
+      "food": "Waffles",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 222,
+      "y": 1145,
+      "upgrades": 8,
+      "hold_seconds": 26.4,
+      "first_seen": "2026-12-29T13:58:27",
+      "last_seen": "2026-12-30T14:04:44",
+      "button": [
+        224,
+        514
+      ],
+      "food": "Pancakes",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 259,
+      "y": 1145,
+      "upgrades": 5,
+      "hold_seconds": 23.5,
+      "first_seen": "2026-12-29T13:58:27",
+      "last_seen": "2026-12-30T14:04:51",
+      "button": [
+        249,
+        514
+      ],
+      "food": "Sweet Balls",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 259,
+      "y": 986,
+      "upgrades": 7,
+      "hold_seconds": 26.9,
+      "first_seen": "2026-12-29T13:58:53",
+      "last_seen": "2026-12-30T14:05:03",
+      "button": [
+        249,
+        468
+      ],
+      "food": "Tiramisu",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T13:58:12"
+    },
+    {
+      "city_no": 26,
+      "city": "Milan",
+      "started": "2026-12-30T09:17:53"
+    },
+    {
+      "city_no": 29,
+      "city": "Helsinki",
+      "started": "2026-12-30T10:05:27"
+    },
+    {
+      "city_no": 37,
+      "city": "Treviso",
+      "started": "2026-12-30T11:52:43"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:03:51"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T14:05:03"
+}

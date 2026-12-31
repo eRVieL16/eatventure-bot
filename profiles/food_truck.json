@@ -17,41 +17,47 @@
     {
       "id": 1,
       "x": 204,
-      "y": 698,
-      "upgrades": 2,
-      "hold_seconds": 4.2,
+      "y": 700,
+      "upgrades": 10,
+      "hold_seconds": 32.1,
       "first_seen": "2026-12-16T08:26:54",
-      "last_seen": "2026-12-16T08:27:20",
+      "last_seen": "2026-12-31T14:13:58",
       "button": [
-        208,
-        584
-      ]
+        206,
+        438
+      ],
+      "food": "Wrap",
+      "type": "food"
     },
     {
       "id": 2,
       "x": 277,
-      "y": 699,
-      "upgrades": 2,
-      "hold_seconds": 4.4,
+      "y": 700,
+      "upgrades": 12,
+      "hold_seconds": 35.2,
       "first_seen": "2026-12-16T08:27:05",
-      "last_seen": "2026-12-16T08:27:15",
+      "last_seen": "2026-12-31T14:14:08",
       "button": [
-        252,
-        584
-      ]
+        249,
+        438
+      ],
+      "food": "Milk Shake",
+      "type": "food"
     },
     {
       "id": 3,
       "x": 59,
-      "y": 698,
-      "upgrades": 1,
-      "hold_seconds": 2.8,
+      "y": 700,
+      "upgrades": 15,
+      "hold_seconds": 37.3,
       "first_seen": "2026-12-16T08:27:45",
-      "last_seen": "2026-12-16T08:27:45",
+      "last_seen": "2026-12-31T14:13:52",
       "button": [
-        91,
-        423
-      ]
+        90,
+        438
+      ],
+      "food": "Fries",
+      "type": "food"
     }
   ],
   "visits": [
@@ -64,8 +70,48 @@
       "city_no": 9,
       "city": "Berlin",
       "started": "2026-12-16T08:33:40"
+    },
+    {
+      "city_no": 20,
+      "city": "Glasgow",
+      "started": "2026-12-29T14:23:23"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-29T15:25:46"
+    },
+    {
+      "city_no": 28,
+      "city": "Nairobi",
+      "started": "2026-12-30T09:51:02"
+    },
+    {
+      "city_no": 30,
+      "city": "Sao Paulo",
+      "started": "2026-12-30T10:16:12"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:27:42"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:39:15"
+    },
+    {
+      "city_no": 45,
+      "city": "Lima",
+      "started": "2026-12-31T11:56:46"
+    },
+    {
+      "city_no": 47,
+      "city": "Pittsburgh",
+      "started": "2026-12-31T14:13:40"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-16T08:33:40"
+  "updated_at": "2026-12-31T14:14:08"
 }

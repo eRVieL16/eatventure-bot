@@ -2,27 +2,31 @@
 Loop besar: baca posisi (progress.json + mapping) -> pilih runner untuk restoran -> jalankan
 sampai stage selesai -> catat waktu -> pindah ke stage/city berikutnya.
 
-Semua restoran masih memakai GenericStageRunner (state machine bot lama). Selama bekerja,
-ProfileRecorder merekam peta dan posisi station ke profiles/<restoran>.json (langkah 3).
-ProfiledRunner yang memakai profil itu menyusul.
+config.STAGE_RUNNER memilih runner: TallRunner (satu makanan sampai MAX, memakai profil restoran) atau
+GenericStageRunner (state machine bot lama, juga cadangan TallRunner saat peta belum tersedia).
 """
 import logging
 import time
 
 import config
+import coverage
 import locator
 import mapping
 import metrics
+import panel_reader
 import transition
 import tuning
 from profile_recorder import ProfileRecorder, load_profile
 from progress import Progress
 from state_machine import State
+from tall_runner import ALL_MAXED, TallRunner
 
 logger = logging.getLogger(__name__)
 
 STAGE_DONE = "STAGE_DONE"
+SCREEN_W, SCREEN_H = 342, 733      # ukuran isi jendela scrcpy yang dipakai semua koordinat
 MAX_IDLE_GAP = 2.0      # jeda antar tick di atas ini dianggap bot dijeda (tidak dihitung)
+AWAY_LOG_EVERY = 60.0   # detik; ulangi peringatan selama layar bukan game
 SAVE_EVERY = 30.0       # detik; simpan progress (waktu aktif) berkala
 
 
@@ -73,29 +77,63 @@ class Supervisor:
         self._fly = fly                 # TransitionController (Renovate + Fly)
         self._next_menu_check = None
         self._next_badge_check = 0.0
+        self._next_maxed_check = 0.0
         self.bot.supervised_transitions = True   # bot lama tidak lagi memindah stage sendiri
         self._locate_pending = bool(config.LOCATE_ON_START)   # cek posisi lewat OCR di tick pertama
         self._arrival_img = None
+        self._away_logged = None        # waktu peringatan terakhir selama layar bukan game
 
     # ---- dipanggil dari main.py ----
     def resume(self):
         """Bot mulai/lanjut (tombol Z): jeda sebelumnya tidak ikut dihitung."""
         self._last_end = None
+        if isinstance(self.runner, TallRunner):
+            self.runner.reset_view()
         logger.info(f"[Supervisor] Posisi: {self.progress.describe()}")
 
     def pause(self):
         self._last_end = None
         self.progress.save()
 
+    def _game_on_screen(self):
+        """False selama layar menampilkan iklan, telepon, atau aplikasi lain: bot tidak boleh mengetuk apa pun."""
+        cap = self.bot.window_capture.capture
+        img = cap()
+        if not panel_reader.in_game(img):
+            if img.shape[:2] != (SCREEN_H, SCREEN_W):
+                # scrcpy mengubah ukuran jendelanya sendiri (mis. HP sempat berputar karena iklan)
+                self.bot.window_capture.resize_window()
+            time.sleep(0.5)                     # bisa cuma satu frame peralihan
+            if not panel_reader.in_game(cap()):
+                now = time.monotonic()
+                if self._away_logged is None or now - self._away_logged >= AWAY_LOG_EVERY:
+                    self._away_logged = now
+                    logger.warning("[Supervisor] Layar HP bukan game, bot menunggu tanpa mengetuk. "
+                                   "Buka lagi Eatventure untuk melanjutkan.")
+                self._last_end = None           # waktu menunggu tidak dihitung
+                time.sleep(1.0)
+                return False
+        if self._away_logged is not None:
+            self._away_logged = None
+            logger.info("[Supervisor] Game terlihat lagi, bot melanjutkan")
+            if isinstance(self.runner, TallRunner):
+                self.runner.reset_view()
+        return True
+
     def tick(self):
+        if not self._game_on_screen():
+            return
         start = time.monotonic()
         if self._last_end is not None and start - self._last_end <= MAX_IDLE_GAP:
             self.progress.stage_active_seconds += start - self._last_end
 
+        if isinstance(self.runner, TallRunner) and self.runner.needs_verify:
+            self.runner.needs_verify = False
+            self._locate_pending = True
         if self._locate_pending:
             # dijalankan di loop utama (bukan di thread hotkey) karena membuka menu game
             self._locate_pending = False
-            self.verify_position("mulai")
+            self.verify_position("cek posisi")
 
         if self.runner is None:
             self.runner = self._pick_runner()
@@ -109,14 +147,27 @@ class Supervisor:
             self.progress.stage_active_seconds += end - start
             self._last_end = end
 
+        if outcome == ALL_MAXED and end >= self._next_maxed_check:
+            # tidak ada lagi yang bisa di-upgrade: langsung cek menu, tidak menunggu jadwal
+            self._next_maxed_check = end + config.ADVANCE_RETRY_AFTER
+            self._next_menu_check = end
         if outcome == STAGE_DONE:
             self._finish_stage()
             self._check_arrival()
         elif end - self._last_save >= SAVE_EVERY:
             self.progress.save()
+            self._record_coverage(finished=False)
             self._last_save = end
 
     # ---- internal ----
+    def _record_coverage(self, finished):
+        if not isinstance(self.runner, TallRunner):
+            return
+        try:
+            coverage.record(self.progress, self.runner.summary(), self.progress.stage_active_seconds, finished)
+        except Exception as e:
+            logger.warning(f"[Supervisor] Progress tes gagal dicatat: {e}")
+
     def _maybe_advance(self, now):
         """Cek menu kiri bawah: Renovate (stage biasa) atau Fly (stage terakhir).
         Dibuka saat badge merah terlihat, atau berkala sebagai cadangan."""
@@ -148,10 +199,15 @@ class Supervisor:
             logger.warning(f"[Supervisor] Cek menu {kind} error: {e}")
             return None
 
+        # badge bisa tetap tampil walau tombol belum aktif: jangan buka menu terus-menerus
+        self._next_badge_check = time.monotonic() + config.ADVANCE_RETRY_AFTER
         if result == transition.DONE:
+            self._next_badge_check = 0.0
             self.bot.state_machine.transition(State.WAIT_FOR_UNLOCK)
             self._arrival_img = getattr(self._fly, "last_arrival_img", None)
             return STAGE_DONE
+        if result == transition.NOT_READY and isinstance(self.runner, TallRunner) and self.runner.all_maxed:
+            self.runner.recheck()
         if result == transition.UNSURE:
             logger.warning(f"[Supervisor] {kind} diklik tapi restoran baru belum terkonfirmasi. "
                            "Posisi dicek lewat OCR...")
@@ -204,6 +260,11 @@ class Supervisor:
             logger.info("[Locator] Posisi di progress.json cocok dengan layar game")
         elif res.confident:
             self._apply_position(res, why)
+        elif res.reading.current and res.reading.current != self.progress.restaurant:
+            # city belum pasti, tapi restoran di layar jelas berbeda dengan progress.json. Semua city
+            # kandidat punya restoran ini, jadi profil yang dipakai tetap benar; nama city dikoreksi
+            # nanti lewat menu Fly.
+            self._apply_position(res, f"{why}, city masih tebakan")
         else:
             logger.warning(f"[Locator] Layar game tampaknya {mapping.describe(res.city_no, res.stage_idx)}, beda dengan "
                            f"progress.json ({self.progress.describe()}), tapi belum pasti. progress.json "
@@ -270,6 +331,12 @@ class Supervisor:
         logger.info("=" * 60)
         runner = GenericStageRunner(self.bot, recorder)
         runner.name = f"generic:{label}"
+        mode = config.STAGE_RUNNER
+        if mode == "ab":
+            mode = "tall" if p.stages_completed % 2 == 0 else "generic"
+        if mode == "tall" and recorder is not None:
+            runner = TallRunner(self.bot, recorder, fallback=runner)
+            logger.info(f"[Supervisor] Mode tall: {' > '.join(recorder.profile['foods'])}")
         return runner
 
     def _finish_stage(self):
@@ -282,6 +349,7 @@ class Supervisor:
             metrics.log_states(p, self.runner.name, secs, t_state, visits)
         logger.info(f"[Supervisor] STAGE SELESAI: {p.describe()} dalam {secs / 60:.1f} menit "
                     f"(dicatat di {path})")
+        self._record_coverage(finished=True)
         p.advance()
         p.save()
         self._last_save = time.monotonic()

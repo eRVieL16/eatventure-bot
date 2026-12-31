@@ -39,7 +39,7 @@ def read_lines_many(images, scale=3):
         for line in out.stdout.splitlines():
             line = line.strip()
             if line.startswith("{"):
-                d = json.loads(line)
+                d = json.loads(line, strict=False)
                 by_file[d["file"]] = d.get("lines") or []
     results = []
     for p in paths:

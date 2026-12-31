@@ -1,0 +1,122 @@
+{
+  "restaurant": "Coffee Truck",
+  "kind": 3,
+  "max_level": 75,
+  "foods": [
+    "Coffee",
+    "Croissant",
+    "Sandwich"
+  ],
+  "map": {
+    "file": "coffee_truck.png",
+    "height": 955,
+    "frames": 3,
+    "scanned_at": "2026-12-29T13:57:27"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 61,
+      "y": 700,
+      "upgrades": 16,
+      "hold_seconds": 41.1,
+      "first_seen": "2026-12-29T13:57:27",
+      "last_seen": "2026-12-31T11:47:37",
+      "button": [
+        90,
+        486
+      ],
+      "food": "Coffee",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 95,
+      "y": 700,
+      "upgrades": 11,
+      "hold_seconds": 35.8,
+      "first_seen": "2026-12-29T13:57:30",
+      "last_seen": "2026-12-31T11:47:43",
+      "button": [
+        97,
+        486
+      ],
+      "food": "Croissant",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 277,
+      "y": 700,
+      "upgrades": 10,
+      "hold_seconds": 35.0,
+      "first_seen": "2026-12-29T13:57:30",
+      "last_seen": "2026-12-31T11:47:49",
+      "button": [
+        249,
+        486
+      ],
+      "food": "Sandwich",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T13:57:20"
+    },
+    {
+      "city_no": 22,
+      "city": "Bruges",
+      "started": "2026-12-29T14:59:34"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:28:50"
+    },
+    {
+      "city_no": 32,
+      "city": "San Diego",
+      "started": "2026-12-30T10:40:24"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:01:12"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:17:19"
+    },
+    {
+      "city_no": 37,
+      "city": "Treviso",
+      "started": "2026-12-30T11:49:41"
+    },
+    {
+      "city_no": 40,
+      "city": "Tallinn",
+      "started": "2026-12-30T13:49:27"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:03:13"
+    },
+    {
+      "city_no": 42,
+      "city": "Prague",
+      "started": "2026-12-31T10:26:41"
+    },
+    {
+      "city_no": 44,
+      "city": "Copenhagen",
+      "started": "2026-12-31T11:47:31"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T11:47:49"
+}

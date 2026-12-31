@@ -25,6 +25,16 @@ PROGRESS_FILE = "progress.json"
 LOCATE_ON_START = True         # saat bot mulai: cocokkan progress.json dengan layar, perbaiki jika YAKIN
 VERIFY_ARRIVAL = True          # setelah pindah stage: cek nama restoran di dialog Open
 
+# Cara mengerjakan stage:
+#   "tall"    -> satu makanan sampai MAX, dari termurah ke termahal, memakai profil (tall_runner.py)
+#   "generic" -> bot lama: scan red icon di seluruh layar
+#   "ab"      -> bergantian per stage, untuk membandingkan waktunya (tuning_report.py)
+STAGE_RUNNER = "tall"
+TALL_MAX_WAIT = 15             # detik tanpa naik level sebelum makanan berikutnya dikerjakan dulu
+TALL_HOLD_STEP = 8             # detik maksimal sekali tahan (di sela-selanya Supervisor cek Renovate/Fly)
+TALL_OPEN_BOXES = False         # buka peti kayu di lantai? Isinya bisa chef tambahan; False = biarkan tertutup
+STATS_BADGE_ROI = (268, 650, 310, 684)  # badge merah di tombol Upgrades kanan bawah
+
 # Tuning per jenis stage (tuning.py): "tuned", "base" (perilaku lama), atau "ab" (bergantian per stage)
 TUNING_MODE = "tuned"
 
@@ -36,7 +46,8 @@ RECORD_SCAN_DELAY = 25         # detik setelah stage mulai sebelum peta dipindai
 FLY_CHECK_INTERVAL = 120       # detik antar pengecekan menu pesawat (tanpa badge)
 RENOVATE_CHECK_INTERVAL = 90   # detik antar pengecekan menu Renovate (tanpa badge)
 FLY_FIRST_CHECK_AFTER = 15     # detik setelah stage mulai sebelum menu pertama kali dicek
-ADVANCE_BADGE_INTERVAL = 10    # detik antar cek badge merah di tombol kiri bawah (murah)
+ADVANCE_BADGE_INTERVAL = 3     # detik antar cek badge merah di tombol kiri bawah (murah)
+ADVANCE_RETRY_AFTER = 15       # detik jeda jika menu dibuka tapi tombolnya belum aktif
 ADVANCE_BADGE_ROI = (30, 648, 80, 690)  # x0, y0, x1, y1: pojok kanan atas tombol kiri bawah
 ADVANCE_MENU_STUCK_AFTER = 3   # detik; menu masih terbuka setelah klik = tidak bereaksi
 RENOVATE_BUTTON_POS = (171, 520)  # tombol harga di menu Renovate
@@ -139,7 +150,7 @@ FORBIDDEN_CLICK_Y_MIN = 660
 FORBIDDEN_ZONE_1_X_MIN = 290
 FORBIDDEN_ZONE_1_X_MAX = 350
 FORBIDDEN_ZONE_1_Y_MIN = 93
-FORBIDDEN_ZONE_1_Y_MAX = 365
+FORBIDDEN_ZONE_1_Y_MAX = 410   # ikon event kelima (29 Des 2026) sampai y ~408
 
 # Zone 2: Left side top menu area
 FORBIDDEN_ZONE_2_X_MIN = 0

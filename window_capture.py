@@ -100,7 +100,7 @@ class WindowCapture:
                 import sys, os
                 main_script = os.path.abspath(sys.argv[0])
                 ctypes.windll.shell32.ShellExecuteW(
-                    None, "runas", sys.executable, f'"{main_script}"', os.getcwd(), 1
+                    None, "runas", sys.executable, subprocess.list2cmdline([main_script, *sys.argv[1:]]), os.getcwd(), 1
                 )
                 sys.exit(0)
 

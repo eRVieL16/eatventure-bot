@@ -115,7 +115,15 @@ def main():
         logger.info("Press X to see window-relative cursor position")
         logger.info("Press P to EXIT the program")
 
-        while not should_exit:
+        if "--start" in sys.argv:        # langsung jalan tanpa menunggu tombol Z
+            bot.running = True
+            bot.mouse_controller.bring_window_to_front()
+            supervisor.resume()
+            logger.info("[--start] Bot STARTED (SEDANG BERJALAN)")
+
+        stop_file = Path(config.LOGS_DIR) / "stop"      # buat file ini untuk keluar tanpa keyboard
+        stop_file.unlink(missing_ok=True)
+        while not should_exit and not stop_file.exists():
             if bot.running:
                 try:
                     supervisor.tick()

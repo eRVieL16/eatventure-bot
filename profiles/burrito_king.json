@@ -1,0 +1,103 @@
+{
+  "restaurant": "Burrito King",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Soda",
+    "Tacos",
+    "Wrap",
+    "Milk Shake"
+  ],
+  "map": {
+    "file": "burrito_king.png",
+    "height": 1685,
+    "frames": 7,
+    "scanned_at": "2026-12-29T14:27:50"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 1335,
+      "upgrades": 24,
+      "hold_seconds": 47.3,
+      "first_seen": "2026-12-29T14:27:50",
+      "last_seen": "2026-12-31T11:59:01",
+      "button": [
+        90,
+        424
+      ],
+      "food": "Soda",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 77,
+      "y": 1366,
+      "upgrades": 7,
+      "hold_seconds": 22.1,
+      "first_seen": "2026-12-29T14:27:56",
+      "last_seen": "2026-12-31T11:59:09",
+      "button": [
+        90,
+        456
+      ],
+      "food": "Tacos",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 259,
+      "y": 1367,
+      "upgrades": 9,
+      "hold_seconds": 30.6,
+      "first_seen": "2026-12-29T14:27:56",
+      "last_seen": "2026-12-31T11:59:22",
+      "button": [
+        249,
+        456
+      ],
+      "food": "Wrap",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 1335,
+      "upgrades": 8,
+      "hold_seconds": 30.6,
+      "first_seen": "2026-12-29T14:28:03",
+      "last_seen": "2026-12-31T11:59:30",
+      "button": [
+        249,
+        469
+      ],
+      "food": "Milk Shake",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 20,
+      "city": "Glasgow",
+      "started": "2026-12-29T14:27:34"
+    },
+    {
+      "city_no": 30,
+      "city": "Sao Paulo",
+      "started": "2026-12-30T10:20:21"
+    },
+    {
+      "city_no": 43,
+      "city": "Cape Town",
+      "started": "2026-12-31T10:47:16"
+    },
+    {
+      "city_no": 45,
+      "city": "Lima",
+      "started": "2026-12-31T11:58:33"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T11:59:30"
+}

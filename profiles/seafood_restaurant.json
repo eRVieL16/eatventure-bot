@@ -1,0 +1,194 @@
+{
+  "restaurant": "Seafood Restaurant",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Grape Juice",
+    "Salad",
+    "Tomato Soup",
+    "Garlic Bread",
+    "Fish n'Chips",
+    "Shrimps",
+    "Fish",
+    "Sweet Balls",
+    "Lobster",
+    "Oyster"
+  ],
+  "map": {
+    "file": "seafood_restaurant.png",
+    "height": 2273,
+    "frames": 10,
+    "scanned_at": "2026-12-29T12:00:10"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 1462,
+      "upgrades": 16,
+      "hold_seconds": 35.7,
+      "first_seen": "2026-12-29T12:00:10",
+      "last_seen": "2026-12-30T11:24:29",
+      "button": [
+        90,
+        444
+      ],
+      "food": "Grape Juice",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 223,
+      "y": 1462,
+      "upgrades": 4,
+      "hold_seconds": 16.7,
+      "first_seen": "2026-12-29T12:02:08",
+      "last_seen": "2026-12-30T11:25:14",
+      "button": [
+        224,
+        262
+      ],
+      "food": "Salad",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 150,
+      "y": 1620,
+      "upgrades": 3,
+      "hold_seconds": 13.6,
+      "first_seen": "2026-12-29T12:02:23",
+      "last_seen": "2026-12-30T11:25:16",
+      "button": [
+        151,
+        421
+      ],
+      "food": "Garlic Bread",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 1620,
+      "upgrades": 5,
+      "hold_seconds": 16.4,
+      "first_seen": "2026-12-29T12:02:23",
+      "last_seen": "2026-12-30T11:25:41",
+      "button": [
+        249,
+        470
+      ],
+      "food": "Fish n'Chips",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 40,
+      "y": 1620,
+      "upgrades": 4,
+      "hold_seconds": 15.7,
+      "first_seen": "2026-12-29T12:02:29",
+      "last_seen": "2026-12-30T11:24:55",
+      "button": [
+        90,
+        421
+      ],
+      "food": "Tomato Soup",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 150,
+      "y": 1794,
+      "upgrades": 3,
+      "hold_seconds": 14.3,
+      "first_seen": "2026-12-29T13:53:51",
+      "last_seen": "2026-12-30T11:26:09",
+      "button": [
+        151,
+        343
+      ],
+      "food": "Fish",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 295,
+      "y": 1891,
+      "upgrades": 4,
+      "hold_seconds": 15.3,
+      "first_seen": "2026-12-29T13:53:51",
+      "last_seen": "2026-12-30T11:26:20",
+      "button": [
+        249,
+        438
+      ],
+      "food": "Sweet Balls",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 40,
+      "y": 1891,
+      "upgrades": 2,
+      "hold_seconds": 12.7,
+      "first_seen": "2026-12-29T13:54:02",
+      "last_seen": "2026-12-30T11:25:52",
+      "button": [
+        90,
+        438
+      ],
+      "food": "Shrimps",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 295,
+      "y": 1954,
+      "upgrades": 5,
+      "hold_seconds": 15.7,
+      "first_seen": "2026-12-29T13:54:02",
+      "last_seen": "2026-12-30T11:26:47",
+      "button": [
+        249,
+        502
+      ],
+      "food": "Oyster",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 41,
+      "y": 1954,
+      "upgrades": 3,
+      "hold_seconds": 14.2,
+      "first_seen": "2026-12-29T13:54:02",
+      "last_seen": "2026-12-30T11:26:36",
+      "button": [
+        90,
+        502
+      ],
+      "food": "Lobster",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:59:47"
+    },
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T13:51:46"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:23:14"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T11:26:47"
+}

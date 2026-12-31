@@ -1,0 +1,107 @@
+{
+  "restaurant": "Ice Cream Truck",
+  "kind": 3,
+  "max_level": 75,
+  "foods": [
+    "Ice Cream",
+    "Popsicle",
+    "Moon Bar"
+  ],
+  "map": {
+    "file": "ice_cream_truck.png",
+    "height": 1178,
+    "frames": 4,
+    "scanned_at": "2026-12-29T11:46:25"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 61,
+      "y": 828,
+      "upgrades": 17,
+      "hold_seconds": 51.1,
+      "first_seen": "2026-12-29T11:46:25",
+      "last_seen": "2026-12-31T10:44:35",
+      "button": [
+        90,
+        446
+      ],
+      "type": "food",
+      "food": "Ice Cream"
+    },
+    {
+      "id": 2,
+      "x": 204,
+      "y": 828,
+      "upgrades": 9,
+      "hold_seconds": 28.9,
+      "first_seen": "2026-12-29T11:46:52",
+      "last_seen": "2026-12-31T10:44:41",
+      "button": [
+        206,
+        446
+      ],
+      "food": "Popsicle",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 275,
+      "y": 828,
+      "upgrades": 9,
+      "hold_seconds": 29.4,
+      "first_seen": "2026-12-29T11:46:52",
+      "last_seen": "2026-12-31T10:44:48",
+      "button": [
+        249,
+        446
+      ],
+      "food": "Moon Bar",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:46:16"
+    },
+    {
+      "city_no": 23,
+      "city": "Istanbul",
+      "started": "2026-12-29T15:12:18"
+    },
+    {
+      "city_no": 26,
+      "city": "Milan",
+      "started": "2026-12-30T09:16:51"
+    },
+    {
+      "city_no": 29,
+      "city": "Helsinki",
+      "started": "2026-12-30T10:00:49"
+    },
+    {
+      "city_no": 33,
+      "city": "Santa Monica",
+      "started": "2026-12-30T10:51:14"
+    },
+    {
+      "city_no": 35,
+      "city": "Luxembourg",
+      "started": "2026-12-30T11:27:54"
+    },
+    {
+      "city_no": 38,
+      "city": "Marrakech",
+      "started": "2026-12-30T11:59:07"
+    },
+    {
+      "city_no": 43,
+      "city": "Cape Town",
+      "started": "2026-12-31T10:44:29"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T10:44:48"
+}

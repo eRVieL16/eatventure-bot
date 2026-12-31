@@ -1,0 +1,60 @@
+{
+  "restaurant": "Dango Stand",
+  "kind": 1,
+  "max_level": 25,
+  "foods": [
+    "Dango"
+  ],
+  "map": {
+    "file": "dango_stand.png",
+    "height": 892,
+    "frames": 2,
+    "scanned_at": "2026-12-29T14:36:43"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 95,
+      "y": 573,
+      "upgrades": 5,
+      "hold_seconds": 11.5,
+      "first_seen": "2026-12-29T14:36:43",
+      "last_seen": "2026-12-31T10:44:00",
+      "button": [
+        97,
+        526
+      ],
+      "food": "Dango",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:36:35"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:28:06"
+    },
+    {
+      "city_no": 28,
+      "city": "Nairobi",
+      "started": "2026-12-30T09:50:01"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:37:40"
+    },
+    {
+      "city_no": 43,
+      "city": "Cape Town",
+      "started": "2026-12-31T10:43:51"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T10:44:00"
+}

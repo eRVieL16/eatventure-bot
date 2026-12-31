@@ -1,0 +1,55 @@
+{
+  "restaurant": "Hot Dog Stand",
+  "kind": 1,
+  "max_level": 25,
+  "foods": [
+    "Hot Dog"
+  ],
+  "map": {
+    "file": "hot_dog_stand.png",
+    "height": 955,
+    "frames": 3,
+    "scanned_at": "2026-12-30T09:00:15"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 132,
+      "y": 636,
+      "upgrades": 4,
+      "hold_seconds": 9.3,
+      "first_seen": "2026-12-30T09:00:15",
+      "last_seen": "2026-12-31T12:04:02",
+      "button": [
+        133,
+        424
+      ],
+      "food": "Hot Dog",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 25,
+      "city": "Zurich",
+      "started": "2026-12-30T09:00:06"
+    },
+    {
+      "city_no": 29,
+      "city": "Helsinki",
+      "started": "2026-12-30T10:00:01"
+    },
+    {
+      "city_no": 32,
+      "city": "San Diego",
+      "started": "2026-12-30T10:39:35"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T12:03:54"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T12:04:02"
+}

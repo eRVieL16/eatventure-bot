@@ -38,7 +38,7 @@ The bot operates through several intelligent states:
 ### Loop besar: city & stage
 
 `main.py` menjalankan `Supervisor` (`supervisor.py`). Supervisor tahu posisi bot di game dan
-menjalankan runner per stage. Saat ini semua stage memakai runner generik, yaitu state machine di atas.
+menjalankan runner per stage: mode tall (lihat di bawah) atau runner generik, yaitu state machine di atas.
 
 - `mapping.py`: urutan 60 city dan restoran tiap stage, dari wiki komunitas.
 - `progress.json`: posisi sekarang (city & stage) dan waktu aktif di stage itu. File ini dibuat
@@ -82,6 +82,35 @@ Locator dipakai otomatis:
 .\.venv\Scripts\python.exe locator.py        # bandingkan progress.json dengan layar game
 .\.venv\Scripts\python.exe locator.py --fix  # perbaiki progress.json jika hasilnya YAKIN
 ```
+
+### Mode tall (default)
+
+`tall_runner.py` meng-upgrade satu makanan sampai MAX, baru pindah ke berikutnya, dari termurah ke
+termahal (urutan makanan di `mapping.py`). Posisi station diambil dari profil restoran dan posisi tombol
+dihitung dari station itu, jadi tidak ada scan icon di seluruh layar untuk setiap upgrade.
+- Peti kayu di lantai tidak dibuka, karena bisa berisi chef tambahan. Ubah lewat `TALL_OPEN_BOXES` di `config.py`.
+  Pengecualian: di restoran terakhir tiap city (stage 7) dan Lobster House, peti di area pelayan dan tamu dibuka (`SERVING_AREAS` di `mapping.py`).
+- Makanan di bar yang hanya dilayani pelayan (`WAITER_FOODS` di `mapping.py`) dikerjakan setelah semua makanan chef.
+  Bot lama (cadangan) tetap membukanya. Upgrade "+1 Chef" di menu Upgrades tetap dibeli.
+- Koin kurang: panel dibiarkan terbuka sambil membeli stats. Jika tidak naik level selama
+  `TALL_MAX_WAIT` detik, makanan berikutnya dikerjakan dulu, lalu bot kembali.
+- Restoran baru: peta dipindai, station ditemukan dari badge, nama makanan dibaca sekali lewat OCR,
+  lalu disimpan di profil. Kunjungan berikutnya langsung memakai profil itu.
+- Peta tidak bisa dipakai: bot lama (generic) bekerja sementara.
+
+Pilih lewat `STAGE_RUNNER` di `config.py`: `"tall"`, `"generic"`, atau `"ab"` (bergantian per stage,
+hasilnya dibandingkan dengan `tuning_report.py`).
+
+```powershell
+.\.venv\Scripts\python.exe tests/sim_tall.py     # simulasi tanpa HP
+.\.venv\Scripts\python.exe tests/test_checks.py  # uji cepat lainnya
+.\.venv\Scripts\python.exe coverage.py           # perbarui kedua catatan hasil tes
+```
+
+- Layar HP bukan game (iklan, telepon, aplikasi lain): bot berhenti mengetuk dan lanjut sendiri saat game
+  terlihat lagi. Pemeriksaan dilakukan sebelum setiap langkah.
+- `TEST_PROGRESS.md`: status tiap restoran unik (OK / CEK / BERJALAN / BELUM).
+- `RUN_KEDUA.md`: restoran yang sudah pernah selesai, apakah tetap OK saat muncul lagi di city lain.
 
 ### Tuning per jenis stage
 

@@ -1,0 +1,204 @@
+{
+  "restaurant": "Apple Juice Bar",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Apple Juice",
+    "Mocktail",
+    "Grape Juice",
+    "Nuts",
+    "Fries",
+    "Garlic Bread",
+    "Curry Wurst",
+    "Pizza",
+    "Burger",
+    "Steak"
+  ],
+  "map": {
+    "file": "apple_juice_bar.png",
+    "height": 2129,
+    "frames": 9,
+    "scanned_at": "2026-12-16T09:31:19"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 186,
+      "y": 1652,
+      "upgrades": 5,
+      "hold_seconds": 17.7,
+      "first_seen": "2026-12-16T09:31:24",
+      "last_seen": "2026-12-30T13:48:06",
+      "button": [
+        188,
+        422
+      ],
+      "food": "Burger",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 296,
+      "y": 1652,
+      "upgrades": 3,
+      "hold_seconds": 17.7,
+      "first_seen": "2026-12-16T09:32:03",
+      "last_seen": "2026-12-30T13:48:17",
+      "button": [
+        249,
+        469
+      ],
+      "food": "Steak",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 296,
+      "y": 859,
+      "upgrades": 69,
+      "hold_seconds": 80.4,
+      "first_seen": "2026-12-29T15:31:21",
+      "last_seen": "2026-12-30T13:46:00",
+      "button": [
+        249,
+        449
+      ],
+      "food": "Apple Juice",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 41,
+      "y": 1461,
+      "upgrades": 8,
+      "hold_seconds": 20.5,
+      "first_seen": "2026-12-30T08:56:47",
+      "last_seen": "2026-12-30T13:46:45",
+      "button": [
+        90,
+        425
+      ],
+      "food": "Grape Juice",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 150,
+      "y": 1462,
+      "upgrades": 2,
+      "hold_seconds": 12.8,
+      "first_seen": "2026-12-30T08:56:47",
+      "last_seen": "2026-12-30T13:46:55",
+      "button": [
+        151,
+        425
+      ],
+      "food": "Nuts",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 186,
+      "y": 1462,
+      "upgrades": 4,
+      "hold_seconds": 15.3,
+      "first_seen": "2026-12-30T08:56:47",
+      "last_seen": "2026-12-30T13:47:13",
+      "button": [
+        188,
+        425
+      ],
+      "food": "Fries",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 295,
+      "y": 1461,
+      "upgrades": 2,
+      "hold_seconds": 12.8,
+      "first_seen": "2026-12-30T08:56:47",
+      "last_seen": "2026-12-30T13:47:24",
+      "button": [
+        249,
+        468
+      ],
+      "food": "Garlic Bread",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 41,
+      "y": 1652,
+      "upgrades": 5,
+      "hold_seconds": 15.5,
+      "first_seen": "2026-12-30T08:56:47",
+      "last_seen": "2026-12-30T13:47:39",
+      "button": [
+        90,
+        422
+      ],
+      "food": "Curry Wurst",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 150,
+      "y": 1652,
+      "upgrades": 3,
+      "hold_seconds": 13.4,
+      "first_seen": "2026-12-30T08:56:47",
+      "last_seen": "2026-12-30T13:47:48",
+      "button": [
+        151,
+        422
+      ],
+      "food": "Pizza",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 295,
+      "y": 1081,
+      "upgrades": 5,
+      "hold_seconds": 15.1,
+      "first_seen": "2026-12-30T08:59:41",
+      "last_seen": "2026-12-30T13:46:32",
+      "button": [
+        249,
+        449
+      ],
+      "food": "Mocktail",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-16T09:24:02"
+    },
+    {
+      "city_no": 9,
+      "city": "Berlin",
+      "started": "2026-12-29T11:25:36"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-29T15:31:13"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-30T08:56:30"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:43:44"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T13:48:17"
+}

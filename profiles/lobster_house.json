@@ -1,0 +1,135 @@
+{
+  "restaurant": "Lobster House",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Grape Juice",
+    "Salad",
+    "Tomato Soup",
+    "Fish n'Chips",
+    "Oyster",
+    "Lobster"
+  ],
+  "map": {
+    "file": "lobster_house.png",
+    "height": 1718,
+    "frames": 7,
+    "scanned_at": "2026-12-30T09:05:01"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 294,
+      "y": 1145,
+      "upgrades": 30,
+      "hold_seconds": 47.4,
+      "first_seen": "2026-12-30T09:05:01",
+      "last_seen": "2026-12-31T14:09:37",
+      "button": [
+        249,
+        448
+      ],
+      "food": "Grape Juice",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 41,
+      "y": 1241,
+      "upgrades": 18,
+      "hold_seconds": 41.0,
+      "first_seen": "2026-12-30T09:05:07",
+      "last_seen": "2026-12-31T14:08:41",
+      "button": [
+        90,
+        448
+      ],
+      "food": "Salad",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 295,
+      "y": 1240,
+      "upgrades": 6,
+      "hold_seconds": 21.9,
+      "first_seen": "2026-12-30T09:05:07",
+      "last_seen": "2026-12-31T14:09:00",
+      "button": [
+        249,
+        472
+      ],
+      "food": "Fish n'Chips",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 186,
+      "y": 1336,
+      "upgrades": 4,
+      "hold_seconds": 19.7,
+      "first_seen": "2026-12-30T09:05:10",
+      "last_seen": "2026-12-31T14:08:50",
+      "button": [
+        188,
+        420
+      ],
+      "food": "Tomato Soup",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 41,
+      "y": 1431,
+      "upgrades": 5,
+      "hold_seconds": 21.9,
+      "first_seen": "2026-12-30T09:05:20",
+      "last_seen": "2026-12-31T14:09:11",
+      "button": [
+        90,
+        444
+      ],
+      "food": "Oyster",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 295,
+      "y": 1431,
+      "upgrades": 13,
+      "hold_seconds": 28.8,
+      "first_seen": "2026-12-30T09:05:20",
+      "last_seen": "2026-12-31T14:09:30",
+      "button": [
+        249,
+        444
+      ],
+      "food": "Lobster",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 25,
+      "city": "Zurich",
+      "started": "2026-12-30T09:04:44"
+    },
+    {
+      "city_no": 40,
+      "city": "Tallinn",
+      "started": "2026-12-30T13:51:59"
+    },
+    {
+      "city_no": 44,
+      "city": "Copenhagen",
+      "started": "2026-12-31T11:49:27"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T14:07:40"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T14:09:37"
+}

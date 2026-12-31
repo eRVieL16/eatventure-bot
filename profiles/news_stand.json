@@ -1,0 +1,71 @@
+{
+  "restaurant": "News Stand",
+  "kind": 2,
+  "max_level": 50,
+  "foods": [
+    "Newspaper",
+    "Moon Bar"
+  ],
+  "map": {
+    "file": "news_stand.png",
+    "height": 924,
+    "frames": 3,
+    "scanned_at": "2026-12-29T14:37:10"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 97,
+      "y": 478,
+      "upgrades": 4,
+      "hold_seconds": 12.6,
+      "first_seen": "2026-12-29T14:37:10",
+      "last_seen": "2026-12-31T14:13:23",
+      "button": [
+        97,
+        303
+      ],
+      "food": "Newspaper",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 241,
+      "y": 478,
+      "upgrades": 4,
+      "hold_seconds": 12.3,
+      "first_seen": "2026-12-29T14:37:13",
+      "last_seen": "2026-12-31T14:13:31",
+      "button": [
+        242,
+        431
+      ],
+      "food": "Moon Bar",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:37:01"
+    },
+    {
+      "city_no": 29,
+      "city": "Helsinki",
+      "started": "2026-12-30T10:00:21"
+    },
+    {
+      "city_no": 32,
+      "city": "San Diego",
+      "started": "2026-12-30T10:39:52"
+    },
+    {
+      "city_no": 47,
+      "city": "Pittsburgh",
+      "started": "2026-12-31T14:13:17"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T14:13:31"
+}

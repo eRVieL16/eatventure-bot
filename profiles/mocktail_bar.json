@@ -1,0 +1,128 @@
+{
+  "restaurant": "Mocktail Bar",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Mocktail",
+    "Grape Juice",
+    "Nuts",
+    "Sandwich"
+  ],
+  "map": {
+    "file": "mocktail_bar.png",
+    "height": 1209,
+    "frames": 4,
+    "scanned_at": "2026-12-29T11:32:43"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 77,
+      "y": 542,
+      "upgrades": 30,
+      "hold_seconds": 76.6,
+      "first_seen": "2026-12-29T11:32:43",
+      "last_seen": "2026-12-31T14:15:59",
+      "button": [
+        90,
+        422
+      ],
+      "food": "Mocktail",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 43,
+      "y": 542,
+      "upgrades": 18,
+      "hold_seconds": 55.0,
+      "first_seen": "2026-12-29T11:32:48",
+      "last_seen": "2026-12-31T14:16:13",
+      "button": [
+        90,
+        422
+      ],
+      "food": "Grape Juice",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 41,
+      "y": 700,
+      "upgrades": 9,
+      "hold_seconds": 45.8,
+      "first_seen": "2026-12-29T11:33:22",
+      "last_seen": "2026-12-31T14:16:21",
+      "button": [
+        90,
+        421
+      ],
+      "food": "Nuts",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 186,
+      "y": 763,
+      "upgrades": 7,
+      "hold_seconds": 33.1,
+      "first_seen": "2026-12-29T11:33:28",
+      "last_seen": "2026-12-31T12:00:32",
+      "button": [
+        188,
+        486
+      ],
+      "food": "Sandwich",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 17,
+      "city": "Toronto",
+      "started": "2026-12-29T11:32:34"
+    },
+    {
+      "city_no": 17,
+      "city": "Toronto",
+      "started": "2026-12-29T11:37:33"
+    },
+    {
+      "city_no": 28,
+      "city": "Nairobi",
+      "started": "2026-12-30T09:54:44"
+    },
+    {
+      "city_no": 30,
+      "city": "Sao Paulo",
+      "started": "2026-12-30T10:21:52"
+    },
+    {
+      "city_no": 33,
+      "city": "Santa Monica",
+      "started": "2026-12-30T10:51:57"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:42:15"
+    },
+    {
+      "city_no": 43,
+      "city": "Cape Town",
+      "started": "2026-12-31T10:46:14"
+    },
+    {
+      "city_no": 45,
+      "city": "Lima",
+      "started": "2026-12-31T11:59:39"
+    },
+    {
+      "city_no": 47,
+      "city": "Pittsburgh",
+      "started": "2026-12-31T14:15:36"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T14:16:21"
+}

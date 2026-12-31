@@ -1,0 +1,204 @@
+{
+  "restaurant": "Italiano",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Salad",
+    "Tomato Soup",
+    "Grape Juice",
+    "Mozzarella",
+    "Spaghetti",
+    "Calzone",
+    "Pizza",
+    "Lasagne",
+    "Ravioli",
+    "Tiramisu"
+  ],
+  "map": {
+    "file": "italiano.png",
+    "height": 1972,
+    "frames": 8,
+    "scanned_at": "2026-12-29T15:05:41"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 40,
+      "y": 1304,
+      "upgrades": 38,
+      "hold_seconds": 83.6,
+      "first_seen": "2026-12-29T15:05:41",
+      "last_seen": "2026-12-30T14:08:30",
+      "button": [
+        90,
+        424
+      ],
+      "food": "Salad",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 150,
+      "y": 1304,
+      "upgrades": 6,
+      "hold_seconds": 29.0,
+      "first_seen": "2026-12-29T15:05:48",
+      "last_seen": "2026-12-30T14:08:42",
+      "button": [
+        151,
+        424
+      ],
+      "food": "Tomato Soup",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 186,
+      "y": 1304,
+      "upgrades": 7,
+      "hold_seconds": 29.0,
+      "first_seen": "2026-12-29T15:05:48",
+      "last_seen": "2026-12-30T14:09:04",
+      "button": [
+        188,
+        424
+      ],
+      "food": "Grape Juice",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 1304,
+      "upgrades": 8,
+      "hold_seconds": 30.3,
+      "first_seen": "2026-12-29T15:05:48",
+      "last_seen": "2026-12-30T14:09:24",
+      "button": [
+        249,
+        445
+      ],
+      "food": "Mozzarella",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 295,
+      "y": 1462,
+      "upgrades": 6,
+      "hold_seconds": 27.7,
+      "first_seen": "2026-12-29T15:06:54",
+      "last_seen": "2026-12-30T14:10:36",
+      "button": [
+        249,
+        469
+      ],
+      "food": "Lasagne",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 41,
+      "y": 1463,
+      "upgrades": 9,
+      "hold_seconds": 30.9,
+      "first_seen": "2026-12-29T15:06:58",
+      "last_seen": "2026-12-30T14:09:44",
+      "button": [
+        90,
+        421
+      ],
+      "food": "Spaghetti",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 149,
+      "y": 1494,
+      "upgrades": 5,
+      "hold_seconds": 26.8,
+      "first_seen": "2026-12-29T15:06:58",
+      "last_seen": "2026-12-30T14:09:57",
+      "button": [
+        151,
+        453
+      ],
+      "type": "food",
+      "food": "Calzone"
+    },
+    {
+      "id": 8,
+      "x": 186,
+      "y": 1495,
+      "upgrades": 11,
+      "hold_seconds": 34.2,
+      "first_seen": "2026-12-29T15:06:58",
+      "last_seen": "2026-12-30T14:10:16",
+      "button": [
+        188,
+        453
+      ],
+      "food": "Pizza",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 77,
+      "y": 1685,
+      "upgrades": 12,
+      "hold_seconds": 34.2,
+      "first_seen": "2026-12-29T15:10:23",
+      "last_seen": "2026-12-30T14:10:59",
+      "button": [
+        90,
+        419
+      ],
+      "food": "Ravioli",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 259,
+      "y": 1685,
+      "upgrades": 6,
+      "hold_seconds": 27.2,
+      "first_seen": "2026-12-29T15:10:23",
+      "last_seen": "2026-12-30T14:11:10",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Tiramisu",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 22,
+      "city": "Bruges",
+      "started": "2026-12-29T15:05:25"
+    },
+    {
+      "city_no": 26,
+      "city": "Milan",
+      "started": "2026-12-30T09:21:55"
+    },
+    {
+      "city_no": 26,
+      "city": "Milan",
+      "started": "2026-12-30T09:27:14"
+    },
+    {
+      "city_no": 37,
+      "city": "Treviso",
+      "started": "2026-12-30T11:54:08"
+    },
+    {
+      "city_no": 41,
+      "city": "Florence",
+      "started": "2026-12-30T14:07:28"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T14:11:10"
+}

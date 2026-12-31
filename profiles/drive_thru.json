@@ -1,0 +1,151 @@
+{
+  "restaurant": "Drive Thru",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Donut",
+    "Coffee",
+    "Cookies",
+    "Croissant",
+    "Muffins",
+    "Ice Cream",
+    "Milk Shake"
+  ],
+  "map": {
+    "file": "drive_thru.png",
+    "height": 1336,
+    "frames": 5,
+    "scanned_at": "2026-12-29T14:06:13"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 891,
+      "upgrades": 13,
+      "hold_seconds": 35.0,
+      "first_seen": "2026-12-29T14:06:13",
+      "last_seen": "2026-12-30T11:21:43",
+      "button": [
+        90,
+        419
+      ],
+      "food": "Donut",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 295,
+      "y": 891,
+      "upgrades": 12,
+      "hold_seconds": 25.7,
+      "first_seen": "2026-12-29T14:06:17",
+      "last_seen": "2026-12-30T11:22:25",
+      "button": [
+        249,
+        468
+      ],
+      "food": "Croissant",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 150,
+      "y": 923,
+      "upgrades": 17,
+      "hold_seconds": 39.7,
+      "first_seen": "2026-12-29T14:06:17",
+      "last_seen": "2026-12-30T11:21:54",
+      "button": [
+        151,
+        451
+      ],
+      "food": "Coffee",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 186,
+      "y": 923,
+      "upgrades": 7,
+      "hold_seconds": 21.8,
+      "first_seen": "2026-12-29T14:06:17",
+      "last_seen": "2026-12-30T11:22:03",
+      "button": [
+        188,
+        451
+      ],
+      "food": "Cookies",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 113,
+      "y": 1017,
+      "upgrades": 6,
+      "hold_seconds": 20.4,
+      "first_seen": "2026-12-29T14:06:27",
+      "last_seen": "2026-12-30T11:22:53",
+      "button": [
+        115,
+        422
+      ],
+      "food": "Ice Cream",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 41,
+      "y": 1017,
+      "upgrades": 9,
+      "hold_seconds": 24.1,
+      "first_seen": "2026-12-29T14:06:37",
+      "last_seen": "2026-12-30T11:22:35",
+      "button": [
+        90,
+        422
+      ],
+      "food": "Muffins",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 295,
+      "y": 1017,
+      "upgrades": 7,
+      "hold_seconds": 22.2,
+      "first_seen": "2026-12-29T14:06:54",
+      "last_seen": "2026-12-30T11:23:03",
+      "button": [
+        249,
+        469
+      ],
+      "food": "Milk Shake",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 19,
+      "city": "Lyon",
+      "started": "2026-12-29T14:06:03"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:32:52"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:31:17"
+    },
+    {
+      "city_no": 34,
+      "city": "Brussels",
+      "started": "2026-12-30T11:20:45"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T11:23:03"
+}

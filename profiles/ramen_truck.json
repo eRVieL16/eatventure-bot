@@ -1,0 +1,87 @@
+{
+  "restaurant": "Ramen Truck",
+  "kind": 3,
+  "max_level": 75,
+  "foods": [
+    "Ramen",
+    "Kare-Raisu",
+    "Green Tea"
+  ],
+  "map": {
+    "file": "ramen_truck.png",
+    "height": 1019,
+    "frames": 3,
+    "scanned_at": "2026-12-29T14:37:50"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 277,
+      "y": 669,
+      "upgrades": 6,
+      "hold_seconds": 16.2,
+      "first_seen": "2026-12-29T14:37:50",
+      "last_seen": "2026-12-31T12:04:38",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Ramen",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 277,
+      "y": 510,
+      "upgrades": 5,
+      "hold_seconds": 14.8,
+      "first_seen": "2026-12-29T14:37:54",
+      "last_seen": "2026-12-31T12:05:01",
+      "button": [
+        249,
+        463
+      ],
+      "food": "Green Tea",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 279,
+      "y": 638,
+      "upgrades": 5,
+      "hold_seconds": 15.4,
+      "first_seen": "2026-12-29T14:37:54",
+      "last_seen": "2026-12-31T12:04:45",
+      "button": [
+        249,
+        436
+      ],
+      "food": "Kare-Raisu",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 21,
+      "city": "Beijing",
+      "started": "2026-12-29T14:37:40"
+    },
+    {
+      "city_no": 25,
+      "city": "Zurich",
+      "started": "2026-12-30T09:01:07"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:38:24"
+    },
+    {
+      "city_no": 46,
+      "city": "Los Angeles",
+      "started": "2026-12-31T12:04:31"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T12:05:01"
+}

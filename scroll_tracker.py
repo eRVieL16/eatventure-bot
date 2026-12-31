@@ -23,7 +23,7 @@ Y0, Y1 = 72, 650
 # tombol UI yang menempel di layar (tidak ikut scroll): (x0, y0, x1, y1)
 UI_ZONES = [
     (0, 72, 62, 235),      # toko, timer pelanggan/truk (kiri atas)
-    (286, 72, 342, 340),   # event, trofi, hadiah, balapan (kanan atas)
+    (286, 72, 342, 415),   # event, trofi, hadiah, balapan, event ke-5 (kanan atas)
     (0, 595, 62, 650),     # tombol menu kiri bawah
 ]
 TILE_W, TILE_H = 48, 40
@@ -35,6 +35,7 @@ MAX_PEAKS = 4
 AGREE_PX = 3
 MIN_SUPPORT = 6        # minimal jumlah ubin yang setuju
 DOMINANCE = 1.5        # pemenang harus >= 1.5x kandidat kedua
+PEAK_MARGIN = 0.04     # locate_near: puncak harus setinggi ini di atas posisi lain
 STILL_PX = 3           # |dy| <= ini = tidak bergerak (puncak/dasar peta)
 SLACK_X = 3            # toleransi geser horizontal
 
@@ -149,5 +150,55 @@ def locate(frame, pano, near=None, tol=300):
     window = None if near is None else (near - tol, near + tol)
     off, sup = _match_all(_gray(frame), _gray(pano), 0, pano.shape[0], window)
     if off is not None:
-        off = max(0, off)
+        hi = max(0, pano.shape[0] - frame.shape[0])
+        if not -5 <= off <= hi + 5:             # layar tidak bisa berada di luar peta: cocokan palsu
+            return None, sup
+        off = min(hi, max(0, off))
     return off, sup
+
+
+def similarity(a, b, dy):
+    """Bagian piksel yang cocok jika konten a bergeser dy ke bawah menjadi b (0..1)."""
+    a, b = _gray(a), _gray(b)
+    valid = np.zeros(a.shape, bool)
+    valid[Y0:Y1, X0:X1] = True
+    for x0, y0, x1, y1 in UI_ZONES:
+        valid[y0:y1, x0:x1] = False
+    h = a.shape[0]
+    ya0, ya1 = max(0, -dy), min(h, h - dy)          # baris a yang masih terlihat di b
+    ok = valid[ya0:ya1] & valid[ya0 + dy:ya1 + dy]
+    if not ok.any():
+        return 0.0
+    diff = cv2.absdiff(a[ya0:ya1], b[ya0 + dy:ya1 + dy])
+    return float((diff[ok] < 14).mean())
+
+
+def shift_by_overlap(before, after, nominal, min_score=0.5, near_tie=0.03):
+    """Cadangan measure_shift untuk area polos / berpola berulang. nominal = geser yang diharapkan
+    dari drag terkendali (dy, bertanda). Pola lantai cocok di banyak geseran, jadi geseran nominal
+    dipilih selama nilainya setara yang terbaik; kurang dari nominal berarti ujung peta."""
+    sign = 1 if nominal > 0 else -1
+    scores = {d: similarity(before, after, sign * d) for d in range(0, abs(nominal) + 7)}
+    best = max(scores.values())
+    if best < min_score:
+        return None
+    return sign * max(d for d, s in scores.items() if s >= best - near_tie and
+                      s >= max(scores.get(d - 1, 0), scores.get(d + 1, 0)))
+
+
+def locate_near(frame, pano, near, tol=60):
+    """Cadangan locate() saat posisi kira-kira diketahui: cari puncak kemiripan yang tajam.
+    Halaman luar restoran berbeda di tiap city, jadi ubin locate() sering tidak cukup;
+    isi restorannya tetap sama. Return (offset, ketajaman) atau (None, ketajaman)."""
+    hi = max(0, pano.shape[0] - frame.shape[0])
+    a, b = _gray(frame), _gray(pano)
+    lo, hi = max(0, near - tol), min(hi, near + tol)
+    if lo > hi:
+        return None, 0.0
+    score = {o: similarity(a, b[o:o + frame.shape[0]], 0) for o in range(lo, hi + 1)}
+    best = max(score, key=score.get)
+    rest = [s for o, s in score.items() if abs(o - best) > 8]
+    if not rest:
+        return None, 0.0
+    sharp = score[best] - max(rest)
+    return (best if sharp >= PEAK_MARGIN else None), sharp

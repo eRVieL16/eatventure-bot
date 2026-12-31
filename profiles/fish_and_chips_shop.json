@@ -1,0 +1,124 @@
+{
+  "restaurant": "Fish and Chips Shop",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Fish n'Chips",
+    "Fries",
+    "Soda",
+    "Burger",
+    "Sausages"
+  ],
+  "map": {
+    "file": "fish_and_chips_shop.png",
+    "height": 1589,
+    "frames": 6,
+    "scanned_at": "2026-12-29T11:47:59"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 1176,
+      "upgrades": 24,
+      "hold_seconds": 53.1,
+      "first_seen": "2026-12-29T11:47:59",
+      "last_seen": "2026-12-30T13:55:27",
+      "button": [
+        90,
+        442
+      ],
+      "food": "Fish n'Chips",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 186,
+      "y": 1239,
+      "upgrades": 9,
+      "hold_seconds": 30.4,
+      "first_seen": "2026-12-29T11:48:12",
+      "last_seen": "2026-12-30T13:55:44",
+      "button": [
+        188,
+        506
+      ],
+      "food": "Fries",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 41,
+      "y": 1334,
+      "upgrades": 13,
+      "hold_seconds": 32.8,
+      "first_seen": "2026-12-29T11:48:12",
+      "last_seen": "2026-12-30T13:56:06",
+      "button": [
+        90,
+        431
+      ],
+      "food": "Burger",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 1334,
+      "upgrades": 7,
+      "hold_seconds": 25.5,
+      "first_seen": "2026-12-29T11:48:53",
+      "last_seen": "2026-12-30T13:56:15",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Sausages",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 295,
+      "y": 1161,
+      "upgrades": 5,
+      "hold_seconds": 23.5,
+      "first_seen": "2026-12-29T11:50:08",
+      "last_seen": "2026-12-30T13:55:52",
+      "button": [
+        249,
+        442
+      ],
+      "food": "Soda",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:47:46"
+    },
+    {
+      "city_no": 20,
+      "city": "Glasgow",
+      "started": "2026-12-29T14:25:51"
+    },
+    {
+      "city_no": 25,
+      "city": "Zurich",
+      "started": "2026-12-30T09:07:14"
+    },
+    {
+      "city_no": 35,
+      "city": "Luxembourg",
+      "started": "2026-12-30T11:32:02"
+    },
+    {
+      "city_no": 40,
+      "city": "Tallinn",
+      "started": "2026-12-30T13:54:55"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T13:56:29"
+}

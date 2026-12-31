@@ -1,0 +1,129 @@
+{
+  "restaurant": "Fast Food",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Soda",
+    "Fries",
+    "Burger",
+    "Nuggets",
+    "Pizza"
+  ],
+  "map": {
+    "file": "fast_food.png",
+    "height": 1304,
+    "frames": 5,
+    "scanned_at": "2026-12-29T11:30:58"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 186,
+      "y": 859,
+      "upgrades": 11,
+      "hold_seconds": 35.8,
+      "first_seen": "2026-12-29T11:30:58",
+      "last_seen": "2026-12-31T14:14:55",
+      "button": [
+        188,
+        525
+      ],
+      "food": "Fries",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 40,
+      "y": 986,
+      "upgrades": 11,
+      "hold_seconds": 34.3,
+      "first_seen": "2026-12-29T11:30:58",
+      "last_seen": "2026-12-31T14:15:19",
+      "button": [
+        90,
+        419
+      ],
+      "food": "Nuggets",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 40,
+      "y": 763,
+      "upgrades": 22,
+      "hold_seconds": 55.7,
+      "first_seen": "2026-12-29T11:31:26",
+      "last_seen": "2026-12-31T14:14:48",
+      "button": [
+        90,
+        430
+      ],
+      "food": "Soda",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 986,
+      "upgrades": 8,
+      "hold_seconds": 29.8,
+      "first_seen": "2026-12-29T11:31:26",
+      "last_seen": "2026-12-31T14:15:27",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Pizza",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 295,
+      "y": 764,
+      "upgrades": 6,
+      "hold_seconds": 28.3,
+      "first_seen": "2026-12-29T11:32:15",
+      "last_seen": "2026-12-31T14:15:05",
+      "button": [
+        249,
+        466
+      ],
+      "food": "Burger",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 17,
+      "city": "Toronto",
+      "started": "2026-12-29T11:30:47"
+    },
+    {
+      "city_no": 27,
+      "city": "Budapest",
+      "started": "2026-12-30T09:29:31"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:29:45"
+    },
+    {
+      "city_no": 36,
+      "city": "Hong Kong",
+      "started": "2026-12-30T11:39:09"
+    },
+    {
+      "city_no": 43,
+      "city": "Cape Town",
+      "started": "2026-12-31T10:44:56"
+    },
+    {
+      "city_no": 47,
+      "city": "Pittsburgh",
+      "started": "2026-12-31T14:14:17"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T14:15:27"
+}

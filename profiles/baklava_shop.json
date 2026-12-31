@@ -1,0 +1,103 @@
+{
+  "restaurant": "Baklava Shop",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Baklava",
+    "Turkish Delight",
+    "Sweet Balls",
+    "Knaef"
+  ],
+  "map": {
+    "file": "baklava_shop.png",
+    "height": 1019,
+    "frames": 3,
+    "scanned_at": "2026-12-29T15:01:51"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 605,
+      "upgrades": 10,
+      "hold_seconds": 26.9,
+      "first_seen": "2026-12-29T15:01:51",
+      "last_seen": "2026-12-30T13:30:35",
+      "button": [
+        90,
+        399
+      ],
+      "food": "Baklava",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 41,
+      "y": 700,
+      "upgrades": 3,
+      "hold_seconds": 14.1,
+      "first_seen": "2026-12-29T15:01:55",
+      "last_seen": "2026-12-30T13:30:42",
+      "button": [
+        90,
+        494
+      ],
+      "food": "Turkish Delight",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 186,
+      "y": 764,
+      "upgrades": 4,
+      "hold_seconds": 15.1,
+      "first_seen": "2026-12-29T15:01:55",
+      "last_seen": "2026-12-30T13:30:59",
+      "button": [
+        188,
+        431
+      ],
+      "food": "Sweet Balls",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 295,
+      "y": 764,
+      "upgrades": 6,
+      "hold_seconds": 16.9,
+      "first_seen": "2026-12-29T15:01:55",
+      "last_seen": "2026-12-30T13:31:09",
+      "button": [
+        249,
+        467
+      ],
+      "food": "Knaef",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 22,
+      "city": "Bruges",
+      "started": "2026-12-29T15:01:42"
+    },
+    {
+      "city_no": 23,
+      "city": "Istanbul",
+      "started": "2026-12-29T15:17:16"
+    },
+    {
+      "city_no": 38,
+      "city": "Marrakech",
+      "started": "2026-12-30T11:59:48"
+    },
+    {
+      "city_no": 38,
+      "city": "Marrakech",
+      "started": "2026-12-30T13:30:31"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T13:31:09"
+}

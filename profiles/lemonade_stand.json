@@ -1,0 +1,60 @@
+{
+  "restaurant": "Lemonade Stand",
+  "kind": 1,
+  "max_level": 25,
+  "foods": [
+    "Lemonade"
+  ],
+  "map": {
+    "file": "lemonade_stand.png",
+    "height": 1019,
+    "frames": 3,
+    "scanned_at": "2026-12-29T11:44:52"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 132,
+      "y": 700,
+      "upgrades": 4,
+      "hold_seconds": 9.2,
+      "first_seen": "2026-12-29T11:44:52",
+      "last_seen": "2026-12-30T10:27:07",
+      "button": [
+        133,
+        451
+      ],
+      "food": "Lemonade",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:44:45"
+    },
+    {
+      "city_no": 20,
+      "city": "Glasgow",
+      "started": "2026-12-29T14:22:25"
+    },
+    {
+      "city_no": 22,
+      "city": "Bruges",
+      "started": "2026-12-29T14:57:55"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:26:55"
+    },
+    {
+      "city_no": 31,
+      "city": "Seattle",
+      "started": "2026-12-30T10:27:02"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-30T10:27:07"
+}

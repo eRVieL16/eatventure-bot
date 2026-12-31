@@ -19,67 +19,77 @@
     {
       "id": 1,
       "x": 40,
-      "y": 922,
-      "upgrades": 4,
-      "hold_seconds": 7.2,
+      "y": 923,
+      "upgrades": 14,
+      "hold_seconds": 38.7,
       "first_seen": "2026-12-16T08:55:56",
-      "last_seen": "2026-12-16T08:57:31",
+      "last_seen": "2026-12-30T13:41:57",
       "button": [
         90,
-        335
-      ]
+        419
+      ],
+      "food": "Soda",
+      "type": "food"
     },
     {
       "id": 2,
       "x": 41,
-      "y": 572,
-      "upgrades": 3,
-      "hold_seconds": 5.6,
+      "y": 574,
+      "upgrades": 20,
+      "hold_seconds": 51.7,
       "first_seen": "2026-12-16T08:56:29",
-      "last_seen": "2026-12-16T08:56:44",
+      "last_seen": "2026-12-30T13:41:31",
       "button": [
-        93,
-        525
-      ]
+        90,
+        256
+      ],
+      "food": "Doner Kebab",
+      "type": "food"
     },
     {
       "id": 3,
       "x": 39,
-      "y": 952,
-      "upgrades": 1,
-      "hold_seconds": 3.6,
+      "y": 955,
+      "upgrades": 7,
+      "hold_seconds": 27.9,
       "first_seen": "2026-12-16T08:57:11",
-      "last_seen": "2026-12-16T08:57:11",
+      "last_seen": "2026-12-30T13:42:05",
       "button": [
-        92,
-        458
-      ]
+        90,
+        451
+      ],
+      "food": "Wrap",
+      "type": "food"
     },
     {
       "id": 4,
       "x": 186,
-      "y": 953,
-      "upgrades": 1,
-      "hold_seconds": 3.6,
+      "y": 955,
+      "upgrades": 10,
+      "hold_seconds": 31.8,
       "first_seen": "2026-12-16T08:57:22",
-      "last_seen": "2026-12-16T08:57:22",
+      "last_seen": "2026-12-30T13:42:13",
       "button": [
-        197,
-        367
-      ]
+        188,
+        451
+      ],
+      "food": "Turkish Coffee",
+      "type": "food"
     },
     {
       "id": 5,
       "x": 39,
-      "y": 697,
-      "upgrades": 1,
-      "hold_seconds": 3.6,
+      "y": 701,
+      "upgrades": 7,
+      "hold_seconds": 28.2,
       "first_seen": "2026-12-16T08:58:07",
-      "last_seen": "2026-12-16T08:58:07",
+      "last_seen": "2026-12-30T13:41:41",
       "button": [
-        94,
-        270
-      ]
+        90,
+        383
+      ],
+      "food": "Burger",
+      "type": "food"
     }
   ],
   "visits": [
@@ -87,8 +97,38 @@
       "city_no": 9,
       "city": "Berlin",
       "started": "2026-12-16T08:55:13"
+    },
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:50:31"
+    },
+    {
+      "city_no": 18,
+      "city": "Sydney",
+      "started": "2026-12-29T11:57:12"
+    },
+    {
+      "city_no": 23,
+      "city": "Istanbul",
+      "started": "2026-12-29T15:13:28"
+    },
+    {
+      "city_no": 24,
+      "city": "Hamburg",
+      "started": "2026-12-29T15:28:12"
+    },
+    {
+      "city_no": 38,
+      "city": "Marrakech",
+      "started": "2026-12-30T13:31:18"
+    },
+    {
+      "city_no": 39,
+      "city": "Cologne",
+      "started": "2026-12-30T13:41:04"
     }
   ],
-  "unlocated": 0,
-  "updated_at": "2026-12-16T08:58:07"
+  "unlocated": 1,
+  "updated_at": "2026-12-30T13:42:13"
 }

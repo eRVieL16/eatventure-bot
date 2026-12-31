@@ -1,0 +1,108 @@
+{
+  "restaurant": "Tapas Bar",
+  "kind": 4,
+  "max_level": 150,
+  "foods": [
+    "Apple Juice",
+    "Sandwich",
+    "Olives",
+    "Shrimps"
+  ],
+  "map": {
+    "file": "tapas_bar.png",
+    "height": 1562,
+    "frames": 6,
+    "scanned_at": "2026-12-29T15:03:19"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 268,
+      "y": 782,
+      "upgrades": 22,
+      "hold_seconds": 53.1,
+      "first_seen": "2026-12-29T15:03:19",
+      "last_seen": "2026-12-31T11:57:55",
+      "button": [
+        257,
+        469
+      ],
+      "food": "Apple Juice",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 300,
+      "y": 811,
+      "upgrades": 7,
+      "hold_seconds": 25.8,
+      "first_seen": "2026-12-29T15:03:26",
+      "last_seen": "2026-12-31T11:58:02",
+      "button": [
+        253,
+        497
+      ],
+      "food": "Sandwich",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 300,
+      "y": 1011,
+      "upgrades": 7,
+      "hold_seconds": 25.6,
+      "first_seen": "2026-12-29T15:04:05",
+      "last_seen": "2026-12-31T11:58:11",
+      "button": [
+        253,
+        468
+      ],
+      "food": "Olives",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 268,
+      "y": 1039,
+      "upgrades": 8,
+      "hold_seconds": 27.4,
+      "first_seen": "2026-12-29T15:04:05",
+      "last_seen": "2026-12-31T11:58:24",
+      "button": [
+        257,
+        497
+      ],
+      "food": "Shrimps",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 22,
+      "city": "Bruges",
+      "started": "2026-12-29T15:03:04"
+    },
+    {
+      "city_no": 28,
+      "city": "Nairobi",
+      "started": "2026-12-30T09:53:19"
+    },
+    {
+      "city_no": 30,
+      "city": "Sao Paulo",
+      "started": "2026-12-30T10:16:53"
+    },
+    {
+      "city_no": 33,
+      "city": "Santa Monica",
+      "started": "2026-12-30T10:54:42"
+    },
+    {
+      "city_no": 45,
+      "city": "Lima",
+      "started": "2026-12-31T11:57:23"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T11:58:24"
+}

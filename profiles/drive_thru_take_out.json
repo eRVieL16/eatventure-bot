@@ -1,0 +1,209 @@
+{
+  "restaurant": "Drive Thru Take Out",
+  "kind": 5,
+  "max_level": 250,
+  "foods": [
+    "Soda",
+    "Fries",
+    "Onion Rings",
+    "Nuggets",
+    "Hot Dog",
+    "Chicken Bucket",
+    "Burger",
+    "Doner Kebab",
+    "Fish n'Chips",
+    "Pizza"
+  ],
+  "map": {
+    "file": "drive_thru_take_out.png",
+    "height": 2048,
+    "frames": 9,
+    "scanned_at": "2026-12-29T11:40:39"
+  },
+  "stations": [
+    {
+      "id": 1,
+      "x": 38,
+      "y": 1068,
+      "upgrades": 32,
+      "hold_seconds": 73.0,
+      "first_seen": "2026-12-29T11:40:39",
+      "last_seen": "2026-12-31T12:01:29",
+      "button": [
+        88,
+        444
+      ],
+      "food": "Soda",
+      "type": "food"
+    },
+    {
+      "id": 2,
+      "x": 137,
+      "y": 1068,
+      "upgrades": 7,
+      "hold_seconds": 30.4,
+      "first_seen": "2026-12-29T11:40:39",
+      "last_seen": "2026-12-31T12:01:38",
+      "button": [
+        137,
+        444
+      ],
+      "food": "Fries",
+      "type": "food"
+    },
+    {
+      "id": 3,
+      "x": 137,
+      "y": 1183,
+      "upgrades": 4,
+      "hold_seconds": 25.6,
+      "first_seen": "2026-12-29T11:40:39",
+      "last_seen": "2026-12-31T12:01:49",
+      "button": [
+        137,
+        420
+      ],
+      "food": "Onion Rings",
+      "type": "food"
+    },
+    {
+      "id": 4,
+      "x": 38,
+      "y": 1211,
+      "upgrades": 7,
+      "hold_seconds": 29.8,
+      "first_seen": "2026-12-29T11:40:39",
+      "last_seen": "2026-12-31T12:02:06",
+      "button": [
+        87,
+        449
+      ],
+      "food": "Nuggets",
+      "type": "food"
+    },
+    {
+      "id": 5,
+      "x": 136,
+      "y": 1297,
+      "upgrades": 4,
+      "hold_seconds": 25.5,
+      "first_seen": "2026-12-29T11:40:39",
+      "last_seen": "2026-12-31T12:02:16",
+      "button": [
+        137,
+        421
+      ],
+      "food": "Hot Dog",
+      "type": "food"
+    },
+    {
+      "id": 6,
+      "x": 38,
+      "y": 1355,
+      "upgrades": 16,
+      "hold_seconds": 37.2,
+      "first_seen": "2026-12-29T11:42:39",
+      "last_seen": "2026-12-31T12:02:37",
+      "button": [
+        87,
+        478
+      ],
+      "food": "Chicken Bucket",
+      "type": "food"
+    },
+    {
+      "id": 7,
+      "x": 137,
+      "y": 1411,
+      "upgrades": 6,
+      "hold_seconds": 27.4,
+      "first_seen": "2026-12-29T11:42:39",
+      "last_seen": "2026-12-31T12:02:47",
+      "button": [
+        137,
+        423
+      ],
+      "food": "Burger",
+      "type": "food"
+    },
+    {
+      "id": 8,
+      "x": 38,
+      "y": 1497,
+      "upgrades": 7,
+      "hold_seconds": 29.6,
+      "first_seen": "2026-12-29T11:42:49",
+      "last_seen": "2026-12-31T12:03:03",
+      "button": [
+        88,
+        509
+      ],
+      "food": "Doner Kebab",
+      "type": "food"
+    },
+    {
+      "id": 9,
+      "x": 137,
+      "y": 1525,
+      "upgrades": 7,
+      "hold_seconds": 36.0,
+      "first_seen": "2026-12-29T11:42:49",
+      "last_seen": "2026-12-31T12:03:21",
+      "button": [
+        137,
+        424
+      ],
+      "food": "Fish n'Chips",
+      "type": "food"
+    },
+    {
+      "id": 10,
+      "x": 71,
+      "y": 1640,
+      "upgrades": 9,
+      "hold_seconds": 30.3,
+      "first_seen": "2026-12-29T11:42:57",
+      "last_seen": "2026-12-31T12:03:43",
+      "button": [
+        83,
+        422
+      ],
+      "food": "Pizza",
+      "type": "food"
+    }
+  ],
+  "visits": [
+    {
+      "city_no": 17,
+      "city": "Toronto",
+      "started": "2026-12-29T11:37:53"
+    },
+    {
+      "city_no": 17,
+      "city": "Toronto",
+      "started": "2026-12-29T11:40:16"
+    },
+    {
+      "city_no": 30,
+      "city": "Sao Paulo",
+      "started": "2026-12-30T10:23:06"
+    },
+    {
+      "city_no": 43,
+      "city": "Cape Town",
+      "started": "2026-12-31T10:48:24"
+    },
+    {
+      "city_no": 43,
+      "city": "Cape Town",
+      "started": "2026-12-31T11:44:55"
+    },
+    {
+      "city_no": 45,
+      "city": "Lima",
+      "started": "2026-12-31T12:00:41"
+    }
+  ],
+  "unlocated": 0,
+  "updated_at": "2026-12-31T12:03:43"
+}

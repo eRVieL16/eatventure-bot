@@ -16,13 +16,13 @@
       "id": 1,
       "x": 95,
       "y": 573,
-      "upgrades": 5,
-      "hold_seconds": 11.5,
+      "upgrades": 6,
+      "hold_seconds": 13.8,
       "first_seen": "2026-12-29T14:36:43",
-      "last_seen": "2026-12-31T10:44:00",
+      "last_seen": "2026-12-31T15:09:02",
       "button": [
         97,
-        526
+        433
       ],
       "food": "Dango",
       "type": "food"
@@ -53,8 +53,13 @@
       "city_no": 43,
       "city": "Cape Town",
       "started": "2026-12-31T10:43:51"
+    },
+    {
+      "city_no": 51,
+      "city": "Seoul",
+      "started": "2026-12-31T15:08:57"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T10:44:00"
+  "updated_at": "2026-12-31T15:09:02"
 }

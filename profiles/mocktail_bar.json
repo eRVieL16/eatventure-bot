@@ -64,13 +64,13 @@
       "id": 4,
       "x": 186,
       "y": 763,
-      "upgrades": 7,
-      "hold_seconds": 33.1,
+      "upgrades": 8,
+      "hold_seconds": 37.9,
       "first_seen": "2026-12-29T11:33:28",
-      "last_seen": "2026-12-31T12:00:32",
+      "last_seen": "2026-12-31T14:38:01",
       "button": [
         188,
-        486
+        484
       ],
       "food": "Sandwich",
       "type": "food"
@@ -121,8 +121,13 @@
       "city_no": 47,
       "city": "Pittsburgh",
       "started": "2026-12-31T14:15:36"
+    },
+    {
+      "city_no": 47,
+      "city": "Pittsburgh",
+      "started": "2026-12-31T14:37:48"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T14:16:21"
+  "updated_at": "2026-12-31T14:38:01"
 }

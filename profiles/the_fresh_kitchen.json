@@ -25,13 +25,13 @@
       "id": 1,
       "x": 38,
       "y": 1039,
-      "upgrades": 80,
-      "hold_seconds": 106.1,
+      "upgrades": 82,
+      "hold_seconds": 114.8,
       "first_seen": "2026-12-29T14:08:53",
-      "last_seen": "2026-12-31T11:55:49",
+      "last_seen": "2026-12-31T14:59:13",
       "button": [
-        88,
-        424
+        87,
+        309
       ],
       "food": "Grape Juice",
       "type": "food"
@@ -40,13 +40,13 @@
       "id": 2,
       "x": 38,
       "y": 1153,
-      "upgrades": 41,
-      "hold_seconds": 69.8,
+      "upgrades": 42,
+      "hold_seconds": 76.2,
       "first_seen": "2026-12-29T14:09:00",
-      "last_seen": "2026-12-31T11:55:59",
+      "last_seen": "2026-12-31T14:59:06",
       "button": [
         87,
-        423
+        424
       ],
       "food": "Apple Juice",
       "type": "food"
@@ -55,13 +55,13 @@
       "id": 3,
       "x": 300,
       "y": 1296,
-      "upgrades": 8,
-      "hold_seconds": 31.0,
+      "upgrades": 12,
+      "hold_seconds": 40.1,
       "first_seen": "2026-12-29T14:09:48",
-      "last_seen": "2026-12-31T11:54:12",
+      "last_seen": "2026-12-31T14:57:38",
       "button": [
         253,
-        468
+        443
       ],
       "food": "Spaghetti",
       "type": "food"
@@ -70,13 +70,13 @@
       "id": 4,
       "x": 39,
       "y": 1296,
-      "upgrades": 29,
-      "hold_seconds": 65.1,
+      "upgrades": 38,
+      "hold_seconds": 86.4,
       "first_seen": "2026-12-29T14:10:39",
-      "last_seen": "2026-12-31T11:53:51",
+      "last_seen": "2026-12-31T14:57:09",
       "button": [
-        87,
-        421
+        88,
+        443
       ],
       "food": "Tomato Soup",
       "type": "food"
@@ -85,13 +85,13 @@
       "id": 5,
       "x": 137,
       "y": 1354,
-      "upgrades": 4,
-      "hold_seconds": 25.4,
+      "upgrades": 5,
+      "hold_seconds": 31.8,
       "first_seen": "2026-12-29T14:10:39",
-      "last_seen": "2026-12-31T11:54:00",
+      "last_seen": "2026-12-31T14:57:19",
       "button": [
         137,
-        478
+        500
       ],
       "food": "Lasagne",
       "type": "food"
@@ -100,13 +100,13 @@
       "id": 6,
       "x": 300,
       "y": 1439,
-      "upgrades": 5,
-      "hold_seconds": 26.9,
+      "upgrades": 9,
+      "hold_seconds": 36.2,
       "first_seen": "2026-12-29T14:12:56",
-      "last_seen": "2026-12-31T11:54:57",
+      "last_seen": "2026-12-31T14:58:22",
       "button": [
         253,
-        469
+        468
       ],
       "food": "Shish Taouk",
       "type": "food"
@@ -115,10 +115,10 @@
       "id": 7,
       "x": 38,
       "y": 1439,
-      "upgrades": 6,
-      "hold_seconds": 27.9,
+      "upgrades": 7,
+      "hold_seconds": 34.3,
       "first_seen": "2026-12-29T14:13:01",
-      "last_seen": "2026-12-31T11:54:33",
+      "last_seen": "2026-12-31T14:57:49",
       "button": [
         87,
         420
@@ -130,10 +130,10 @@
       "id": 8,
       "x": 137,
       "y": 1496,
-      "upgrades": 9,
-      "hold_seconds": 30.7,
+      "upgrades": 10,
+      "hold_seconds": 37.1,
       "first_seen": "2026-12-29T14:13:01",
-      "last_seen": "2026-12-31T11:54:42",
+      "last_seen": "2026-12-31T14:57:58",
       "button": [
         137,
         477
@@ -145,13 +145,13 @@
       "id": 9,
       "x": 38,
       "y": 1639,
-      "upgrades": 7,
-      "hold_seconds": 28.9,
+      "upgrades": 8,
+      "hold_seconds": 35.3,
       "first_seen": "2026-12-29T14:21:01",
-      "last_seen": "2026-12-31T11:55:18",
+      "last_seen": "2026-12-31T14:58:32",
       "button": [
         88,
-        442
+        444
       ],
       "food": "Fish",
       "type": "food"
@@ -160,13 +160,13 @@
       "id": 10,
       "x": 300,
       "y": 1639,
-      "upgrades": 8,
-      "hold_seconds": 30.5,
+      "upgrades": 10,
+      "hold_seconds": 38.2,
       "first_seen": "2026-12-29T14:21:01",
-      "last_seen": "2026-12-31T11:55:40",
+      "last_seen": "2026-12-31T14:58:45",
       "button": [
         253,
-        442
+        444
       ],
       "food": "Oyster",
       "type": "food"
@@ -202,8 +202,13 @@
       "city_no": 44,
       "city": "Copenhagen",
       "started": "2026-12-31T11:52:17"
+    },
+    {
+      "city_no": 49,
+      "city": "Madrid",
+      "started": "2026-12-31T14:55:53"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T11:55:59"
+  "updated_at": "2026-12-31T14:59:13"
 }

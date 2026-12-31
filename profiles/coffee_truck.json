@@ -18,13 +18,13 @@
       "id": 1,
       "x": 61,
       "y": 700,
-      "upgrades": 16,
-      "hold_seconds": 41.1,
+      "upgrades": 20,
+      "hold_seconds": 50.2,
       "first_seen": "2026-12-29T13:57:27",
-      "last_seen": "2026-12-31T11:47:37",
+      "last_seen": "2026-12-31T15:18:59",
       "button": [
         90,
-        486
+        485
       ],
       "food": "Coffee",
       "type": "food"
@@ -33,13 +33,13 @@
       "id": 2,
       "x": 95,
       "y": 700,
-      "upgrades": 11,
-      "hold_seconds": 35.8,
+      "upgrades": 13,
+      "hold_seconds": 42.8,
       "first_seen": "2026-12-29T13:57:30",
-      "last_seen": "2026-12-31T11:47:43",
+      "last_seen": "2026-12-31T15:19:05",
       "button": [
         97,
-        486
+        485
       ],
       "food": "Croissant",
       "type": "food"
@@ -48,13 +48,13 @@
       "id": 3,
       "x": 277,
       "y": 700,
-      "upgrades": 10,
-      "hold_seconds": 35.0,
+      "upgrades": 12,
+      "hold_seconds": 41.9,
       "first_seen": "2026-12-29T13:57:30",
-      "last_seen": "2026-12-31T11:47:49",
+      "last_seen": "2026-12-31T15:19:14",
       "button": [
         249,
-        486
+        485
       ],
       "food": "Sandwich",
       "type": "food"
@@ -115,8 +115,18 @@
       "city_no": 44,
       "city": "Copenhagen",
       "started": "2026-12-31T11:47:31"
+    },
+    {
+      "city_no": 49,
+      "city": "Madrid",
+      "started": "2026-12-31T14:49:51"
+    },
+    {
+      "city_no": 52,
+      "city": "Birmingham",
+      "started": "2026-12-31T15:18:47"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T11:47:49"
+  "updated_at": "2026-12-31T15:19:14"
 }

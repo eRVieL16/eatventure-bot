@@ -17,10 +17,10 @@
       "id": 1,
       "x": 97,
       "y": 478,
-      "upgrades": 4,
-      "hold_seconds": 12.6,
+      "upgrades": 5,
+      "hold_seconds": 15.6,
       "first_seen": "2026-12-29T14:37:10",
-      "last_seen": "2026-12-31T14:13:23",
+      "last_seen": "2026-12-31T15:09:17",
       "button": [
         97,
         303
@@ -32,10 +32,10 @@
       "id": 2,
       "x": 241,
       "y": 478,
-      "upgrades": 4,
-      "hold_seconds": 12.3,
+      "upgrades": 5,
+      "hold_seconds": 15.3,
       "first_seen": "2026-12-29T14:37:13",
-      "last_seen": "2026-12-31T14:13:31",
+      "last_seen": "2026-12-31T15:09:24",
       "button": [
         242,
         431
@@ -64,8 +64,13 @@
       "city_no": 47,
       "city": "Pittsburgh",
       "started": "2026-12-31T14:13:17"
+    },
+    {
+      "city_no": 51,
+      "city": "Seoul",
+      "started": "2026-12-31T15:09:11"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T14:13:31"
+  "updated_at": "2026-12-31T15:09:24"
 }

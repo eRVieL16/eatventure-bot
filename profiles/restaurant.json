@@ -25,13 +25,13 @@
       "id": 1,
       "x": 150,
       "y": 1018,
-      "upgrades": 15,
-      "hold_seconds": 48.5,
+      "upgrades": 27,
+      "hold_seconds": 73.2,
       "first_seen": "2026-12-29T14:47:02",
-      "last_seen": "2026-12-30T14:00:36",
+      "last_seen": "2026-12-31T15:15:12",
       "button": [
         151,
-        418
+        443
       ],
       "food": "Salad",
       "type": "food"
@@ -40,13 +40,13 @@
       "id": 2,
       "x": 41,
       "y": 1019,
-      "upgrades": 177,
-      "hold_seconds": 203.6,
+      "upgrades": 179,
+      "hold_seconds": 212.4,
       "first_seen": "2026-12-29T14:47:03",
-      "last_seen": "2026-12-30T14:00:19",
+      "last_seen": "2026-12-31T15:18:01",
       "button": [
         90,
-        418
+        444
       ],
       "food": "Grape Juice",
       "type": "food"
@@ -55,13 +55,13 @@
       "id": 3,
       "x": 295,
       "y": 1113,
-      "upgrades": 5,
-      "hold_seconds": 32.0,
+      "upgrades": 6,
+      "hold_seconds": 38.4,
       "first_seen": "2026-12-29T14:47:04",
-      "last_seen": "2026-12-30T14:00:45",
+      "last_seen": "2026-12-31T15:15:24",
       "button": [
         249,
-        513
+        473
       ],
       "food": "Tomato Soup",
       "type": "food"
@@ -70,13 +70,13 @@
       "id": 4,
       "x": 40,
       "y": 1272,
-      "upgrades": 12,
-      "hold_seconds": 46.6,
+      "upgrades": 15,
+      "hold_seconds": 55.1,
       "first_seen": "2026-12-29T14:47:46",
-      "last_seen": "2026-12-30T14:00:57",
+      "last_seen": "2026-12-31T15:15:43",
       "button": [
         90,
-        444
+        420
       ],
       "food": "Spaghetti",
       "type": "food"
@@ -85,13 +85,13 @@
       "id": 5,
       "x": 295,
       "y": 1273,
-      "upgrades": 7,
-      "hold_seconds": 41.7,
+      "upgrades": 19,
+      "hold_seconds": 82.5,
       "first_seen": "2026-12-29T14:55:40",
-      "last_seen": "2026-12-30T14:01:26",
+      "last_seen": "2026-12-31T15:16:54",
       "button": [
         249,
-        444
+        512
       ],
       "food": "Fish",
       "type": "food"
@@ -100,13 +100,13 @@
       "id": 6,
       "x": 149,
       "y": 1305,
-      "upgrades": 11,
-      "hold_seconds": 36.7,
+      "upgrades": 12,
+      "hold_seconds": 43.1,
       "first_seen": "2026-12-29T14:55:40",
-      "last_seen": "2026-12-30T14:01:16",
+      "last_seen": "2026-12-31T15:15:52",
       "button": [
         151,
-        476
+        452
       ],
       "food": "Special Burger",
       "type": "food"
@@ -115,10 +115,10 @@
       "id": 7,
       "x": 295,
       "y": 1431,
-      "upgrades": 10,
-      "hold_seconds": 37.0,
+      "upgrades": 11,
+      "hold_seconds": 43.4,
       "first_seen": "2026-12-29T14:55:40",
-      "last_seen": "2026-12-30T14:02:10",
+      "last_seen": "2026-12-31T15:17:38",
       "button": [
         249,
         469
@@ -130,13 +130,13 @@
       "id": 8,
       "x": 41,
       "y": 1431,
-      "upgrades": 8,
-      "hold_seconds": 36.1,
+      "upgrades": 9,
+      "hold_seconds": 42.5,
       "first_seen": "2026-12-29T14:56:00",
-      "last_seen": "2026-12-30T14:01:47",
+      "last_seen": "2026-12-31T15:17:07",
       "button": [
         90,
-        422
+        423
       ],
       "food": "Cheese Cake",
       "type": "food"
@@ -145,13 +145,13 @@
       "id": 9,
       "x": 150,
       "y": 1463,
-      "upgrades": 12,
-      "hold_seconds": 37.8,
+      "upgrades": 15,
+      "hold_seconds": 46.6,
       "first_seen": "2026-12-29T14:56:00",
-      "last_seen": "2026-12-30T14:01:56",
+      "last_seen": "2026-12-31T15:17:26",
       "button": [
         151,
-        454
+        455
       ],
       "food": "Turkey",
       "type": "food"
@@ -160,10 +160,10 @@
       "id": 10,
       "x": 77,
       "y": 1622,
-      "upgrades": 5,
-      "hold_seconds": 31.9,
+      "upgrades": 8,
+      "hold_seconds": 40.2,
       "first_seen": "2026-12-29T14:57:30",
-      "last_seen": "2026-12-30T14:02:21",
+      "last_seen": "2026-12-31T15:17:53",
       "button": [
         90,
         431
@@ -207,8 +207,13 @@
       "city_no": 40,
       "city": "Tallinn",
       "started": "2026-12-30T13:56:43"
+    },
+    {
+      "city_no": 51,
+      "city": "Seoul",
+      "started": "2026-12-31T15:13:39"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-30T14:02:21"
+  "updated_at": "2026-12-31T15:18:01"
 }

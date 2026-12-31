@@ -19,13 +19,13 @@
       "id": 1,
       "x": 41,
       "y": 986,
-      "upgrades": 32,
-      "hold_seconds": 67.3,
+      "upgrades": 35,
+      "hold_seconds": 76.6,
       "first_seen": "2026-12-29T14:38:55",
-      "last_seen": "2026-12-30T14:05:43",
+      "last_seen": "2026-12-31T15:10:36",
       "button": [
         90,
-        425
+        444
       ],
       "food": "Pizza",
       "type": "food"
@@ -34,13 +34,13 @@
       "id": 2,
       "x": 186,
       "y": 986,
-      "upgrades": 9,
-      "hold_seconds": 33.3,
+      "upgrades": 11,
+      "hold_seconds": 39.9,
       "first_seen": "2026-12-29T14:39:00",
-      "last_seen": "2026-12-30T14:06:02",
+      "last_seen": "2026-12-31T15:11:00",
       "button": [
         188,
-        425
+        444
       ],
       "food": "Garlic Bread",
       "type": "food"
@@ -49,13 +49,13 @@
       "id": 3,
       "x": 150,
       "y": 986,
-      "upgrades": 8,
-      "hold_seconds": 29.7,
+      "upgrades": 9,
+      "hold_seconds": 34.4,
       "first_seen": "2026-12-29T14:39:04",
-      "last_seen": "2026-12-30T14:05:54",
+      "last_seen": "2026-12-31T15:10:45",
       "button": [
         151,
-        425
+        444
       ],
       "food": "Soda",
       "type": "food"
@@ -64,13 +64,13 @@
       "id": 4,
       "x": 295,
       "y": 986,
-      "upgrades": 7,
-      "hold_seconds": 29.1,
+      "upgrades": 8,
+      "hold_seconds": 33.8,
       "first_seen": "2026-12-29T14:40:26",
-      "last_seen": "2026-12-30T14:06:11",
+      "last_seen": "2026-12-31T15:11:07",
       "button": [
         249,
-        469
+        444
       ],
       "food": "Calzone",
       "type": "food"
@@ -111,8 +111,13 @@
       "city_no": 41,
       "city": "Florence",
       "started": "2026-12-30T14:05:12"
+    },
+    {
+      "city_no": 51,
+      "city": "Seoul",
+      "started": "2026-12-31T15:10:06"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-30T14:06:11"
+  "updated_at": "2026-12-31T15:11:07"
 }

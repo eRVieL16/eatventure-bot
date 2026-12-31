@@ -18,13 +18,13 @@
       "id": 1,
       "x": 277,
       "y": 669,
-      "upgrades": 6,
-      "hold_seconds": 16.2,
+      "upgrades": 7,
+      "hold_seconds": 19.7,
       "first_seen": "2026-12-29T14:37:50",
-      "last_seen": "2026-12-31T12:04:38",
+      "last_seen": "2026-12-31T15:09:40",
       "button": [
         249,
-        467
+        471
       ],
       "food": "Ramen",
       "type": "food"
@@ -33,10 +33,10 @@
       "id": 2,
       "x": 277,
       "y": 510,
-      "upgrades": 5,
-      "hold_seconds": 14.8,
+      "upgrades": 6,
+      "hold_seconds": 18.3,
       "first_seen": "2026-12-29T14:37:54",
-      "last_seen": "2026-12-31T12:05:01",
+      "last_seen": "2026-12-31T15:09:56",
       "button": [
         249,
         463
@@ -48,13 +48,13 @@
       "id": 3,
       "x": 279,
       "y": 638,
-      "upgrades": 5,
-      "hold_seconds": 15.4,
+      "upgrades": 6,
+      "hold_seconds": 18.9,
       "first_seen": "2026-12-29T14:37:54",
-      "last_seen": "2026-12-31T12:04:45",
+      "last_seen": "2026-12-31T15:09:47",
       "button": [
         249,
-        436
+        440
       ],
       "food": "Kare-Raisu",
       "type": "food"
@@ -80,8 +80,13 @@
       "city_no": 46,
       "city": "Los Angeles",
       "started": "2026-12-31T12:04:31"
+    },
+    {
+      "city_no": 51,
+      "city": "Seoul",
+      "started": "2026-12-31T15:09:33"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T12:05:01"
+  "updated_at": "2026-12-31T15:09:56"
 }

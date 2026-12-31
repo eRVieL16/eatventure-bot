@@ -20,13 +20,13 @@
       "id": 1,
       "x": 77,
       "y": 1050,
-      "upgrades": 19,
-      "hold_seconds": 48.1,
+      "upgrades": 23,
+      "hold_seconds": 57.3,
       "first_seen": "2026-12-29T13:58:23",
-      "last_seen": "2026-12-30T14:04:22",
+      "last_seen": "2026-12-31T14:51:00",
       "button": [
         90,
-        418
+        425
       ],
       "food": "Milk Shake",
       "type": "food"
@@ -35,13 +35,13 @@
       "id": 2,
       "x": 77,
       "y": 1145,
-      "upgrades": 6,
-      "hold_seconds": 24.3,
+      "upgrades": 7,
+      "hold_seconds": 29.0,
       "first_seen": "2026-12-29T13:58:27",
-      "last_seen": "2026-12-30T14:04:30",
+      "last_seen": "2026-12-31T14:51:07",
       "button": [
         90,
-        514
+        520
       ],
       "food": "Waffles",
       "type": "food"
@@ -50,13 +50,13 @@
       "id": 3,
       "x": 222,
       "y": 1145,
-      "upgrades": 8,
-      "hold_seconds": 26.4,
+      "upgrades": 9,
+      "hold_seconds": 31.1,
       "first_seen": "2026-12-29T13:58:27",
-      "last_seen": "2026-12-30T14:04:44",
+      "last_seen": "2026-12-31T14:51:14",
       "button": [
         224,
-        514
+        520
       ],
       "food": "Pancakes",
       "type": "food"
@@ -65,13 +65,13 @@
       "id": 4,
       "x": 259,
       "y": 1145,
-      "upgrades": 5,
-      "hold_seconds": 23.5,
+      "upgrades": 7,
+      "hold_seconds": 29.1,
       "first_seen": "2026-12-29T13:58:27",
-      "last_seen": "2026-12-30T14:04:51",
+      "last_seen": "2026-12-31T14:51:26",
       "button": [
         249,
-        514
+        520
       ],
       "food": "Sweet Balls",
       "type": "food"
@@ -80,13 +80,13 @@
       "id": 5,
       "x": 259,
       "y": 986,
-      "upgrades": 7,
-      "hold_seconds": 26.9,
+      "upgrades": 8,
+      "hold_seconds": 31.7,
       "first_seen": "2026-12-29T13:58:53",
-      "last_seen": "2026-12-30T14:05:03",
+      "last_seen": "2026-12-31T14:51:37",
       "button": [
         249,
-        468
+        470
       ],
       "food": "Tiramisu",
       "type": "food"
@@ -117,8 +117,13 @@
       "city_no": 41,
       "city": "Florence",
       "started": "2026-12-30T14:03:51"
+    },
+    {
+      "city_no": 49,
+      "city": "Madrid",
+      "started": "2026-12-31T14:50:28"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-30T14:05:03"
+  "updated_at": "2026-12-31T14:51:37"
 }

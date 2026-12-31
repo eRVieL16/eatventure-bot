@@ -17,13 +17,13 @@
       "id": 1,
       "x": 77,
       "y": 860,
-      "upgrades": 6,
-      "hold_seconds": 18.2,
+      "upgrades": 7,
+      "hold_seconds": 21.2,
       "first_seen": "2026-12-29T14:22:52",
-      "last_seen": "2026-12-31T10:44:15",
+      "last_seen": "2026-12-31T14:59:43",
       "button": [
         90,
-        490
+        491
       ],
       "food": "Rose",
       "type": "food"
@@ -32,13 +32,13 @@
       "id": 2,
       "x": 259,
       "y": 860,
-      "upgrades": 6,
-      "hold_seconds": 18.1,
+      "upgrades": 7,
+      "hold_seconds": 21.1,
       "first_seen": "2026-12-29T14:22:55",
-      "last_seen": "2026-12-31T10:44:20",
+      "last_seen": "2026-12-31T14:59:49",
       "button": [
         249,
-        490
+        491
       ],
       "food": "Cactus",
       "type": "food"
@@ -74,8 +74,13 @@
       "city_no": 43,
       "city": "Cape Town",
       "started": "2026-12-31T10:44:09"
+    },
+    {
+      "city_no": 50,
+      "city": "Amsterdam",
+      "started": "2026-12-31T14:59:38"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T10:44:20"
+  "updated_at": "2026-12-31T14:59:49"
 }

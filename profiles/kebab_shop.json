@@ -20,13 +20,13 @@
       "id": 1,
       "x": 40,
       "y": 923,
-      "upgrades": 14,
-      "hold_seconds": 38.7,
+      "upgrades": 15,
+      "hold_seconds": 43.4,
       "first_seen": "2026-12-16T08:55:56",
-      "last_seen": "2026-12-30T13:41:57",
+      "last_seen": "2026-12-31T14:44:21",
       "button": [
         90,
-        419
+        422
       ],
       "food": "Soda",
       "type": "food"
@@ -35,13 +35,13 @@
       "id": 2,
       "x": 41,
       "y": 574,
-      "upgrades": 20,
-      "hold_seconds": 51.7,
+      "upgrades": 23,
+      "hold_seconds": 60.3,
       "first_seen": "2026-12-16T08:56:29",
-      "last_seen": "2026-12-30T13:41:31",
+      "last_seen": "2026-12-31T14:43:56",
       "button": [
         90,
-        256
+        257
       ],
       "food": "Doner Kebab",
       "type": "food"
@@ -50,13 +50,13 @@
       "id": 3,
       "x": 39,
       "y": 955,
-      "upgrades": 7,
-      "hold_seconds": 27.9,
+      "upgrades": 8,
+      "hold_seconds": 32.6,
       "first_seen": "2026-12-16T08:57:11",
-      "last_seen": "2026-12-30T13:42:05",
+      "last_seen": "2026-12-31T14:44:28",
       "button": [
         90,
-        451
+        454
       ],
       "food": "Wrap",
       "type": "food"
@@ -65,13 +65,13 @@
       "id": 4,
       "x": 186,
       "y": 955,
-      "upgrades": 10,
-      "hold_seconds": 31.8,
+      "upgrades": 12,
+      "hold_seconds": 37.9,
       "first_seen": "2026-12-16T08:57:22",
-      "last_seen": "2026-12-30T13:42:13",
+      "last_seen": "2026-12-31T14:44:41",
       "button": [
         188,
-        451
+        454
       ],
       "food": "Turkish Coffee",
       "type": "food"
@@ -80,13 +80,13 @@
       "id": 5,
       "x": 39,
       "y": 701,
-      "upgrades": 7,
-      "hold_seconds": 28.2,
+      "upgrades": 9,
+      "hold_seconds": 34.0,
       "first_seen": "2026-12-16T08:58:07",
-      "last_seen": "2026-12-30T13:41:41",
+      "last_seen": "2026-12-31T14:44:13",
       "button": [
         90,
-        383
+        384
       ],
       "food": "Burger",
       "type": "food"
@@ -127,8 +127,13 @@
       "city_no": 39,
       "city": "Cologne",
       "started": "2026-12-30T13:41:04"
+    },
+    {
+      "city_no": 48,
+      "city": "Nassau",
+      "started": "2026-12-31T14:43:36"
     }
   ],
   "unlocated": 1,
-  "updated_at": "2026-12-30T13:42:13"
+  "updated_at": "2026-12-31T14:44:41"
 }

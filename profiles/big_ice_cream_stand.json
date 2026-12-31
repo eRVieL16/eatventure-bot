@@ -17,13 +17,13 @@
       "id": 1,
       "x": 150,
       "y": 573,
-      "upgrades": 9,
-      "hold_seconds": 10.1,
+      "upgrades": 11,
+      "hold_seconds": 16.2,
       "first_seen": "2026-12-29T11:45:45",
-      "last_seen": "2026-12-30T11:38:08",
+      "last_seen": "2026-12-31T15:18:32",
       "button": [
         151,
-        367
+        419
       ],
       "food": "Ice Cream",
       "type": "food"
@@ -32,13 +32,13 @@
       "id": 2,
       "x": 148,
       "y": 669,
-      "upgrades": 3,
-      "hold_seconds": 8.4,
+      "upgrades": 5,
+      "hold_seconds": 14.4,
       "first_seen": "2026-12-29T11:46:05",
-      "last_seen": "2026-12-30T11:38:14",
+      "last_seen": "2026-12-31T15:18:38",
       "button": [
         151,
-        463
+        515
       ],
       "food": "Popsicle",
       "type": "food"
@@ -59,8 +59,18 @@
       "city_no": 36,
       "city": "Hong Kong",
       "started": "2026-12-30T11:37:57"
+    },
+    {
+      "city_no": 48,
+      "city": "Nassau",
+      "started": "2026-12-31T14:41:21"
+    },
+    {
+      "city_no": 52,
+      "city": "Birmingham",
+      "started": "2026-12-31T15:18:26"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-30T11:38:14"
+  "updated_at": "2026-12-31T15:18:38"
 }

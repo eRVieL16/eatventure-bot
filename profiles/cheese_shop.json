@@ -21,13 +21,13 @@
       "id": 1,
       "x": 294,
       "y": 639,
-      "upgrades": 39,
-      "hold_seconds": 79.0,
+      "upgrades": 42,
+      "hold_seconds": 87.1,
       "first_seen": "2026-12-29T14:00:06",
-      "last_seen": "2026-12-31T10:27:40",
+      "last_seen": "2026-12-31T14:52:06",
       "button": [
         249,
-        444
+        466
       ],
       "type": "food",
       "food": "Cheese"
@@ -36,13 +36,13 @@
       "id": 2,
       "x": 295,
       "y": 856,
-      "upgrades": 11,
-      "hold_seconds": 33.1,
+      "upgrades": 13,
+      "hold_seconds": 39.2,
       "first_seen": "2026-12-29T14:02:43",
-      "last_seen": "2026-12-31T10:27:55",
+      "last_seen": "2026-12-31T14:52:21",
       "button": [
         249,
-        447
+        449
       ],
       "food": "Mozzarella",
       "type": "food"
@@ -51,13 +51,13 @@
       "id": 3,
       "x": 295,
       "y": 888,
-      "upgrades": 9,
-      "hold_seconds": 30.6,
+      "upgrades": 10,
+      "hold_seconds": 35.3,
       "first_seen": "2026-12-29T14:02:43",
-      "last_seen": "2026-12-31T10:28:03",
+      "last_seen": "2026-12-31T14:52:28",
       "button": [
         249,
-        478
+        481
       ],
       "food": "Baguette",
       "type": "food"
@@ -66,13 +66,13 @@
       "id": 4,
       "x": 41,
       "y": 1112,
-      "upgrades": 7,
-      "hold_seconds": 26.4,
+      "upgrades": 8,
+      "hold_seconds": 31.1,
       "first_seen": "2026-12-30T09:02:50",
-      "last_seen": "2026-12-31T10:28:33",
+      "last_seen": "2026-12-31T14:52:58",
       "button": [
         90,
-        447
+        469
       ],
       "food": "Blue Cheese",
       "type": "food"
@@ -81,13 +81,13 @@
       "id": 5,
       "x": 259,
       "y": 1111,
-      "upgrades": 6,
-      "hold_seconds": 24.9,
+      "upgrades": 7,
+      "hold_seconds": 29.6,
       "first_seen": "2026-12-30T09:02:50",
-      "last_seen": "2026-12-31T10:28:26",
+      "last_seen": "2026-12-31T14:52:50",
       "button": [
         249,
-        447
+        469
       ],
       "food": "Cottage Cheese",
       "type": "food"
@@ -96,13 +96,13 @@
       "id": 6,
       "x": 295,
       "y": 1111,
-      "upgrades": 10,
-      "hold_seconds": 29.0,
+      "upgrades": 12,
+      "hold_seconds": 34.5,
       "first_seen": "2026-12-30T09:02:50",
-      "last_seen": "2026-12-31T10:28:18",
+      "last_seen": "2026-12-31T14:52:43",
       "button": [
         249,
-        447
+        469
       ],
       "food": "Feta",
       "type": "food"
@@ -143,8 +143,13 @@
       "city_no": 42,
       "city": "Prague",
       "started": "2026-12-31T10:27:18"
+    },
+    {
+      "city_no": 49,
+      "city": "Madrid",
+      "started": "2026-12-31T14:51:46"
     }
   ],
   "unlocated": 4,
-  "updated_at": "2026-12-31T10:28:33"
+  "updated_at": "2026-12-31T14:52:58"
 }

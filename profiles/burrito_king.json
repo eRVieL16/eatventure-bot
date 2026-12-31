@@ -19,13 +19,13 @@
       "id": 1,
       "x": 41,
       "y": 1335,
-      "upgrades": 24,
-      "hold_seconds": 47.3,
+      "upgrades": 29,
+      "hold_seconds": 58.7,
       "first_seen": "2026-12-29T14:27:50",
-      "last_seen": "2026-12-31T11:59:01",
+      "last_seen": "2026-12-31T15:03:36",
       "button": [
         90,
-        424
+        422
       ],
       "food": "Soda",
       "type": "food"
@@ -34,13 +34,13 @@
       "id": 2,
       "x": 77,
       "y": 1366,
-      "upgrades": 7,
-      "hold_seconds": 22.1,
+      "upgrades": 8,
+      "hold_seconds": 26.8,
       "first_seen": "2026-12-29T14:27:56",
-      "last_seen": "2026-12-31T11:59:09",
+      "last_seen": "2026-12-31T15:03:44",
       "button": [
         90,
-        456
+        454
       ],
       "food": "Tacos",
       "type": "food"
@@ -49,13 +49,13 @@
       "id": 3,
       "x": 259,
       "y": 1367,
-      "upgrades": 9,
-      "hold_seconds": 30.6,
+      "upgrades": 11,
+      "hold_seconds": 36.4,
       "first_seen": "2026-12-29T14:27:56",
-      "last_seen": "2026-12-31T11:59:22",
+      "last_seen": "2026-12-31T15:03:57",
       "button": [
         249,
-        456
+        454
       ],
       "food": "Wrap",
       "type": "food"
@@ -64,13 +64,13 @@
       "id": 4,
       "x": 295,
       "y": 1335,
-      "upgrades": 8,
-      "hold_seconds": 30.6,
+      "upgrades": 9,
+      "hold_seconds": 35.3,
       "first_seen": "2026-12-29T14:28:03",
-      "last_seen": "2026-12-31T11:59:30",
+      "last_seen": "2026-12-31T15:04:05",
       "button": [
         249,
-        469
+        468
       ],
       "food": "Milk Shake",
       "type": "food"
@@ -96,8 +96,13 @@
       "city_no": 45,
       "city": "Lima",
       "started": "2026-12-31T11:58:33"
+    },
+    {
+      "city_no": 50,
+      "city": "Amsterdam",
+      "started": "2026-12-31T15:03:07"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T11:59:30"
+  "updated_at": "2026-12-31T15:04:05"
 }

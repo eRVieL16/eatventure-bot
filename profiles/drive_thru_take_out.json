@@ -25,13 +25,13 @@
       "id": 1,
       "x": 38,
       "y": 1068,
-      "upgrades": 32,
-      "hold_seconds": 73.0,
+      "upgrades": 42,
+      "hold_seconds": 93.9,
       "first_seen": "2026-12-29T11:40:39",
-      "last_seen": "2026-12-31T12:01:29",
+      "last_seen": "2026-12-31T14:39:01",
       "button": [
-        88,
-        444
+        87,
+        419
       ],
       "food": "Soda",
       "type": "food"
@@ -40,13 +40,13 @@
       "id": 2,
       "x": 137,
       "y": 1068,
-      "upgrades": 7,
-      "hold_seconds": 30.4,
+      "upgrades": 8,
+      "hold_seconds": 36.8,
       "first_seen": "2026-12-29T11:40:39",
-      "last_seen": "2026-12-31T12:01:38",
+      "last_seen": "2026-12-31T14:39:10",
       "button": [
         137,
-        444
+        419
       ],
       "food": "Fries",
       "type": "food"
@@ -55,13 +55,13 @@
       "id": 3,
       "x": 137,
       "y": 1183,
-      "upgrades": 4,
-      "hold_seconds": 25.6,
+      "upgrades": 5,
+      "hold_seconds": 32.0,
       "first_seen": "2026-12-29T11:40:39",
-      "last_seen": "2026-12-31T12:01:49",
+      "last_seen": "2026-12-31T14:39:22",
       "button": [
         137,
-        420
+        421
       ],
       "food": "Onion Rings",
       "type": "food"
@@ -70,12 +70,12 @@
       "id": 4,
       "x": 38,
       "y": 1211,
-      "upgrades": 7,
-      "hold_seconds": 29.8,
+      "upgrades": 10,
+      "hold_seconds": 38.0,
       "first_seen": "2026-12-29T11:40:39",
-      "last_seen": "2026-12-31T12:02:06",
+      "last_seen": "2026-12-31T14:39:39",
       "button": [
-        87,
+        88,
         449
       ],
       "food": "Nuggets",
@@ -85,13 +85,13 @@
       "id": 5,
       "x": 136,
       "y": 1297,
-      "upgrades": 4,
-      "hold_seconds": 25.5,
+      "upgrades": 5,
+      "hold_seconds": 31.9,
       "first_seen": "2026-12-29T11:40:39",
-      "last_seen": "2026-12-31T12:02:16",
+      "last_seen": "2026-12-31T14:39:49",
       "button": [
         137,
-        421
+        422
       ],
       "food": "Hot Dog",
       "type": "food"
@@ -100,13 +100,13 @@
       "id": 6,
       "x": 38,
       "y": 1355,
-      "upgrades": 16,
-      "hold_seconds": 37.2,
+      "upgrades": 19,
+      "hold_seconds": 45.7,
       "first_seen": "2026-12-29T11:42:39",
-      "last_seen": "2026-12-31T12:02:37",
+      "last_seen": "2026-12-31T14:40:06",
       "button": [
         87,
-        478
+        479
       ],
       "food": "Chicken Bucket",
       "type": "food"
@@ -115,13 +115,13 @@
       "id": 7,
       "x": 137,
       "y": 1411,
-      "upgrades": 6,
-      "hold_seconds": 27.4,
+      "upgrades": 7,
+      "hold_seconds": 33.8,
       "first_seen": "2026-12-29T11:42:39",
-      "last_seen": "2026-12-31T12:02:47",
+      "last_seen": "2026-12-31T14:40:16",
       "button": [
         137,
-        423
+        422
       ],
       "food": "Burger",
       "type": "food"
@@ -130,13 +130,13 @@
       "id": 8,
       "x": 38,
       "y": 1497,
-      "upgrades": 7,
-      "hold_seconds": 29.6,
+      "upgrades": 9,
+      "hold_seconds": 37.4,
       "first_seen": "2026-12-29T11:42:49",
-      "last_seen": "2026-12-31T12:03:03",
+      "last_seen": "2026-12-31T14:40:32",
       "button": [
-        88,
-        509
+        87,
+        508
       ],
       "food": "Doner Kebab",
       "type": "food"
@@ -145,13 +145,13 @@
       "id": 9,
       "x": 137,
       "y": 1525,
-      "upgrades": 7,
-      "hold_seconds": 36.0,
+      "upgrades": 9,
+      "hold_seconds": 43.1,
       "first_seen": "2026-12-29T11:42:49",
-      "last_seen": "2026-12-31T12:03:21",
+      "last_seen": "2026-12-31T14:40:45",
       "button": [
         137,
-        424
+        422
       ],
       "food": "Fish n'Chips",
       "type": "food"
@@ -160,10 +160,10 @@
       "id": 10,
       "x": 71,
       "y": 1640,
-      "upgrades": 9,
-      "hold_seconds": 30.3,
+      "upgrades": 10,
+      "hold_seconds": 36.7,
       "first_seen": "2026-12-29T11:42:57",
-      "last_seen": "2026-12-31T12:03:43",
+      "last_seen": "2026-12-31T14:40:57",
       "button": [
         83,
         422
@@ -202,8 +202,13 @@
       "city_no": 45,
       "city": "Lima",
       "started": "2026-12-31T12:00:41"
+    },
+    {
+      "city_no": 47,
+      "city": "Pittsburgh",
+      "started": "2026-12-31T14:38:10"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T12:03:43"
+  "updated_at": "2026-12-31T14:40:57"
 }

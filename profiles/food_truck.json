@@ -18,13 +18,13 @@
       "id": 1,
       "x": 204,
       "y": 700,
-      "upgrades": 10,
-      "hold_seconds": 32.1,
+      "upgrades": 11,
+      "hold_seconds": 35.6,
       "first_seen": "2026-12-16T08:26:54",
-      "last_seen": "2026-12-31T14:13:58",
+      "last_seen": "2026-12-31T15:00:16",
       "button": [
         206,
-        438
+        437
       ],
       "food": "Wrap",
       "type": "food"
@@ -33,13 +33,13 @@
       "id": 2,
       "x": 277,
       "y": 700,
-      "upgrades": 12,
-      "hold_seconds": 35.2,
+      "upgrades": 13,
+      "hold_seconds": 38.6,
       "first_seen": "2026-12-16T08:27:05",
-      "last_seen": "2026-12-31T14:14:08",
+      "last_seen": "2026-12-31T15:00:25",
       "button": [
         249,
-        438
+        437
       ],
       "food": "Milk Shake",
       "type": "food"
@@ -48,13 +48,13 @@
       "id": 3,
       "x": 59,
       "y": 700,
-      "upgrades": 15,
-      "hold_seconds": 37.3,
+      "upgrades": 17,
+      "hold_seconds": 41.6,
       "first_seen": "2026-12-16T08:27:45",
-      "last_seen": "2026-12-31T14:13:52",
+      "last_seen": "2026-12-31T15:00:10",
       "button": [
         90,
-        438
+        437
       ],
       "food": "Fries",
       "type": "food"
@@ -110,8 +110,13 @@
       "city_no": 47,
       "city": "Pittsburgh",
       "started": "2026-12-31T14:13:40"
+    },
+    {
+      "city_no": 50,
+      "city": "Amsterdam",
+      "started": "2026-12-31T14:59:58"
     }
   ],
   "unlocated": 0,
-  "updated_at": "2026-12-31T14:14:08"
+  "updated_at": "2026-12-31T15:00:25"
 }
